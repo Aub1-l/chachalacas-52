@@ -1,0 +1,841 @@
+/* Chachalacas 52 mock-up, version 3, round 4. Five pages share this file: index.html, galeria.html, nosotros.html, ubicacion.html, tour-stub.html.
+   The opening film follows the scroll and ends on the chooser's own picture; chooser clips play on a click. With reduced motion nothing
+   fades or plays by itself. Glass, gradient and box-shadow: the menu (.tm) and the contact sheet (.c-sheet, with its pointer light .c-glow) only. Text shadow: .on-dark only (the title and "Desliza").
+   The logo has a light halo (filter) so it reads on dark frames without a box.
+   Tokens to tune: --r-panel and --r-btn (corners), --dim (how dark the picture goes around the lit floor or flat), the --p-* set (information panels, three styles). */
+:root{
+  --top:0px;--dock:48px;
+  --dim:.45;                                /* the spotlight: how dark the rest of the picture goes around the lit floor or flat */
+  --green:#1C4532;--green-lt:#A7D8B8;--cream:#F5F0E8;--sage:#E6ECE4;--ink:#1A1A1A;--muted:#4A5550;--bd:#6F7B74;--div:rgb(28 69 50 / .18);
+  --gut:max(16px,4vw,calc((100vw - 1440px)/2));
+  --in:24px;                                /* how far a panel floats from the window edge */
+  --pl:24px;                                /* a panel's padding, the same on all four sides: a panel is as big as its text, no more */
+  --r-panel:18px;--r-btn:999px;
+  --display:"Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  /* information panels, style 1: green panel, cream text. hi = the important lines, lo = the small ones, on = a pressed or pointed-at choice */
+  --p-bg:var(--green);--p-fg:var(--cream);--p-hi:var(--cream);--p-lo:var(--sage);--p-hw:600;--p-bw:inherit;
+  --p-on-bg:var(--cream);--p-on-fg:var(--green);--p-line:rgb(245 240 232 / .25);
+}
+html[data-panel="2"]{--p-bg:var(--cream);--p-fg:var(--green);--p-hi:var(--green);--p-lo:var(--green);--p-on-bg:var(--green);--p-on-fg:var(--cream);--p-line:rgb(28 69 50 / .25)}
+html[data-panel="3"]{--p-bg:var(--cream);--p-fg:var(--ink);--p-hi:var(--green);--p-lo:var(--ink);--p-hw:700;--p-bw:700;--p-on-bg:var(--green);--p-on-fg:var(--cream);--p-line:rgb(26 26 26 / .2)}
+html.rv-off,html:not(.js){--dock:0px}
+*{box-sizing:border-box}
+html{font-size:100%;overflow-x:clip}   /* clip, not hidden: position:sticky keeps working */
+body{margin:0;padding-bottom:var(--dock);background:#fff;color:var(--ink);font:400 18px/1.55 var(--sans);font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+picture{display:contents}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:var(--green);margin:0}
+h1{font-size:clamp(34px,3.4vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:65ch}
+a{color:var(--green)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.green :focus-visible,.stg :focus-visible,.open-stage :focus-visible{outline-color:var(--cream)}
+.tm :focus-visible{outline-color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;padding:12px 16px;z-index:70}
+.skip:focus{top:8px}
+.site{padding-inline:var(--gut)}
+section,[id],h1,h2,h3,.btn,.txt,input,select,textarea{scroll-margin-top:72px} /* clears the menu */
+#apertura,#departamentos{scroll-margin-top:0}                                  /* these fill the window */
+.sage{background:var(--sage)}
+.green{background:var(--green);color:var(--cream)}
+.green h2{color:var(--cream)}
+html:not(.js) .jsonly{display:none}
+
+/* buttons: pills. .pri and .g are green with cream text in every panel style */
+.btn,.txt{display:inline-flex;align-items:center;justify-content:center;font:600 16px/1.2 var(--sans);cursor:pointer;text-decoration:none}
+.btn{min-height:48px;padding:0 22px;border-radius:var(--r-btn);border:1px solid var(--green);background:#fff;color:var(--green);transition:background-color .2s ease-out,color .2s ease-out}
+.btn.pri{background:var(--green);color:var(--cream)}
+.btn.on-pic{background:var(--p-on-bg);color:var(--p-on-fg);border-color:var(--p-on-bg)}   /* the main button on an information panel */
+.btn.g{min-height:44px;padding:0 18px;background:var(--green);color:var(--cream)}          /* a button straight on a picture */
+.btn.g:hover,.btn.g:focus-visible{background:var(--cream);color:var(--green);text-decoration:none}
+.btn:hover,.txt:hover{text-decoration:underline}
+.txt{min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+
+/* bare text on a picture: the opening title and "Desliza" only, both on dark parts of the frame */
+.on-dark{color:var(--cream);text-shadow:0 1px 2px rgb(0 0 0 / .6),0 0 16px rgb(0 0 0 / .5)}
+.on-dark h1{color:inherit}
+/* the information panel: everything else that sits on a picture. Colours come from the --p-* tokens (three styles). */
+.gp{background:var(--p-bg);color:var(--p-fg);border-radius:var(--r-panel)}
+.gp :is(h2,h3){color:var(--p-hi);font-weight:var(--p-hw)}
+.gp b,.gp .hi{color:var(--p-hi);font-weight:var(--p-bw)}
+.gp a{color:var(--p-fg)}
+.gp :focus-visible,.stg .gp :focus-visible,.open-stage .gp :focus-visible{outline-color:var(--p-fg)}
+
+/* logo: top left on every page, the home link. The file is dark green on transparent; the halo keeps it readable on dark frames.
+   The vector files have a tight viewBox; the old PNGs had empty margins. Size and position below put the drawing exactly where the
+   PNG's ink was (logo: 95.7 % of the box height, mark: 91.9 %), so nothing moved with the swap. */
+.lg{position:fixed;left:var(--gut);top:12px;z-index:60;width:80px;height:100px;background:url(images/lmb-capital-logo.svg) 54% 25%/auto 95.7% no-repeat;
+ filter:drop-shadow(0 0 1px rgb(245 240 232 / .95)) drop-shadow(0 0 4px rgb(245 240 232 / .8)) drop-shadow(0 0 14px rgb(245 240 232 / .6))}
+@media (max-width:999.98px){.lg{top:12px;width:60px;height:44px;background:url(images/lmb-capital-mark.svg) 52% 25%/auto 91.9% no-repeat}}
+.lg.lg-flow{position:absolute}   /* gallery: the logo is part of the page and leaves with it on scroll */
+/* about page: the logo beside the heading, about three times the heading's capital height and never larger than the corner logo */
+.ab-h{display:flex;align-items:center;gap:24px}
+.ab-h h1{margin:0}
+.ab-lg{flex:none;height:min(100px,calc(clamp(34px,3.4vw,52px) * 2.18));aspect-ratio:4 / 5;background:url(images/lmb-capital-logo.svg) 54% 25%/auto 95.7% no-repeat}
+@media (max-width:599.98px){.ab-h{gap:16px}.ab-lg{height:48px}}   /* phones: smaller, so the heading stays on one line beside it */
+/* index.html: gone below the chooser (script.js sets .off); hidden also means not clickable, not focusable, not read out */
+.lg.off{opacity:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.lg{transition:opacity .2s ease-out,visibility 0s}.lg.off{transition:opacity .2s ease-out,visibility 0s .2s}}
+
+/* the menu: one glass bar, top centre. From 1000 px it always shows its links; below, a pill that opens. The only glass.
+   Liquid glass, in layers: (1) clear, lightly tinted, little blur, so the picture shows and moves under it; (2) a lens at the rim where
+   the site controls the picture behind the bar (index.html: lens.js draws it in WebGL over this glass; no SVG filter any more); (3) a bright rim, a faint inner glow, a soft shadow and one sheen;
+   (4) text that follows what is under the bar (.dk = over a dark picture: cream); (5) one small glass pill that slides between links. */
+.tm{position:fixed;top:12px;left:0;right:0;margin-inline:auto;width:fit-content;z-index:60;display:grid;grid-template-columns:auto 0fr;align-items:center;height:44px;max-width:calc(100vw - 32px);color:var(--green);border-radius:22px;will-change:transform;
+ background:rgb(245 240 232 / .3);
+ -webkit-backdrop-filter:blur(7px) saturate(160%) brightness(1.06) contrast(1.04);backdrop-filter:blur(7px) saturate(160%) brightness(1.06) contrast(1.04);
+ box-shadow:inset 1px 1px 0 rgb(255 255 255 / .55),inset -1px -1px 0 rgb(255 255 255 / .18),inset 0 0 12px rgb(255 255 255 / .12),0 8px 28px rgb(0 0 0 / .18);
+ transition:grid-template-columns .22s cubic-bezier(.2,.7,.2,1),grid-template-rows .22s cubic-bezier(.2,.7,.2,1),background-color .2s ease-out}
+.tm.dk{background:rgb(10 12 10 / .35)}   /* smoked: cream text needs a darker glass over mid-tone pictures */
+.tm::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255 / .1),rgb(255 255 255 / 0) 42%,rgb(255 255 255 / 0) 72%,rgb(255 255 255 / .06))}
+/* the lens canvas (lens.js, index.html only) fades in over the CSS glass; its rim lines are drawn by ::after because the canvas covers the bar's own inset shadows */
+.tm-gl{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.tm.gl-on .tm-gl{opacity:1}
+.tm.gl-on::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1px 1px 0 rgb(255 255 255 / .55),inset -1px -1px 0 rgb(255 255 255 / .18),inset 0 0 12px rgb(255 255 255 / .12)}
+.tm-ind{position:absolute;left:0;top:0;width:0;height:36px;border-radius:18px;opacity:0;pointer-events:none;background:rgb(255 255 255 / .24);box-shadow:inset 1px 1px 0 rgb(255 255 255 / .5),inset 0 0 8px rgb(255 255 255 / .14),0 1px 6px rgb(0 0 0 / .1)}
+.tm-ind.on{opacity:1}
+.tm-ind.press{scale:.98}
+.tm-in{position:relative}
+.tm-in a{position:relative}
+html:not(.js) .tm-ind{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .tm-ind{transition:transform .28s cubic-bezier(.3,.7,.2,1.2),width .28s cubic-bezier(.3,.7,.2,1.2),height .28s cubic-bezier(.3,.7,.2,1.2),opacity .2s ease-out,scale .12s ease-out}
+  .tm-in a,.tm-b{transition:color .2s ease-out}
+}
+.tm.open{grid-template-columns:auto 1fr}
+.tm-l{position:relative;min-width:0;overflow:hidden;visibility:hidden;transition:visibility 0s .22s}
+.tm.open .tm-l{visibility:visible;transition-delay:0s}
+/* no glass: the opaque cream bar, dark text whatever is under it */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tm,.tm.dk{background:rgb(245 240 232 / .96)}.tm.dk .tm-b,.tm.dk .tm-h,.tm.dk .tm-in a:not(.tm-c),.tm.dk .tm-lang button{color:var(--green);text-shadow:none}.tm.dk .tm-u{background:var(--green)}.tm.dk .tm-in .tm-c .tm-u{background:var(--cream)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .tm,.tm.dk{background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--bd),0 8px 28px rgb(0 0 0 / .18)}
+  .tm::before,.tm.gl-on::after{display:none}
+  .tm-gl{display:none}
+  .tm.dk .tm-b,.tm.dk .tm-h,.tm.dk .tm-in a:not(.tm-c),.tm.dk .tm-lang button{color:var(--green);text-shadow:none}
+  .tm.dk .tm-u{background:var(--green)}.tm.dk .tm-in .tm-c .tm-u{background:var(--cream)}
+  .tm.dk .tm-dv{background:rgb(28 69 50 / .2)}
+}
+.tm-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 18px 0 16px;border:0;border-radius:22px;background:none;color:inherit;font:600 15px/1 var(--sans);cursor:pointer}
+.tm-i{position:relative;width:16px;height:9px}
+.tm-i::before,.tm-i::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;transition:transform .18s ease-out}
+.tm-i::before{top:0}
+.tm-i::after{bottom:0}
+.tm.open .tm-i::before{transform:translateY(3.5px) rotate(45deg)}
+.tm.open .tm-i::after{transform:translateY(-3.5px) rotate(-45deg)}
+.tm-in{display:flex;align-items:center;gap:2px;padding-right:4px;white-space:nowrap;opacity:0;transition:opacity .16s ease-out}
+.tm.open .tm-in{opacity:1;transition-delay:.06s}
+.tm-in a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:18px;color:inherit;font:600 15px/1 var(--sans);text-decoration:none}
+html:not(.js) .tm-in a:hover,html:not(.js) .tm-in a:focus-visible{background:rgb(26 26 26 / .08)}
+/* the current item: a 2 px line inside the link (menu.js slides it); one per page is rendered, so the page-to-page transition can move it */
+.tm-u{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:1px;background:var(--green);opacity:0;pointer-events:none;transform-origin:0 50%}
+.tm a[aria-current] .tm-u{opacity:1;view-transition-name:tm-line}
+.tm.dk .tm-u{background:var(--green-lt)}
+.tm-in .tm-c .tm-u,.tm.dk .tm-in .tm-c .tm-u{left:16px;right:16px;background:var(--cream)}
+/* phones: "Inicio | Menú" in the closed bar */
+.tm-top{display:none}
+.tm-h{position:relative;display:inline-flex;align-items:center;height:42px;padding:0 16px;font:600 15px/1 var(--sans);color:inherit;text-decoration:none}
+.tm-h .tm-u{left:16px;right:16px;bottom:8px}
+@media (max-width:399.98px){.tm-h{padding:0 12px}.tm-h .tm-u{left:12px;right:12px}}   /* air between Inicio and the logo's tap area */
+.tm-dv{width:1px;height:20px;background:rgb(28 69 50 / .2)}
+.tm.dk .tm-dv{background:rgb(245 240 232 / .3)}
+.tm.dk{color:var(--cream)}
+.tm.dk .tm-b,.tm.dk .tm-h,.tm.dk .tm-in a:not(.tm-c){text-shadow:0 1px 6px rgb(0 0 0 / .5)}
+.tm-in .tm-c,.tm-in .tm-c:hover,.tm-in .tm-c:focus-visible{padding:0 16px;background:var(--green);color:var(--cream)}
+/* the language switcher: "ES | EN", the current one in full colour, the other at 55% (menu.js and i18n.js) */
+.tm-lang{display:inline-flex;align-items:center;margin-left:6px}
+.tm-lang button{height:36px;min-width:36px;padding:0 8px;border:0;border-radius:18px;background:none;color:inherit;font:600 15px/1 var(--sans);opacity:.55;cursor:pointer}
+.tm-lang button[aria-pressed="true"],.tm-lang button:hover{opacity:1}
+.tm-sep{font:600 15px/1 var(--sans);opacity:.4}
+.tm.dk .tm-lang button{text-shadow:0 1px 6px rgb(0 0 0 / .5)}
+html:not(.js) .tm-lang{display:none}
+html:not(.js) .tm-b,html:not(.js) .tm-top{display:none}
+html:not(.js) .tm{grid-template-columns:1fr;height:auto;min-height:44px}
+html:not(.js) .tm-l{visibility:visible}
+html:not(.js) .tm-in{opacity:1;flex-wrap:wrap;justify-content:center;padding:3px 4px}
+@media (min-width:1000px){
+  .tm-b{display:none}
+  .tm,.tm.open{grid-template-columns:1fr}
+  .tm-l{visibility:visible}
+  .tm-in{opacity:1;padding:0 4px 0 8px}
+}
+@media (min-width:1000px) and (max-width:1179.98px){   /* six links: a little tighter, so the bar clears the logo */
+  .tm-in a{padding:0 10px}
+  .tm-in .tm-c,.tm-in .tm-c:hover,.tm-in .tm-c:focus-visible{padding:0 12px}
+  .tm-in a .tm-u{left:10px;right:10px}
+  .tm-in .tm-c .tm-u{left:12px;right:12px}
+  .tm-lang{margin-left:2px}
+}
+@media (max-width:999.98px){
+  .tm{grid-template-columns:none;grid-template-rows:42px 0fr;height:auto;width:max-content}
+  .tm.open{grid-template-columns:none;grid-template-rows:42px 1fr;width:min(320px,100vw - 32px);border-radius:24px}
+  .js .tm-top{display:flex;align-items:center;justify-content:center;height:42px}
+  .js .tm-in a[data-k="home"]{display:none}   /* already in the bar */
+  .tm-in a .tm-u{bottom:10px}
+  .tm:not(.open) .tm-in .tm-u{view-transition-name:none}   /* the closed list is clipped: its line must not fly between pages */
+  .tm-in{flex-direction:column;align-items:stretch;gap:0;padding:0 0 12px;white-space:normal}
+  .tm-in a{height:48px;font-size:17px}
+  .tm-in .tm-c{height:44px;margin:4px 12px 0}
+  .tm-lang{justify-content:center;margin:4px 0 0}
+  .tm-lang button{height:44px;min-width:44px;font-size:17px}
+  html:not(.js) .tm{width:calc(100vw - 32px)}
+  html:not(.js) .tm-in{flex-direction:row}
+  html:not(.js) .tm-in a{height:40px;font-size:15px}
+}
+
+/* page to page: only the current item's line travels; the page crossfades. The bar and the logo have no name of their own on purpose:
+   as named snapshots the bar's glass became a square frosted box without its shadow for the length of the change (seen as a blur).
+   Inside the page's own crossfade they are the same pixels before and after, so they stay sharp and still. */
+@view-transition{navigation:auto}
+::view-transition-group(tm-line){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}   /* reduced motion: the new page simply replaces the old one */
+
+/* A. opening: the film on the whole window. On it: the title and "Desliza" as bare text, two information panels (the flat's name from
+   the left, its facts from the right), "Saltar" and the caption tag. */
+.open{position:relative}
+.open-stage{position:relative;height:calc(100svh - var(--dock));overflow:hidden;background:var(--green)}
+html:not(.js) .open-stage{height:100svh}
+.open-still,.open-v[data-part="1"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* the return (clip 9 and the chooser picture) sits in a 16:9 box that script.js places exactly as the chooser places its picture */
+.open-box{position:absolute;left:0;top:0;width:calc(1920px * var(--s,1));height:calc(1080px * var(--s,1));transform:translate(var(--tx,0px),var(--ty,0px));opacity:0;pointer-events:none}
+.open-box>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open-v,.open-box,#open-skip{display:none}
+html:not(.js) .open-f,.open-f #open-go{display:none}
+.open-ttl{position:absolute;left:var(--gut);bottom:12%}
+.open-stage[data-ttl="right"] .open-ttl{left:auto;right:var(--gut);text-align:right}
+.open-ttl h1{font:700 clamp(56px,8vw,128px)/.95 var(--display);letter-spacing:-.04em;color:var(--cream)}
+/* a soft dark patch behind the title, only for contrast on the bright parts of the picture */
+.open-ttl{isolation:isolate}
+.open-ttl::before{content:"";position:absolute;z-index:-1;inset:-80% -30%;background:radial-gradient(closest-side,rgb(10 12 10 / .62),rgb(10 12 10 / .58) 75%,rgb(10 12 10 / 0));pointer-events:none}
+.open-ttl p{margin-top:10px;font:400 clamp(15px,1.3vw,20px)/1.3 var(--sans)}
+.open-ttl.out{opacity:0}
+.open-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding-bottom:32px;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.open-hint::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:24px;background:currentColor;transform-origin:50% 0}
+.open-hint.off{opacity:0}
+html:not(.js) .open-hint{display:none}
+@keyframes hint{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* facts: a small label over a strong value, set straight on the picture, no box. A short green rule is the accent; a soft shadow
+   helps the text on a moving picture. Shared classes, so the look can be used elsewhere. */
+.fact{max-width:360px;text-shadow:0 1px 18px rgb(0 0 0 / .45)}
+.fact::before{content:"";display:block;width:28px;height:2px;margin-bottom:10px;background:var(--green)}
+.fact-l{max-width:none;font:600 13px/16px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgb(250 247 242 / .8)}
+.fact-v{max-width:none;margin-top:4px;font:600 clamp(22px,2.2vw,32px)/1.2 var(--sans);color:rgb(250 247 242);font-variant-numeric:tabular-nums}
+.fact-n{max-width:none;margin-top:6px;font:600 13px/16px var(--sans);color:rgb(250 247 242 / .8)}
+/* the price counter: the final number holds the width (hidden), the running one sits in the same cell, so nothing beside it moves */
+.cnt{display:inline-grid;font-variant-numeric:tabular-nums}
+.cnt>*{grid-area:1/1}
+.cnt-f{visibility:hidden}
+html:not(.js) .open-facts{display:none}
+@media (min-width:900px){
+  .js .open-v,.js .open-box{display:block}
+  .js .open-v[data-part="1"]{opacity:0}
+  .js .open-v[data-part="1"].rdy{opacity:1}
+  .js .open-f #open-go{display:inline-flex}
+  .js .open-f{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center;visibility:hidden}
+  .js .open-f.on{visibility:visible}
+  /* the fact cards on the film: left, right, left, right, each a little lower, at the page margin; in from their own side */
+  /* a very soft darkening of the picture's two sides while the facts show (35% at the edge, gone by 30% of the width): never a box */
+  .open-facts{position:absolute;inset:0;pointer-events:none}
+  .open-facts::before{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgb(10 12 10 / .35),rgb(10 12 10 / 0) 30%,rgb(10 12 10 / 0) 70%,rgb(10 12 10 / .35))}
+  .open-facts.lit::before,.open-facts.all::before{opacity:1}
+  /* while the price card shows, the left edge goes from .35 to .5 (a second layer, so it can fade): the card sits over a pale wall */
+  .open-facts::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgb(10 12 10 / .23),rgb(10 12 10 / 0) 30%)}
+  .open-facts:has(.fact-pr.on)::after,.open-facts.all::after{opacity:1}
+  .open-facts .fact{z-index:1}
+  .open-facts .fact{position:absolute;opacity:0;visibility:hidden}
+  .open-facts .fact:nth-child(odd){left:var(--gut);transform:translateX(-20px)}
+  .open-facts .fact:nth-child(even){right:var(--gut);transform:translateX(20px);text-align:right}
+  .open-facts .fact:nth-child(even)::before{margin-left:auto}
+  .open-facts .fact:nth-child(1){top:26%}
+  .open-facts .fact:nth-child(2){top:37%}
+  .open-facts .fact:nth-child(3){top:48%}
+  .open-facts .fact:nth-child(4){top:59%}
+  .open-facts .fact:nth-child(5){top:70%}
+  .open-facts .fact.on,.open-facts.all .fact{opacity:1;visibility:visible;transform:none}
+  .js #open-skip{display:inline-flex;position:absolute;right:var(--gut);bottom:44px}
+  .js #open-go,.js #open-skip{opacity:0;visibility:hidden}
+  .js #open-go.on,.js #open-skip.on{opacity:1;visibility:visible}
+  /* reduced motion: a second block with the last still and every line at once, on one panel at the right (built by script.js) */
+  .open-end{position:relative;height:calc(100svh - var(--dock));overflow:hidden;background:var(--green)}
+  .open-end img{width:100%;height:100%;object-fit:cover}
+  .open-rm{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center}
+  .js .open-rm .open-f{position:static;visibility:visible}
+  .js .open-rm #open-go{opacity:1;visibility:visible}
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .js .open-track{height:calc(var(--len,6) * (100svh - var(--dock)))}
+  .js .open-stage{position:sticky;top:0;pointer-events:auto}
+  /* the chooser lies exactly under the film's last screen and takes over when the film has ended (script.js adds .gone) */
+  .js .open{z-index:2;pointer-events:none}
+  .js #departamentos{z-index:1;margin-top:calc(-1 * (100svh - var(--dock)))}
+  .open-stage.gone{opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
+  /* soft: a fade and a short slide, 500 ms in, 300 ms out */
+  .open-ttl,.open-hint{transition:opacity .5s ease-out}
+  .open-ttl.out,.open-hint.off{transition:opacity .3s ease-out}
+  .open-f{transition:visibility 0s .3s}
+  .open-f.on{transition:none}
+  /* cards: in with a fade and a 20 px slide (400 ms); out with a fade only (250 ms), the slide resets once they are gone */
+  .open-facts::before,.open-facts::after{transition:opacity .4s ease-out}
+  .open-facts .fact{transition:opacity .3s ease-out,visibility 0s .3s,transform 0s .3s}
+  .open-facts .fact.on{transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+  #open-go{transition:opacity .3s ease-out,visibility 0s .3s,background-color .2s ease-out,color .2s ease-out}
+  #open-skip{transition:opacity .2s ease-out,visibility 0s .2s,background-color .2s ease-out,color .2s ease-out}
+  #open-go.on,#open-skip.on{transition-delay:0s}
+}
+@media (prefers-reduced-motion:no-preference){
+  .open-hint::after{animation:hint 1.6s ease-out infinite}
+}
+@keyframes fact-in{from{opacity:0;transform:translateX(-20px)}}
+@media (max-width:899.98px) and (prefers-reduced-motion:no-preference){
+  .open-facts .fact{animation:fact-in .4s cubic-bezier(.2,.7,.2,1) both}
+  .open-facts .fact:nth-child(1){animation-delay:.8s}
+  .open-facts .fact:nth-child(2){animation-delay:1.5s}
+  .open-facts .fact:nth-child(3){animation-delay:2.2s}
+  .open-facts .fact:nth-child(4){animation-delay:2.9s}
+  .open-facts .fact:nth-child(5){animation-delay:3.6s}
+}
+@media (max-width:899.98px){
+  /* phones: no film. The same picture as the computer's opening, cut at the sides. A phone screen is narrower than the building's
+     share of a picture that fills its height, so the picture is only as tall as keeps the whole building with a margin (178vw: the
+     window shows the middle 32 % of the picture) and stands on the bottom edge; above it the same picture, blurred, carries the sky
+     up to the top, and the sharp picture's top edge fades into it. From about 430 px of width per 765 px of height it covers the stage. */
+  .open-stage{min-height:480px}
+  .open-stage::before{content:"";position:absolute;inset:-32px;background:url(media/01-opening-magi2-first.jpg) 50% 0/cover no-repeat;filter:blur(24px)}
+  .open-still{top:auto;bottom:0;height:min(100%,178vw);object-position:50% 100%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 12%);mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 12%)}
+  .open-stage .open-ttl,.open-stage[data-ttl="right"] .open-ttl{left:var(--gut);right:auto;top:76px;bottom:auto;text-align:left}
+  .open-ttl h1{font-size:min(11.4vw,56px)}
+  /* the title stands on the bright sky: a dark veil from the top edge, instead of the round patch */
+  .open-ttl::before{inset:-76px -100vw -40px calc(-1 * var(--gut));background:linear-gradient(to bottom,rgb(10 12 10 / .5),rgb(10 12 10 / .42) 60%,rgb(10 12 10 / 0))}
+  /* the facts stand on the lit building: a soft dark patch behind the column */
+  .open-facts{isolation:isolate}
+  .open-facts::before{content:"";position:absolute;z-index:-1;inset:-36px calc(-1 * var(--gut)) -72px;background:linear-gradient(to right,rgb(10 12 10 / .66),rgb(10 12 10 / .5) 55%,rgb(10 12 10 / 0));-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 36px);mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 36px);pointer-events:none}
+  /* the facts: one column at the left margin in the lower third, arriving one after another */
+  .open-facts{position:absolute;left:var(--gut);right:var(--gut);bottom:72px;display:grid;gap:14px;justify-items:start}
+  .fact::before{margin-bottom:6px}
+  .fact-v{font-size:22px}
+}
+@media (max-width:899.98px) and (max-height:747.98px){.open-facts{gap:10px}.fact-v{font-size:20px}}   /* a stage under 700 px high */
+/* phones with the film (script.js adds html.pfilm once both phone clips have loaded and seek, with the visitor still at the top of the
+   page): the computer's scroll track and pinned stage, the film cut to the phone frame (script.js places it over the still), the cards
+   by cue instead of by timer, and "Saltar". The return's box ends on the chooser's 3:4 window; below it the stage's green. */
+@media (max-width:899.98px) and (prefers-reduced-motion:no-preference){
+  .pfilm .open-track{height:calc(var(--len,6) * (100svh - var(--dock)))}
+  .pfilm .open-stage{position:sticky;top:0;pointer-events:auto}
+  .pfilm .open{z-index:2;pointer-events:none}
+  .pfilm #departamentos{z-index:1;margin-top:calc(-1 * (100svh - var(--dock)))}
+  .pfilm .open-stage.gone{opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
+  .pfilm .open-v,.pfilm .open-box{display:block}
+  .pfilm .open-v[data-part="1"]{transform-origin:0 0;opacity:0}
+  .pfilm .open-v[data-part="1"].rdy{opacity:1}
+  .pfilm .open-stage.ret :is(.open-still,.open-v[data-part="1"]),.pfilm .open-stage.ret::before{visibility:hidden}
+  .pfilm .open-ttl,.pfilm .open-hint{transition:opacity .5s ease-out}
+  .pfilm .open-ttl.out,.pfilm .open-hint.off{transition:opacity .3s ease-out}
+  .pfilm .open-facts{bottom:104px}   /* clear of "Saltar" */
+  .pfilm .open-facts::before{opacity:0;transition:opacity .4s ease-out}
+  .pfilm .open-facts.lit::before{opacity:1}
+  .pfilm .open-facts .fact{animation:none;opacity:0;visibility:hidden;transform:translateX(-20px);transition:opacity .3s ease-out,visibility 0s .3s,transform 0s .3s}
+  .pfilm .open-facts .fact.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+  .pfilm #open-skip{display:inline-flex;position:absolute;right:var(--gut);bottom:44px;opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
+  .pfilm #open-skip.on{opacity:1;visibility:visible;transition-delay:0s}
+}
+
+/* C. chooser in two steps: a floor on the building, then a flat in the view from above. The stage fills the window; the picture is a
+   16:9 box that always covers it (script.js places it). */
+.exp{position:relative;padding:0;background:var(--green);--hold:65svh}
+/* past the chooser's first step the opening takes no room: the chooser is the top of the page (script.js, dropOpen) */
+html.open-off #apertura{display:none}
+html.open-off.js #departamentos{margin-top:0}
+/* the chooser holds for a moment on the way down: the stage sticks to the top of the window for --hold of extra scrolling, then the
+   page goes on. Plain CSS, the wheel is not taken over. Not in the stacked layout, where the stage can be taller than the window. */
+.stg[data-lay="wide"]{position:sticky;top:0}
+.exp:has(.stg[data-lay="wide"])::after{content:"";display:block;height:var(--hold)}
+/* no scroll-snap: Chrome's proximity range (about 300 px here) pulled slow wheel scrolling back inside the hold. The pin itself keeps
+   the chooser filling the window, and the opening's take-over (script.js) settles the page on it from above. */
+.stg{position:relative;width:100%;height:calc(100svh - var(--dock));max-width:calc((100svh - var(--dock)) * 2.4);margin-inline:auto;overflow:hidden;background:var(--green)}
+.stg-win{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;container:win / size}
+/* stack inside the window, bottom to top: still, videos, HD still, floor zones, veil and flat shapes, point; then the tour */
+.stg-pic{position:absolute;left:50%;top:50%;z-index:1;width:max(100cqw,calc(100cqh * 16 / 9));height:max(100cqh,calc(100cqw * 9 / 16));transform:translate(-50%,-50%);transform-origin:var(--zx,50%) var(--zy,50%);transition:opacity .4s ease-out,scale .5s ease-in-out}
+.stg-pic.placed{left:0;top:0;width:calc(1920px * var(--s));height:calc(1080px * var(--s));transform:translate(var(--tx),var(--ty))}
+.stg-pic>img,.stg-pic>svg,#stg-vid,#stg-vid video{position:absolute;inset:0;width:100%;height:100%}
+.stg-pic>img,#stg-vid video{object-fit:cover}
+.stg-pic>img[hidden],.spot[hidden],.stg-tour[hidden],.back[hidden]{display:none}
+/* step 1: four zones on the facade, a fill only */
+#stg-zones{transition:opacity .24s ease-out}
+.stg.zoff #stg-zones,.exp.wait #stg-zones{opacity:0;pointer-events:none;transition:opacity .15s ease-out}
+/* the spotlight, for a floor on the building and for a flat in the view from above: the rest of the picture dims (a dark veil with
+   the lit shape cut out through a mask), the lit shape keeps its brightness and gets a thin cream outline. At rest: nothing. */
+.stg[data-light="day"] #stg-zones{--dim:.35}   /* the day picture needs less; the floor views keep .45 */
+.dim{fill:rgb(10 12 10);opacity:0;pointer-events:none}
+.lit .dim{opacity:var(--dim)}
+.hole{fill:#000;opacity:0}
+.hole.on{opacity:1}
+.zn,.fl{fill:rgb(245 240 232);fill-opacity:0;stroke:rgb(245 240 232);stroke-opacity:0;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.zn.on,.fl.on{fill-opacity:.06;stroke-opacity:.9}
+.zn{cursor:pointer}
+html:not(.js) #stg-zones{display:none}
+/* "Atardecer" / "Día": a two-state pill, bottom right of the picture; only on the building, never while the film or a clip is on */
+.lite{position:absolute;right:var(--in);bottom:24px;z-index:3;display:flex;gap:2px;padding:4px;border-radius:var(--r-btn);background:var(--cream);transition:opacity .24s ease-out,visibility 0s}
+.lite button{min-height:36px;padding:0 16px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.lite button:hover{background:rgb(28 69 50 / .12)}
+.lite button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.stg:not([data-view="building"]) .lite,.stg.zoff .lite,.exp.wait .lite,.exp.cout .lite{opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}
+.pick,.det{z-index:4}
+.pick{position:absolute;left:var(--in);top:136px;width:max-content;max-width:min(320px,calc(100% - 2 * var(--in)));padding:var(--pl) 0 calc(var(--pl) - 8px);overflow:hidden;transition:opacity .24s ease-out,transform .3s cubic-bezier(.2,.7,.2,1)}
+.pick h2:focus,.det h3:focus{outline:none}   /* focus targets for screen readers on arrival, not controls */
+.pick h2{padding:0 var(--pl) 4px;font:600 24px/1.2 var(--display);font-weight:var(--p-hw)}
+.pick-s{padding:0 var(--pl) 2px;font:400 13px/16px var(--sans);color:var(--p-lo)}
+.pick-hw{padding:0 var(--pl) 12px;font:400 14px/20px var(--sans);color:var(--p-lo)}
+.d-st{font:400 13px/16px var(--sans);color:var(--p-lo);margin-bottom:2px}
+.pick-g button{display:block;width:100%;padding:8px var(--pl);border:0;background:transparent;color:var(--p-hi);font:600 17px/22px var(--sans);font-weight:var(--p-hw);text-align:left;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.pick-g small{display:block;font:400 13px/16px var(--sans);color:var(--p-lo)}
+.pick-g button:hover,.pick-g button:focus-visible,.pick-g button.on{background:var(--p-on-bg);color:var(--p-on-fg)}
+.pick-g button:is(:hover,:focus-visible,.on) small{color:inherit}
+.pick-g .smt{display:none}
+/* the list's number discs, the same numbers as on the building; they invert with their row */
+.pick-g button{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center}
+.pick-g button>:not(.pk-n){grid-column:2}
+.pk-n{grid-row:1 / span 2;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;font:600 13px/23px var(--sans);text-align:center}
+/* step 1: the floor numbers on the building's central column (pointer shortcut; the list is the keyboard path) */
+.flr{position:absolute;inset:0;pointer-events:none;transition:opacity .24s ease-out}
+.flr span{position:absolute;left:50.26%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--green);color:var(--cream);box-shadow:0 0 0 2px var(--cream);font:600 15px/34px var(--sans);text-align:center;cursor:pointer;pointer-events:auto;transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
+.flr [data-band="n2"]{top:32.04%}.flr [data-band="n1"]{top:49.12%}.flr [data-band="pb"]{top:63.01%}.flr [data-band="pk"]{top:75.19%}
+.flr span.on{background:var(--cream);color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.stg:not([data-view="building"]) .flr,.stg.zoff .flr,.exp.wait .flr{opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}
+.stg:not([data-view="building"]) .flr span,.stg.zoff .flr span,.exp.wait .flr span{pointer-events:none}
+html:not(.js) .flr{display:none}
+/* a floor's facts and plan, 40 px right of the facade while the floor is lit, its notch on the lit floor (script.js places it: left,
+   width and top of .finfo-w, the notch's height --nt) */
+.finfo-w{position:absolute;left:0;top:72px;width:320px;z-index:4;pointer-events:none;transition:top .24s cubic-bezier(.2,.7,.2,1)}
+.finfo{position:relative;max-width:320px;padding:var(--pl);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .15s ease-out,visibility 0s .15s,transform 0s .15s}
+.finfo.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s ease-out,transform .2s ease-out}
+.finfo::before{content:"";position:absolute;left:-11px;filter:drop-shadow(-2px 0 0 var(--cream));top:var(--nt,50%);margin-top:-11px;border-right:12px solid var(--p-bg);border-top:11px solid transparent;border-bottom:11px solid transparent;transition:top .24s cubic-bezier(.2,.7,.2,1)}
+.finfo h3{margin:2px 0 8px;font:600 22px/1.25 var(--display);font-weight:var(--p-hw)}
+.finfo .fi-e{margin-top:8px}
+.fi-plan{display:block;width:auto;height:clamp(0px,calc(100svh - var(--dock) - 470px),400px);margin:14px auto 0;border-radius:8px;background:var(--cream)}
+.stg:not([data-view="building"]) .finfo,.exp.cout .finfo,.exp.wait .finfo{opacity:0;visibility:hidden;pointer-events:none}
+.exp.cout .pick,.exp.wait .pick{opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s .2s}
+/* step 2 and the chosen flat: filled shapes, a veil outside the chosen flat, the point that leads inside, one panel at the bottom left */
+#stg-out,#stg-out path{pointer-events:none}
+.stg[data-view="floor"] #stg-out .fl{pointer-events:fill;cursor:pointer}
+.det{position:absolute;left:var(--in);bottom:var(--in);width:max-content;min-width:280px;max-width:min(360px,calc(100% - 2 * var(--in)));padding:var(--pl);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .15s ease-out,transform .15s ease-out,visibility 0s .15s}
+.det.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease-out,transform .4s cubic-bezier(.2,.7,.2,1)}
+.det p{max-width:none}
+.d-fl{font:400 14px/20px var(--sans);color:var(--p-lo)}
+.det h3{margin:2px 0 12px;font:600 22px/1.25 var(--display);font-weight:var(--p-hw)}
+.fb,.sw{display:flex;gap:8px}
+.fb button,.sw button{min-width:56px;height:44px;padding:0 14px;border:1.5px solid var(--p-fg);border-radius:var(--r-btn);background:transparent;color:var(--p-fg);font:600 17px/1 var(--sans);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.fb button:is(:hover,:focus-visible,.on){background:var(--p-on-bg);border-color:var(--p-on-bg);color:var(--p-on-fg)}
+/* Furnished / Unfurnished: one pill with the chosen half filled, the panel's version of the Dusk / Day switch, so it reads as a setting
+   and not as a third flat or as the way in */
+.sw{margin-top:16px;gap:2px;padding:3px;border:1px solid var(--p-line);border-radius:var(--r-btn)}
+.sw button{flex:1;height:38px;padding:0 12px;border:0;font-size:15px;white-space:nowrap}
+.sw button:hover{background:color-mix(in srgb,var(--p-fg) 14%,transparent)}
+.sw button[aria-pressed="true"]{background:var(--p-on-bg);color:var(--p-on-fg)}
+.d-info:not(:empty){margin-top:16px;padding-top:14px;border-top:1px solid var(--p-line)}
+.d-nm{font:600 clamp(24px,2vw,30px)/1.15 var(--display);letter-spacing:-.02em;color:var(--p-hi);font-weight:var(--p-hw);margin-bottom:4px}
+.d-ln{font:400 17px/27px var(--sans)}
+.d-pc{margin-top:6px;font:400 13px/18px var(--sans);color:var(--p-lo)}
+.dt.c .d-ln{font-size:15px;line-height:23px}
+.det .btn{width:100%;margin-top:12px}
+.b-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.b-links a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.soon{margin-top:12px;font-size:16px}
+.spot{position:absolute;width:44px;height:44px;padding:0;transform:translate(-22px,-22px);border:0;background:none;cursor:pointer;opacity:0;transition:opacity .15s ease-out}
+.spot.on{opacity:1;transition:opacity .3s ease-out}
+.spot:not(.on){pointer-events:none;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}   /* faded out: out of the pointer's way and of the Tab order */
+.spot-dot{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:3px solid var(--cream);border-radius:50%;background:var(--green);transition:background-color .15s ease-out,border-color .15s ease-out}
+.spot-dot::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border:1.5px solid var(--cream);border-radius:50%;opacity:0}
+.spot:hover .spot-dot,.spot:focus-visible .spot-dot{background:var(--cream);border-color:var(--green)}
+.spot-l{position:absolute;left:calc(50% + 20px);top:50%;transform:translateY(-50%);padding:2px 10px;border-radius:var(--r-btn);font:600 14px/20px var(--sans);white-space:nowrap}
+.spot-lft .spot-l{left:auto;right:calc(50% + 20px)}   /* a point near the right edge (OUT.*.side "l") */
+@keyframes ring{from{width:16px;height:16px;opacity:1}to{width:44px;height:44px;opacity:0}}
+/* the way back: top left, under the logo, in every view but the building */
+.back{position:absolute;left:var(--gut);top:128px;z-index:6;gap:10px;padding:0 18px 0 14px}
+.back-i{width:9px;height:9px;margin-left:3px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+@media (max-width:999.98px){.back{top:72px}}
+/* inside the flat: the tour's frame, a message at the bottom left */
+.stg-tour{position:absolute;inset:0;z-index:2;background:var(--ink);opacity:0;pointer-events:none}
+.stg-tour.under{z-index:0;opacity:1} /* embedded tour: it waits under the held frame, which then fades out */
+.stg-tour.show{opacity:1;pointer-events:auto}
+/* the hand-over through white (MEDIA.tour.fade): the site's off-white over the picture and the tour, under the panels and the way back */
+.stg-wash{position:absolute;inset:0;z-index:3;background:var(--cream);opacity:0;pointer-events:none;transition:opacity .32s ease-out}
+.stg.wash .stg-wash{opacity:1;transition:opacity .38s ease-in .06s}
+.stg.snap .stg-pic{transition:none!important}
+.stg.wash .stg-msg{background:none;color:var(--green);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}   /* "Loading the tour…" on the white: dark text, no panel */
+.stg.wash .stg-msg .txt{color:var(--green)}
+.stg.wash .stg-msg .btn.on-pic{background:var(--green);color:var(--cream);border-color:var(--green)}
+.stg-tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:50% 50%}
+/* entering a flat or the car park: the picture moves in a little toward the entry point (--zx, --zy: script.js, zoomIn) while it fades
+   to the tour. The stage clips it. Not with reduced motion (the class is not set). */
+.stg.zoom .stg-pic{scale:1.08;transition:opacity .4s ease-out,scale .7s cubic-bezier(.45,0,.3,1) .1s}
+.stg.picout .stg-pic{opacity:0;visibility:hidden;transition:opacity var(--po,.5s) ease-in-out var(--pd,0s),visibility 0s calc(var(--po,.5s) + var(--pd,0s)),scale .7s cubic-bezier(.45,0,.3,1) .1s}   /* the fade into the tour eases in and out */
+@media (prefers-reduced-motion:no-preference){.stg-msg{animation:msg-in .3s ease-out}}
+@keyframes msg-in{from{opacity:0}}
+.stg-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.stg-ui>*{pointer-events:auto}
+.stg-msg{position:absolute;left:var(--in);bottom:24px;max-width:calc(100% - 2 * var(--in));display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 20px;font:600 16px/1.4 var(--sans)}
+.stg-msg:empty{display:none}
+.stg-msg .txt{color:var(--p-fg)}
+.nojs{padding-block:24px;background:#fff}
+.nojs ul{margin:12px 0 0;padding-left:20px;font-size:16px}
+/* stacked layout (script.js sets data-lay="stack"): under 900 px wide, in a window narrower than 1.2, and for the views from above on
+   a stage under 1200 px wide. The picture on top, the panel under it on the green stage. */
+.stg[data-lay="stack"]{height:auto;min-height:calc(100svh - var(--dock));max-width:none}
+/* the building: the wide picture cut at the sides to about 3:4, centred on the building, as tall as leaves room for the floor buttons under it */
+.stg[data-lay="stack"] .stg-win{position:relative;height:min(calc(100vw * 4 / 3),calc(100svh - var(--dock) - 136px))}
+.stg[data-lay="stack"].small .stg-win,.stg[data-lay="stack"].small .stg-ui{height:min(75vw,calc(100svh - var(--dock) - 240px))}
+.stg[data-lay="stack"] .stg-ui{bottom:auto}
+.stg[data-lay="stack"] .pick{position:static;width:auto;max-width:none;margin:12px var(--in) 16px;padding:var(--pl)}
+.stg[data-lay="stack"] .finfo-w{position:static;display:block;width:auto;margin:0 var(--in) 16px}
+.stg[data-lay="stack"] .finfo{transform:none}
+.stg[data-lay="stack"] .finfo::before{display:none}
+.stg[data-lay="stack"] .finfo{max-width:none}
+.stg[data-lay="stack"] .finfo:not(.on),.exp.cout .stg[data-lay="stack"] .finfo{display:none}
+.stg[data-lay="stack"] .fi-plan{height:220px}
+/* the car park's plan is taller (its floor runs 6.1 m further back). A taller panel would push the card past the stage at 1440 x 852,
+   so the panel keeps the floor plans' size (same height, same width) and the plan is drawn inside it, centred, on the same white */
+.fi-plan.fi-pk{width:calc(clamp(0px,calc(100svh - var(--dock) - 470px),400px) * 520 / 1011);object-fit:contain;background:#fff}
+.stg[data-lay="stack"] .fi-plan.fi-pk{width:calc(220px * 520 / 1011)}
+.exp.cout .stg[data-lay="stack"] .pick{display:none}   /* off the building: the floor buttons leave no empty space under the picture */
+.stg[data-lay="stack"] .lite{right:12px;bottom:12px}
+.stg[data-lay="stack"] .lite button{min-height:44px}
+.stg[data-lay="stack"] .pick h2{padding:0 0 2px;font-size:18px}
+.stg[data-lay="stack"] .pick-s{padding:0 0 2px}
+.stg[data-lay="stack"] .pick-hw{padding:0 0 10px}
+.stg[data-lay="stack"] .pick-g .pk-n{display:none}   /* the label already says "Piso 3" */
+.stg[data-lay="stack"] .pick-g button{display:block}
+.stg[data-lay="stack"] .flr span{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:13px;line-height:28px}
+.stg[data-lay="stack"] .pick-g{display:flex;gap:6px}
+.stg[data-lay="stack"] .pick-g button{flex:1;height:48px;padding:0 4px;border:1.5px solid var(--p-fg);border-radius:var(--r-btn);font-size:15px;text-align:center;white-space:nowrap}
+.stg[data-lay="stack"] .pick-g :is(small,.lgt){display:none}
+.stg[data-lay="stack"] .pick-g .smt{display:inline}
+.stg[data-lay="stack"] .det{position:static;display:none;width:auto;min-width:0;max-width:none;margin:0 var(--in) 16px;padding:var(--pl);transform:none}
+.stg[data-lay="stack"] .det.on{display:block}
+/* the tour fills the window on phones; the menu, the logo and the way back stay above it */
+html.tour-full{overflow:hidden}
+.tour-full .stg-win{container-type:normal;overflow:visible}
+.tour-full .stg-tour,.tour-full .stg-ui{position:fixed;inset:0;height:auto;z-index:55}
+.tour-full .stg-wash{position:fixed;z-index:55}
+.tour-full .stg-ui{z-index:56}
+.tour-full .back{position:fixed;z-index:57}
+@media (prefers-reduced-motion:no-preference){
+  .stg[data-lay="stack"] .stg-win{transition:height .4s cubic-bezier(.4,0,.2,1)}
+  .spot.on .spot-dot::after{animation:ring 2s ease-out infinite}
+  .spot:hover .spot-dot::after,.spot:focus-visible .spot-dot::after{animation:none}
+  .dim,.hole,.zn,.fl{transition:opacity .15s ease-out,fill-opacity .15s ease-out,stroke-opacity .15s ease-out}   /* out: 150 ms */
+  .lit .dim,.hole.on,.zn.on,.fl.on{transition-duration:.2s}                                                       /* in: 200 ms */
+}
+@media (prefers-reduced-motion:reduce){
+  .open,.open *,.exp,.exp *,.exp *::before,.tm,.tm *,.tm *::before,.tm *::after,.btn,.c-sheet{transition:none!important;animation:none!important}
+}
+
+/* contact, footer */
+/* Book a visit: a full-width sheet of cream glass. In the wide layout the chooser's hold is longer by --rise and this section is pulled
+   up by the same amount, so the sheet scrolls in over the pinned building and stops with its top at 18% of the stage. Plain CSS: it
+   rises and lowers with the scroll itself. Stacked layout (phones): no pin, the sheet laps 24 px over the chooser. */
+:root{--S:calc(100svh - var(--dock));--rise:calc(.82 * var(--S))}
+.exp:has(.stg[data-lay="wide"])::after{height:calc(var(--hold) + var(--rise))}
+#contacto{position:relative;z-index:3;margin-top:-24px;background:transparent}
+.exp:has(.stg[data-lay="wide"]) + #contacto{margin-top:calc(-1 * var(--rise))}
+.c-sheet{position:relative;width:100%;min-height:var(--rise);padding:56px var(--gut) 32px;border-radius:28px 28px 0 0;background:rgb(245 240 232 / .60);
+ -webkit-backdrop-filter:blur(20px) saturate(160%) brightness(1.1);backdrop-filter:blur(20px) saturate(160%) brightness(1.1);
+ box-shadow:inset 0 0 32px rgb(255 255 255 / .12),0 -24px 64px rgb(0 0 0 / .28)}
+/* the rim: a 1 px line along the top edge and round the two top corners (a top padding masked down to a line) */
+.c-sheet::after,.c-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding-top:1px;background:rgb(255 255 255 / .35);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* the pointer's light: white only, 8% at its peak, no edge; under the text and the fields. The rim brightens to about .55 near the pointer. */
+.c-glow{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s ease-out;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,0px),rgb(255 255 255 / .08),rgb(255 255 255 / .05) 35%,rgb(255 255 255 / .015) 70%,rgb(255 255 255 / 0) 100%)}
+.c-glow::after{background:radial-gradient(280px circle at var(--mx,50%) 0,rgb(255 255 255 / .3),rgb(255 255 255 / .12) 50%,rgb(255 255 255 / 0) 100%)}
+.c-sheet.lit .c-glow{opacity:1;transition-duration:.3s}
+@media (hover:none),(prefers-reduced-motion:reduce){.c-glow{display:none}}
+.msg:has(+ #f-status:not(:empty)){display:none}   /* after a press the status line says it: once */
+/* the sheet and the chooser (script.js underSheet, the same test as inert): a control the sheet covers or cuts fades out; what is whole above it stays */
+.stg[data-lay="wide"] .finfo-w{transition:top .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease-out}
+.stg[data-lay="wide"] .back{transition:background-color .2s ease-out,color .2s ease-out,opacity .2s ease-out}
+.stg .cut{pointer-events:none!important}
+.stg :is(.pick,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{opacity:0!important}
+@media (prefers-reduced-motion:no-preference){.stg :is(.pick,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{transition:opacity .2s ease-out!important}}
+.stg[data-lay="wide"] .flr span{transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out,opacity .2s ease-out}
+@media (prefers-reduced-motion:reduce){.stg .cut,.stg[data-lay="wide"] .flr span{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.stg[data-lay="wide"] :is(.pick,.finfo-w,.det,.back,.lite,.flr){transition:none!important}}
+/* phone, phone, email: one per line, never broken inside. Labels in a narrow first column, so the three values share one left edge
+   and the two numbers stand digit under digit. */
+.c-tel{display:grid;grid-template-columns:max-content 1fr;column-gap:10px;font-variant-numeric:tabular-nums}
+.c-tel span{grid-column:1}
+.c-tel a{grid-column:2;justify-self:start;color:inherit;text-decoration:none;white-space:nowrap}
+.c-tel a:hover{text-decoration:underline}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.c-sheet{background:rgb(245 240 232 / .94)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.c-sheet{background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-top:1px solid var(--bd)}.c-sheet::after,.c-glow{display:none}}
+@keyframes sheet-in{from{transform:translateY(96px)}}
+.c-sheet .legal{position:relative;z-index:1;max-width:1120px;margin:40px auto 0;padding:0;color:var(--ink)}
+#h-book:focus{outline:0}   /* focused on arrival by script, as #g-cat h1 */
+.c-in{position:relative;z-index:1;max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:4fr 8fr;gap:56px}
+.c-in p{margin-top:16px}
+.c-logo{display:block;height:115px;width:auto;margin:57px 0 4px 11px}   /* the logo, in the space under the text; decorative */
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+input,select,textarea{min-height:48px;padding:8px 14px;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--sans)}
+textarea{min-height:112px;resize:vertical}
+form .msg{margin-top:16px;font-size:16px;font-weight:600;max-width:none}
+form .msg:empty{margin-top:0}
+/* the legal line: one quiet line at the very end of the last section of each page, 32 px above the page's end */
+.legal{padding-bottom:32px;font-size:14px;line-height:20px;color:var(--muted)}
+.legal p{max-width:none}
+.pg .legal{margin-top:64px;margin-bottom:-64px;padding-bottom:0}
+
+/* galeria.html and nosotros.html: white pages under the menu; the heading clears the logo */
+.pg{padding-top:144px;padding-bottom:96px}
+/* gallery: one row of photos per group, drifting from right to left (gallery.js); a group opens as a grid; a photo opens large */
+.g-row{margin-top:24px}
+.g-h{font-size:20px;line-height:1.2}
+.g-open{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.g-open span{font:400 14px/20px var(--sans);letter-spacing:0;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.g-open:hover span{color:var(--green)}
+.rail{--th:240px;display:flex;margin-inline:calc(-1 * var(--gut));padding-block:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-user-select:none;user-select:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing}
+.rail-set{display:flex;flex:none;gap:12px;padding-right:12px;box-sizing:border-box}
+.rail-set[hidden]{display:none}
+.rail.still .rail-set{padding-inline:var(--gut)}
+.g-t{display:block;flex:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--sage);cursor:pointer}
+.g-t img{display:block;width:100%;height:100%;object-fit:cover}
+.g-t:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+/* the caption: over the tile's lower edge, on hover (mouse) and on keyboard focus. It takes no room, so nothing moves. */
+.g-t{position:relative}
+.g-c{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 11px;background:linear-gradient(to bottom,rgb(10 12 10 / 0),rgb(10 12 10 / .7));color:#fff;font:600 14px/18px var(--sans);text-align:left;text-wrap:balance;opacity:0;pointer-events:none}
+.g-t:focus-visible .g-c{opacity:1}
+@media (hover:hover){.g-t:hover .g-c{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.g-c{transition:opacity .15s ease-out}}
+.rail .g-t{width:calc(var(--th) * 1.5);height:var(--th);cursor:inherit}
+.g-back{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--green);font:600 16px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#g-cat h1{margin-top:8px}
+#g-cat h1:focus{outline:0}
+.g-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.g-grid3 .g-t{width:100%;aspect-ratio:3/2}
+.lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(10 12 10 / .94)}
+.lb[hidden]{display:none}
+#lb-f{display:grid;place-items:center;width:100%;height:100%;padding:64px 76px;box-sizing:border-box}
+.lb img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 128px);border-radius:12px}
+.lb button{position:absolute;width:48px;height:48px;padding:0 0 4px;border:0;border-radius:999px;background:transparent;color:var(--cream);font:400 30px/1 var(--sans);cursor:pointer}
+.lb button[hidden]{display:none}
+.lb button:hover{background:rgb(245 240 232 / .14)}
+.lb button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+#lb-x{top:10px;right:14px}
+#lb-p{left:14px;top:calc(50% - 24px)}
+#lb-n{right:14px;top:calc(50% - 24px)}
+#lb-c{position:absolute;left:0;right:0;bottom:10px;max-width:none;margin:0;padding-inline:12px;text-align:center;font:400 14px/20px var(--sans);color:var(--cream)}
+#lb-c span{display:block}
+#lb-c .lb-t{font-weight:600;color:#fff}
+html.lb-on{overflow:hidden}
+html.lb-on .tm{z-index:90}   /* the menu stays above the open photo, so the language can still be switched there */
+@keyframes g-in{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.lb{animation:g-in .2s ease-out}}   /* no entrance fade on the page itself: a fade that has not finished leaves the heading pale */
+@media (max-width:1280px){.rail{--th:220px}}
+@media (max-width:1099.98px){.g-grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:899.98px){
+  .rail{--th:180px}
+  .g-row{margin-top:24px}
+  #lb-f{padding:64px 8px 108px}
+  #lb-c{bottom:22px}
+  #lb-p,#lb-n{top:auto;bottom:8px}
+}
+@media (max-width:599.98px){.g-grid3{grid-template-columns:1fr}}
+figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
+/* the intro: the picture about a third wide and as tall as the text beside it (at most 60% of the window or 560 px, at least 320 px),
+   cut to the balconies and the metal screen; the text stands centred against it, so both end together */
+.about-top{display:grid;grid-template-columns:36% 1fr;gap:48px;margin-top:32px;align-items:center}
+.about-p{margin:0;align-self:stretch}
+.about-p img{width:100%;height:100%;min-height:320px;max-height:min(60vh,560px);object-fit:cover;object-position:56% 50%}
+.about-l{display:block;margin-bottom:16px;font:600 24px/1.3 var(--display);letter-spacing:-.02em;color:var(--green)}
+.about-i p+p{margin-top:16px}
+.about-w{margin-top:56px}   /* the page's section step, as before the button row (.about-f) */
+.about-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.about-g img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:20px}
+.about-g h3{margin-bottom:8px}
+.about-g p{font-size:16px;line-height:1.5}
+.about-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:56px}
+.about-f p{font-size:14px;color:var(--muted)}
+
+@media (min-width:900px){   /* two columns: the legal line stands at the foot of the left one, so the sheet at rest is no higher than the form */
+  .c-sheet{padding-top:40px;padding-bottom:24px}
+  .c-sheet .legal{position:absolute;bottom:24px;left:max(var(--gut),calc(50% - 560px));width:calc((min(1120px,100% - 2 * var(--gut)) - 56px) / 3);margin:0}
+}
+@media (max-width:899.98px){
+  body{font-size:16px}
+  .c-sheet{padding:28px 16px 24px;border-radius:24px 24px 0 0}
+  @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-sheet{animation:sheet-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}}
+  .c-in{grid-template-columns:1fr;gap:20px}
+  .c-logo{width:44px;height:auto;margin:25px 0 2px 6px}
+  form{grid-template-columns:1fr;gap:12px}
+  #f-btn{width:100%}
+  .pg{padding-top:96px;padding-bottom:56px}
+  .pg .legal{margin-top:48px;margin-bottom:-24px}
+  .about-top{grid-template-columns:1fr;gap:20px;margin-top:24px}
+  .about-p img{height:auto;min-height:0;max-height:none;aspect-ratio:3/2}
+  .about-w{margin-top:48px}
+  .about-g{grid-template-columns:1fr;gap:24px}
+}
+
+/* ubicacion.html (ANIM-SPEC-4, 5b): one screen with the headline and a small still map, a sideways rail of seven advantage cards, then
+   the four groups of places (side by side from 1000 px, tabs below). The map is a tinted picture (make-map.py); names, dots and pin are
+   HTML on top of it, placed in % by ubicacion.js. */
+.l5{--S:calc(100svh - var(--dock));padding:88px var(--gut) 56px;max-width:calc(1440px + 2 * var(--gut));margin-inline:auto}
+.l5-top{display:grid;grid-template-columns:minmax(0,600px) 1fr;column-gap:32px}
+.l5-m{display:flex;flex-direction:column}   /* the map is as high as the text beside it, and at least the clamp below */
+.l5-t{padding-top:28px}   /* clears the logo (100 px high from 12 px) */
+.l5 h1{font:600 40px/1.15 var(--display);letter-spacing:-.02em}
+.l5-i{margin-top:12px;max-width:none;font:400 16px/1.55 var(--sans)}
+.l5-a{margin-top:12px;max-width:none;font:600 14px/20px var(--sans);color:var(--green)}
+.l5-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:12px;max-width:none}
+.sm{position:relative;container-type:size;width:100%;flex:1 0 auto;min-height:clamp(200px,calc(var(--S) - 540px),420px);border-radius:18px;overflow:hidden;background:var(--cream);--ar:2}
+.sm-in{position:absolute;left:50%;top:calc(50% + var(--dy,0px));width:max(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);transform:translate(-50%,-50%)}
+.sm-a,.sm-a img{display:block;width:100%;height:100%}
+.sm-a:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.sm-ov{position:absolute;inset:0;pointer-events:none}
+.sm-ov>*{position:absolute;transform:translate(-50%,-50%)}
+.sm-ov>[hidden]{display:none}
+.sm-nm,.sm-c{padding:3px 8px;border-radius:999px;background:rgb(247 243 236 / .88);color:var(--green);font:600 12px/16px var(--sans);white-space:nowrap}
+.sm-nm.sm-l{transform:translate(calc(-100% - 20px),-50%)}   /* an area's name stands left of the dot of the place that is in it */
+.sm-d{width:22px;height:22px;border-radius:50%;background:var(--green);color:var(--cream);box-shadow:0 0 0 2px var(--cream);font:600 12px/22px var(--sans);text-align:center}
+.sm-d.on{width:28px;height:28px;line-height:28px;box-shadow:0 0 0 2px #fff}
+.sm-pin{width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--cream)}
+.sm-tag{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:var(--green);color:var(--cream);font:600 13px/18px var(--sans);white-space:nowrap}
+.sm-c{position:absolute;right:8px;bottom:8px;padding:2px 8px;color:var(--ink);font:400 11px/14px var(--sans);text-decoration:none}
+.sm-c:hover,.sm-c:focus-visible{text-decoration:underline}
+.sm-chip{display:none}
+.l5-ap{margin-top:8px;max-width:none;font:400 12px/16px var(--sans);color:var(--muted)}
+.l5-dir{display:none}
+.l5-r{margin-top:12px}
+.l5-rh{display:flex;align-items:center;gap:12px;min-height:40px}
+.l5-rh h2{font:600 20px/1.2 var(--display)}
+.l5-pos{max-width:none;font:400 14px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.l5-ar{display:flex;gap:8px;margin-left:auto}
+.l5-ar button{display:grid;place-items:center;width:44px;height:44px;margin-block:-2px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.l5-ar svg{box-sizing:content-box;width:16px;height:16px;padding:10px;border:2px solid var(--green);border-radius:50%;background:#fff;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.l5-ar button[aria-disabled="true"]{opacity:.4;cursor:default}
+.l5-rail{display:flex;gap:20px;margin:4px calc(-1 * var(--gut)) 0;padding:4px var(--gut) 8px;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+.l5-rail::-webkit-scrollbar{display:none}
+.l5-rail.more-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 96px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 96px),transparent)}
+.l5-rail.more-l{-webkit-mask:linear-gradient(270deg,#000 calc(100% - 96px),transparent);mask:linear-gradient(270deg,#000 calc(100% - 96px),transparent)}
+.l5-rail.more-l.more-r{-webkit-mask:linear-gradient(90deg,transparent,#000 96px,#000 calc(100% - 96px),transparent);mask:linear-gradient(90deg,transparent,#000 96px,#000 calc(100% - 96px),transparent)}
+.adv{position:relative;flex:0 0 296px;display:flex;flex-direction:column;min-height:334px;border:2px solid rgb(28 69 50 / .12);border-radius:16px;overflow:hidden;background:#fff;scroll-snap-align:start}
+.adv.on{border-color:var(--green)}
+.adv-p{position:relative;margin:0;height:150px;background:var(--sage)}
+.adv-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adv-b{flex:1;display:flex;flex-direction:column;padding:12px 16px 12px}
+.adv-n{display:flex;align-items:flex-start;gap:6px;max-width:none}
+.adv-f{font:600 44px/1 var(--display);letter-spacing:-.02em;color:var(--green)}
+.adv-um{display:flex;flex-direction:column;padding-top:2px}
+.adv-u{font:600 17px/20px var(--sans);color:var(--green)}
+.adv-m{font:400 12px/16px var(--sans);color:var(--ink)}
+.adv-p .adv-n{position:absolute;left:24px;bottom:24px;gap:10px}
+.adv-p .adv-f{font-size:72px}
+.adv-p .adv-um{padding-top:8px}
+.adv h3{margin-top:10px;font:600 16px/1.3 var(--sans);letter-spacing:0}
+.adv-go{padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.adv-go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.adv-go:focus-visible{outline:none}
+.adv-go:focus-visible::after{outline:3px solid var(--green);outline-offset:-5px}
+.adv-t{margin-top:4px;max-width:none;font:400 13px/18px var(--sans)}
+.adv-c{position:relative;z-index:1;margin-top:auto;padding-top:8px;max-width:none;font:400 11px/14px var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.adv-c a{color:inherit}
+.l5-g{margin-top:56px}
+.l5-g>h2{font:600 24px/1.2 var(--display)}
+.l5-tabs{display:none}
+.l5-ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.pl{padding:20px 24px;border-radius:18px;background:var(--sage)}
+.pl h3{font:600 18px/1.25 var(--display)}
+.pl ul{margin:8px 0 0;padding:0;list-style:none}
+.pl li{display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+.pl li+li{border-top:1px solid rgb(28 69 50 / .15)}
+.pl-n{max-width:none;font:600 15px/1.3 var(--sans)}
+.pl-k{max-width:none;font:400 13px/1.35 var(--sans)}
+.pl-t{flex:none;display:flex;flex-direction:column;align-items:flex-end;max-width:112px;text-align:right}
+.pl-f{font:600 24px/1 var(--display);color:var(--green);font-variant-numeric:tabular-nums}
+.pl-u{margin-top:2px;font:400 11px/14px var(--sans)}
+.l5-note{margin-top:16px;max-width:none;font:400 12px/16px var(--sans);color:var(--muted)}
+.l5-cta{margin-top:48px}
+.l5 .legal{margin-top:48px;padding-bottom:0}
+@media (min-width:1200px) and (max-height:919.98px){   /* a short window: the two links move onto and under the map, as on the phone, so the cards end above the review bar */
+  .l5-t{padding-top:24px}
+  .l5-b{display:none}
+  .sm-chip{display:block;position:absolute;left:12px;bottom:12px;padding:13px 16px;border-radius:999px;background:var(--green);color:var(--cream);font:600 13px/18px var(--sans);pointer-events:none}   /* 44 px high; the whole map is the link */
+  .l5-ap{display:flex;align-items:center;justify-content:space-between;gap:0 16px}
+  .l5-dir{display:inline;position:relative;min-height:0;font-size:12px;line-height:16px}
+  .l5-dir::after{content:"";position:absolute;inset:-22px -8px -6px}   /* 44 px to the pointer */
+  .l5-r{margin-top:4px}
+}
+@media (min-width:1000px) and (max-width:1199.98px){   /* the map would be under 300 px wide beside the text: the top stacks */
+  .l5-top{grid-template-columns:1fr;row-gap:20px}
+  .l5-t{max-width:720px}
+  .sm{flex:none;min-height:0;aspect-ratio:2.4/1}
+}
+@media (max-width:999.98px){
+  .l5{padding:96px 16px 40px}
+  .l5-top{grid-template-columns:1fr;row-gap:16px}
+  .l5-t{padding-top:0}
+  .l5 h1{font-size:28px;line-height:1.18}
+  .l5-i{font-size:15px;line-height:1.5}
+  .l5-b{display:none}   /* the map carries "Abrir en Google Maps", and "Cómo llegar" stands under it */
+  .sm{flex:none;min-height:0;max-height:420px;aspect-ratio:686/514;border-radius:16px;--ar:1.3346}
+  .sm-chip{display:block;position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:999px;background:var(--green);color:var(--cream);font:600 13px/18px var(--sans);pointer-events:none}
+  .sm-c{right:6px;top:6px;bottom:auto}   /* the chip has the bottom edge */
+  .l5-ap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+  .l5-dir{display:inline-flex;font-size:14px}
+  .l5-ar{display:none}
+  .l5-rail{gap:12px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .adv{flex-basis:300px}
+  .l5-g{margin-top:40px}
+  .l5-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .l5-tabs button{position:relative;min-height:36px;padding:0 14px;border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font:600 14px/1 var(--sans);cursor:pointer}
+  .l5-tabs button::after{content:"";position:absolute;inset:-6px -2px}   /* 44 px to the finger */
+  .l5-tabs button[aria-selected="true"]{background:var(--green);color:var(--cream)}
+  .l5-ps{display:block;margin-top:16px}
+  .pl[hidden]{display:none}
+  .pl{padding:8px 16px}
+  .pl h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pl ul{margin-top:0}
+  .pl-t{max-width:150px}
+}
+@media (prefers-reduced-motion:no-preference){.sm-d{transition:width .15s ease-out,height .15s ease-out,line-height .15s ease-out}.adv{transition:border-color .15s ease-out}.l5-rail{scroll-behavior:smooth}}
+
+/* review layer: the only thing in the blue note style. Not part of the site. */
+#rv,#rv-panel,#rv-show{font:14px/20px system-ui,sans-serif;background:#EAF1FA;color:#1F3A5F;border-radius:0}
+#rv{position:fixed;left:0;right:0;bottom:0;z-index:40;height:48px;padding:0 var(--gut);display:flex;align-items:center;gap:16px;border-top:1px dashed #5B7FA8}
+#rv-now{flex:1;min-width:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rv-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv-var,#rv-pan{display:flex;align-items:center;gap:16px}
+#rv-pan{gap:10px}
+#rv button,#rv-panel button{min-height:44px;padding:0;border:0;background:none;color:#1F3A5F;font:inherit;text-decoration:underline;white-space:nowrap;cursor:pointer}
+#rv button:hover,#rv-panel button:hover,#rv button[aria-pressed="true"],#rv-panel button[aria-pressed="true"],#rv-all[aria-expanded="true"]{font-weight:600}
+#rv button:disabled{color:#5B7FA8;font-weight:400;text-decoration:none;cursor:default}
+#rv :focus-visible,#rv-panel :focus-visible,#rv-show:focus-visible{outline:3px solid #1F3A5F;outline-offset:-3px}
+#rv-panel{position:fixed;right:var(--gut);bottom:var(--dock);z-index:40;width:min(600px,100vw);max-height:70svh;overflow:auto;padding:4px 16px;border:1px dashed #5B7FA8}
+#rv-panel[hidden]{display:none}
+.rv-none #rv,.rv-none #rv-panel,.rv-none #rv-show{display:none!important}
+#rv-panel ul{list-style:none;margin:0;padding:0}
+#rv-panel li{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px dashed #5B7FA8}
+#rv-panel li:last-child{border:0}
+#rv-panel p{max-width:none;padding:12px 0}
+#rv-panel b{font-weight:600}
+#rv-panel select{min-height:32px;padding:2px 6px;border:1px solid #5B7FA8;border-radius:0;font:inherit;color:inherit}
+#rv-panel label{font:inherit;white-space:nowrap}
+.rv-btns{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 16px;max-width:50%}
+.rv-m{display:none}
+#rv-show{display:none;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;min-width:44px;min-height:44px;padding:0 8px;border:1px dashed #5B7FA8;text-decoration:underline;cursor:pointer}
+html.rv-off #rv,html.rv-off #rv-panel{display:none}
+html.js.rv-off #rv-show{display:block}
+@media (max-width:899.98px){
+  #rv{gap:12px}
+  #rv-time,#rv-var,#rv-pan{display:none}
+  #rv-panel{right:0}
+  .rv-m{display:contents}
+}

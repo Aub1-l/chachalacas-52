@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title data-i18n="title.index">Chachalacas 52, maqueta privada</title>
+<meta name="description" content="Chachalacas 52: cinco departamentos en tres niveles y estacionamiento en medio sótano, en Verónica Anzures, Ciudad de México." data-i18n-attr="content:desc.index">
+<script>if(location.hash==="#ubicacion"){location.replace("ubicacion.html");}document.documentElement.className="js";addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>   <!-- here too, not only in styles.css: the page-change slide must not wait for a stylesheet; the script keeps a slide the browser gives up out of the console -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido" data-i18n="skip">Ir al contenido</a>
+<a class="lg" href="index.html" aria-label="LMB Capital, inicio" data-i18n-attr="aria-label:logo"></a>
+<nav class="tm" id="tm" aria-label="Principal" data-i18n-attr="aria-label:nav">
+ <div class="tm-top">
+  <a class="tm-h" href="index.html" data-k="home" aria-current="true"><span data-i18n="nav.home">Inicio</span><span class="tm-u" aria-hidden="true"></span></a><span class="tm-dv" aria-hidden="true"></span>
+  <button type="button" class="tm-b" id="tm-b" aria-expanded="false" aria-controls="tm-l"><span class="tm-i" aria-hidden="true"></span><span class="tm-t">Menú</span></button>
+ </div>
+ <div class="tm-l" id="tm-l"><div class="tm-in">
+  <a href="index.html" data-k="home" aria-current="true"><span data-i18n="nav.home">Inicio</span><span class="tm-u" aria-hidden="true"></span></a>
+  <a href="index.html#departamentos" data-k="apts"><span data-i18n="nav.apts">Departamentos</span><span class="tm-u" aria-hidden="true"></span></a>
+  <a href="galeria.html" data-k="gal"><span data-i18n="nav.gal">Galería</span><span class="tm-u" aria-hidden="true"></span></a>
+  <a href="ubicacion.html" data-k="loc"><span data-i18n="nav.loc">Ubicación</span><span class="tm-u" aria-hidden="true"></span></a>
+  <a href="nosotros.html" data-k="about"><span data-i18n="nav.about">Nosotros</span><span class="tm-u" aria-hidden="true"></span></a>
+  <a class="tm-c" href="index.html#contacto" data-k="book"><span data-i18n="nav.book">Agenda una visita</span><span class="tm-u" aria-hidden="true"></span></a>
+  <span class="tm-lang" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma"><button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button><span class="tm-sep" aria-hidden="true">|</span><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></span>
+ </div></div>
+</nav>
+<main id="contenido" tabindex="-1">
+
+<section class="open" id="apertura" aria-labelledby="h-open">
+ <div class="open-track"><div class="open-stage" data-ttl="left">
+  <picture><img class="open-still" src="media/01-opening-magi2-first.jpg" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade"></picture>
+  <video class="open-v" data-part="1" muted playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+  <div class="open-box" id="open-box" aria-hidden="true"><video class="open-v" data-part="9" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><img id="open-last" src="media/chooser-dusk-v3.jpg" width="1920" height="1080" alt=""></div>
+  <div class="open-ttl on-dark"><h1 id="h-open" tabindex="-1">Chachalacas 52</h1><p>Verónica Anzures, Ciudad de México</p></div>
+  <div class="open-facts" id="oi-l" aria-hidden="true"></div>
+  <div class="open-f" id="oi-b"><button type="button" class="btn on-pic" id="open-go" data-i18n="open.go">Recorre el departamento</button></div>
+  <p class="open-hint on-dark" aria-hidden="true" data-i18n="open.hint">Desliza</p>
+  <button type="button" class="btn g" id="open-skip" data-i18n="open.skip">Saltar</button>
+ </div></div>
+ <ul class="vh" id="open-sr"></ul>
+</section>
+
+<section class="exp" id="departamentos" data-st="1" aria-labelledby="h-dep">
+<div class="stg" id="stg" data-view="building" data-lay="wide">
+ <button type="button" class="back btn g" id="stg-back" hidden><span class="back-i" aria-hidden="true"></span><span class="back-t"></span></button>
+ <div class="stg-win" id="stg-win">
+  <div class="stg-pic" id="bld">
+   <img id="stg-still" src="media/chooser-dusk-v3.jpg" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade">
+   <div id="stg-vid"></div>
+   <img id="stg-hd" alt="" hidden>
+   <svg id="stg-zones" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs><mask id="m-zones" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="#fff"/><path class="hole" data-band="n2"/><path class="hole" data-band="n1"/><path class="hole" data-band="pb"/><path class="hole" data-band="pk"/></mask></defs>
+    <rect class="dim" width="1920" height="1080" mask="url(#m-zones)"/>
+    <path class="zn" data-band="n2"/><path class="zn" data-band="n1"/><path class="zn" data-band="pb"/><path class="zn" data-band="pk"/>
+   </svg>
+   <div class="flr" aria-hidden="true"><span data-band="n2">3</span><span data-band="n1">2</span><span data-band="pb">1</span><span data-band="pk" data-i18n="badge.pk">E</span></div>
+   <svg id="stg-out" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="m-out" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="#fff"/><path class="hole"/><path class="hole"/></mask></defs><rect class="dim" width="1920" height="1080" mask="url(#m-out)"/><path class="fl"/><path class="fl"/></svg>
+   <button type="button" class="spot" id="stg-spot" hidden><span class="spot-dot" aria-hidden="true"></span><span class="spot-l gp"></span></button>
+  </div>
+  <div class="stg-tour" id="stg-tour" hidden></div>
+  <div class="lite jsonly" id="lite" role="group" aria-label="Luz del día" data-i18n-attr="aria-label:light.group"><button type="button" data-lite="dusk" aria-pressed="true" data-i18n="light.dusk">Atardecer</button><button type="button" data-lite="day" aria-pressed="false" data-i18n="light.day">Día</button></div>
+ </div>
+ <div class="pick gp" id="pick">
+  <p class="pick-s" data-i18n="pick.step">Paso 1 de 2</p>
+  <h2 id="h-dep" tabindex="-1" data-i18n="pick.h">Elige un piso</h2>
+  <p class="pick-hw" data-i18n="pick.how">En el edificio o en la lista.</p>
+  <div class="pick-g jsonly" role="group" aria-labelledby="h-dep">
+   <button type="button" data-k="n2"><span class="pk-n" aria-hidden="true">3</span><span data-i18n-args="n=3" data-i18n="floor">Piso 3</span><small data-i18n-args="a=301,b=302" data-i18n="apts2">Departamentos 301 y 302</small></button>
+   <button type="button" data-k="n1"><span class="pk-n" aria-hidden="true">2</span><span data-i18n-args="n=2" data-i18n="floor">Piso 2</span><small data-i18n-args="a=201,b=202" data-i18n="apts2">Departamentos 201 y 202</small></button>
+   <button type="button" data-k="pb"><span class="pk-n" aria-hidden="true">1</span><span data-i18n-args="n=1" data-i18n="floor">Piso 1</span><small data-i18n-args="k=101" data-i18n="apt1">Departamento 101</small></button>
+   <button type="button" data-k="pk" aria-label="Estacionamiento, medio sótano" data-i18n-attr="aria-label:parking.aria"><span class="pk-n" aria-hidden="true" data-i18n="badge.pk">E</span><span class="lgt" data-i18n="parking">Estacionamiento</span><span class="smt" data-i18n="parking.short">Estac.</span><small data-i18n="halfbase">Medio sótano</small></button>
+  </div>
+ </div>
+ <div class="finfo-w"><div class="finfo gp" id="finfo" aria-hidden="true"></div></div>
+ <div class="det gp" id="det"></div>
+ <div class="stg-ui" id="stg-ui"></div>
+</div>
+<noscript><div class="nojs site"><p>Activa JavaScript para elegir un piso.</p><ul><li>Departamento 101, Piso 1: aprox. 140 m², 3 recámaras, 3 baños + WC, 2 estacionamientos, MXN 9,000,000. Por confirmar.</li><li>Departamento 201, Piso 2: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 202, Piso 2: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 301, Piso 3: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 302, Piso 3: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li></ul></div></noscript>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="h-book">
+<div class="c-sheet"><span class="c-glow" aria-hidden="true"></span><div class="c-in">
+<div><h2 id="h-book" tabindex="-1" data-i18n="book.h">Agenda una visita</h2><p data-i18n="book.p">Cuéntanos qué departamento te interesa.</p><p class="c-tel" data-i18n-html="book.p2"><span>Tel.</span><a href="tel:+525548906499">(55) 4890 6499</a><a href="tel:+525564355741">(55) 6435 5741</a><span>Correo</span><a href="mailto:info@lmb-capital.com">info@lmb-capital.com</a></p><img class="c-logo" src="images/lmb-capital-logo.svg" width="238" height="360" alt="" loading="lazy"></div>
+<form id="f" autocomplete="off" novalidate>
+<div class="fld"><label for="f-nombre" data-i18n="f.name">Nombre</label><input id="f-nombre" type="text" autocomplete="off"></div>
+<div class="fld"><label for="f-mail" data-i18n="f.mail">Correo electrónico</label><input id="f-mail" type="text" inputmode="email" autocomplete="off"></div>
+<div class="fld"><label for="f-tel" data-i18n="f.tel">Teléfono</label><input id="f-tel" type="text" inputmode="tel" autocomplete="off"></div>
+<div class="fld"><label for="f-depto" data-i18n="f.apt">Departamento de interés</label><select id="f-depto" autocomplete="off"><option value="" data-i18n="f.pick">Elige una opción</option><option value="101" data-i18n-args="k=101,n=1" data-i18n="f.opt">101, Piso 1</option><option value="201" data-i18n-args="k=201,n=2" data-i18n="f.opt">201, Piso 2</option><option value="202" data-i18n-args="k=202,n=2" data-i18n="f.opt">202, Piso 2</option><option value="301" data-i18n-args="k=301,n=3" data-i18n="f.opt">301, Piso 3</option><option value="302" data-i18n-args="k=302,n=3" data-i18n="f.opt">302, Piso 3</option></select></div>
+<div class="fld full"><label for="f-msg" data-i18n="f.msg">Mensaje</label><textarea id="f-msg" autocomplete="off"></textarea></div>
+<div class="full"><button type="button" class="btn pri" id="f-btn" data-i18n="nav.book">Agenda una visita</button>
+<p class="msg" data-i18n="f.line">Maqueta: este formulario no envía nada</p>
+<p class="msg" id="f-status" role="status"></p></div>
+</form></div>
+<footer class="legal"><p data-i18n="legal">Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. · Aviso de privacidad: pendiente de revisión legal</p></footer>
+</div>
+</section>
+</main>
+<aside id="rv" class="jsonly" lang="en" aria-label="Review">
+<p id="rv-now">Private mock-up. Images and facts to be confirmed.</p>
+<span id="rv-time"></span>
+<button type="button" id="rv-replay" disabled>Replay</button>
+<span id="rv-var" role="group" aria-label="Version"><button type="button" data-var="real" aria-pressed="false" disabled title="No such version yet">Realistic</button><button type="button" data-var="blender" aria-pressed="false" disabled title="No such version yet">Blender</button><button type="button" data-var="ai" aria-pressed="false" disabled title="No such version yet">AI</button><button type="button" data-var="old" aria-pressed="false" disabled title="No such version yet">Old path</button></span>
+<span id="rv-pan" role="group" aria-label="Panel style">Panels <button type="button" data-pan="1" aria-pressed="true">1</button><button type="button" data-pan="2" aria-pressed="false">2</button><button type="button" data-pan="3" aria-pressed="false">3</button></span>
+<button type="button" id="rv-all" aria-expanded="false" aria-controls="rv-panel">All animations</button>
+<button type="button" id="rv-hide">Hide review</button>
+</aside>
+<div id="rv-panel" class="jsonly" lang="en" role="dialog" aria-label="All animations" hidden></div>
+<button type="button" id="rv-show" class="jsonly" lang="en">Review</button>
+<script src="i18n.js"></script>
+<script src="menu.js"></script>
+<script src="media-set.js"></script>
+<script src="script.js"></script>
+<script src="lens.js"></script>
+</body>
+</html>
