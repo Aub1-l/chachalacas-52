@@ -205,6 +205,10 @@ html:not(.js) .open-stage{height:100svh}
 .open-box{position:absolute;left:0;top:0;width:calc(1920px * var(--s,1));height:calc(1080px * var(--s,1));transform:translate(var(--tx,0px),var(--ty,0px));opacity:0;pointer-events:none}
 .open-box>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .open-v,.open-box,#open-skip{display:none}
+/* at rest (page not yet scrolled into the film) the sharp facade shows and the film waits under it; it dissolves in at the first scroll
+   and out again back at the top (script.js: .rest, MEDIA.open.rest). Beats the .rdy rules below on specificity. */
+.js .open-stage.rest .open-v[data-part="1"]{opacity:0}
+@media (prefers-reduced-motion:no-preference){.open-v[data-part="1"]{transition:opacity .4s ease}}
 html:not(.js) .open-f,.open-f #open-go{display:none}
 .open-ttl{position:absolute;left:var(--gut);bottom:12%}
 .open-stage[data-ttl="right"] .open-ttl{left:auto;right:var(--gut);text-align:right}
@@ -305,7 +309,7 @@ html:not(.js) .open-facts{display:none}
      window shows the middle 32 % of the picture) and stands on the bottom edge; above it the same picture, blurred, carries the sky
      up to the top, and the sharp picture's top edge fades into it. From about 430 px of width per 765 px of height it covers the stage. */
   .open-stage{min-height:480px}
-  .open-stage::before{content:"";position:absolute;inset:-32px;background:url(media/01-opening-magi2-first.jpg) 50% 0/cover no-repeat;filter:blur(24px)}
+  .open-stage::before{content:"";position:absolute;inset:-32px;background:url(media/01-opening-rest-1920.jpg) 50% 0/cover no-repeat;filter:blur(24px)}
   .open-still{top:auto;bottom:0;height:min(100%,178vw);object-position:50% 100%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 12%);mask-image:linear-gradient(to bottom,rgb(0 0 0 / 0),#000 12%)}
   .open-stage .open-ttl,.open-stage[data-ttl="right"] .open-ttl{left:var(--gut);right:auto;top:76px;bottom:auto;text-align:left}
   .open-ttl h1{font-size:min(11.4vw,56px)}

@@ -51,6 +51,7 @@
   function inn(n, k, empty) { var x = SET.into[k]; return { n: n, name: "Into " + k, src: x.src, rev: x.rev, dur: x.dur, eye: x.eye, eyeEmpty: empty || null }; }
   var MEDIA = {
     open: { ready: true,                                          // false = no Blender opening: AI clip by default, crossfade stand-in for the return
+      rest: true,   // realistic version: at rest the sharp facade (index.html, media/01-opening-rest-*.jpg) shows, the film dissolves in at the first scroll; false = the film's own first frame at rest, as before 10 Dec 2026
       ret: { n: 9, name: "Opening return to chooser", src: SET.ret.src, dur: SET.ret.dur },
       v: {
         /* the realistic dusk pair (MAGI-2, approved 9 Dec 2026): same path as the Blender clip, so the same cues; it has its own return (ret) */
@@ -69,7 +70,7 @@
        encodes, cut to the phone frame. film: false = the still only, as before. path: where the phone's window sits on the frame, as a
        share of its width, by clip time (the building's middle, then 201's balcony left of centre, then the room); measured on the clip's
        frames every 0.25 to 0.5 s. zoom: by then the picture has grown from the still's fit (178vw, blurred sky above) to fill the stage. */
-    openPhone: { still: "media/01-opening-magi2-first.jpg", film: true, src: "media/01-opening-magi2-960.mp4", ret: "media/09-opening-return-magi2-960.mp4",
+    openPhone: { still: "media/01-opening-rest-1920.jpg", film: true, src: "media/01-opening-magi2-960.mp4", ret: "media/09-opening-return-magi2-960.mp4",
                  path: [[0, 0.5], [3.5, 0.5], [5, 0.42], [9.5, 0.5]], zoom: 3 },
     /* the chooser still in two lights (the realistic pair, 2880 x 1620, same shot as the Blender frame). clip: the Blender frame every
        fly-in starts on and the opening's return ends on; a 300 ms crossfade joins it to the still that shows. */
@@ -383,8 +384,14 @@
   var ttl = $(".open-ttl"), oiB = $("#oi-b"), oiL = [], GO_STAY = 1.5, oGo = $("#open-go"), oSkip = $("#open-skip"), oHint = $(".open-hint"), oEnd = null;
   /* src: clip asked for; has: clip v1 holds; has9: v9 holds clip 9; ph: part playing in a replay; on1, on9: that part is really playing;
      seg: part the label names; gone: the film has ended at the bottom of its track and the chooser under it shows */
-  var O = { cur: 0, want: 0, shown: -1, shown9: -1, raf: 0, last: 0, play: false, ph: 1, on1: false, on9: false, vis: false, src: "", has: "", has9: false, rid: 0, seg: 1, gone: false, dir: 0, pp: 0 };
+  var O = { cur: 0, want: 0, shown: -1, shown9: -1, raf: 0, last: 0, play: false, ph: 1, on1: false, on9: false, vis: false, src: "", has: "", has9: false, rid: 0, seg: 1, gone: false, dir: 0, pp: 0, rel: -1e9 };   /* rel: when the film last left rest (MEDIA.open.rest) */
   function ov() { return MEDIA.open.v[VAR.open]; }
+  var oSrc1 = $(".open-stage source"), SHARP = [oSrc1.srcset, oStill.srcset, oStill.getAttribute("src")];   /* index.html: the sharp facade */
+  function sharp() { return MEDIA.open.rest && VAR.open === "real"; }   /* the sharp facade is the still and the film waits for the first scroll */
+  function oPic() {   /* srcset wins over src, so all three are set; unchanged ones are left alone so the picture does not load again */
+    var s = sharp(), f = ov().first;
+    [[oSrc1, "srcset", s ? SHARP[0] : f], [oStill, "srcset", s ? SHARP[1] : f], [oStill, "src", s ? SHARP[2] : f]].forEach(function (x) { if (x[0].getAttribute(x[1]) !== x[2]) { x[0].setAttribute(x[1], x[2]); } });
+  }
   var OFF = false;   /* true once the visitor has gone past the chooser's first step: the opening then takes no room above the chooser */
   function film() { return (wide() || PF) && !rm() && !OFF; }
   /* ---- the phone film: armed once its two clips are loaded and seek, and only if the visitor is still at the top (the track then adds
@@ -422,7 +429,7 @@
     return P[P.length - 1][1];
   }
   function pRect(t, W, H) {
-    var bh = Math.min(H, 1.78 * W), h0 = Math.max(bh, W * 9 / 16), h1 = Math.max(H, W * 9 / 16), z = smooth(t / OP.zoom), h = h0 + (h1 - h0) * z, fw = h * 16 / 9;
+    var bh = Math.min(H, 1.78 * window.innerWidth), h0 =   /* 178vw as styles.css has it: vw counts a classic scrollbar, the stage's width does not */ Math.max(bh, W * 9 / 16), h1 = Math.max(H, W * 9 / 16), z = smooth(t / OP.zoom), h = h0 + (h1 - h0) * z, fw = h * 16 / 9;
     return { x: clamp(W / 2 - pathX(t) * fw, W - fw, 0), y: (H - h) * (1 - z / 2), h: h, z: z, bh: bh, h1: h1 };
   }
   function pPlace(cur, q, W, H) {
@@ -487,7 +494,7 @@
   }
   function oSetVar(key) {
     VAR.open = key;
-    oStill.src = ov().first;
+    oPic();
     oApply();
     if (film()) { oLoad(); }
     if (COV === "open") { oLabel(); }
@@ -496,6 +503,9 @@
   /* what shows when, by film time cur (seconds) and scroll progress p */
   function oPanels(cur, p) {
     var c = ov().cues, a = d1(), q = clamp((cur - a) / d9(), 0, 1), end = cur >= tot() - 1e-3, ret = cur > a + 1e-3, back = cur > a + GO_STAY,   /* ret: the return has started; back: the panel and its button have left, GO_STAY seconds into it */ W = oStage.clientWidth, H = oStage.clientHeight, gone;
+    var rest = sharp() && !O.play && p <= 0 && cur === 0;   /* the film hidden over the sharp facade until the page moves, and again once it is back on frame 0 */
+    if (!rest && oStage.classList.contains("rest")) { O.rel = performance.now(); }
+    oStage.classList.toggle("rest", rest);
     ttl.classList.toggle("out", cur >= c.title);
     oiL.forEach(function (el, i) {
       var was = el.classList.contains("on"), on = cur >= c.f[i] && !ret;
@@ -544,6 +554,7 @@
       p = oProg();
       if (p !== O.pp) { O.dir = p - O.pp; O.pp = p; }   /* which way the page last moved */
       O.want = p < 0.80 ? a * clamp((p - 0.05) / 0.65, 0, 1) : a + d9() * clamp((p - 0.80) / 0.14, 0, 1);
+      if (sharp() && O.cur === 0 && (oStage.classList.contains("rest") || t - O.rel < 350)) { O.want = 0; }   /* leaving rest: frame 0 holds while the film dissolves in (400 ms), even after a fast flick */
       O.cur += (O.want - O.cur) * (1 - Math.exp(-dt / (O.cur < a ? 120 : 80)));   /* eased chase: 120 ms on the way in, 80 ms on the return */
       if (Math.abs(O.want - O.cur) < 1 / 48) { O.cur = O.want; }
       owed = oSeek();
@@ -551,7 +562,7 @@
     oPanels(O.cur, p);
     cover();
     if (COV === "open") { time(O.cur, tot()); }
-    if (O.play || (O.vis && film() && (O.cur !== O.want || owed))) { O.raf = requestAnimationFrame(tick); }
+    if (O.play || (O.vis && film() && (O.cur !== O.want || owed || t - O.rel < 400))) { O.raf = requestAnimationFrame(tick); }
   }
   /* the dock's label follows what is on screen: the stage that covers at least half of the window */
   function half(el) { var r = el.getBoundingClientRect(); return Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= window.innerHeight / 2; }
@@ -1670,7 +1681,7 @@
     });
   }
   facts4();
-  oStill.src = ov().first;
+  oPic();
   /* phones: the film's clips are fetched only once the still is on screen */
   if (oStill.decode) { oStill.decode().then(function () { requestAnimationFrame(phoneArm); }, function () {}); } else { oStill.addEventListener("load", phoneArm); }
   if (wide() && rm()) {
