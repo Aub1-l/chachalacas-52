@@ -276,4 +276,6 @@
   draw();
   /* arriving with an anchor (index.html#contacto on a phone lands here with it): the blocks drawn above exist now */
   if (location.hash.length > 1 && $(location.hash.slice(1))) { $(location.hash.slice(1)).scrollIntoView(); }
+  /* opening the link again (from WhatsApp, a new tab) starts at the top, not where Safari last left the page (Aubin, 11 Dec 2026) */
+  else { if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; } window.scrollTo(0, 0); }
 })();
