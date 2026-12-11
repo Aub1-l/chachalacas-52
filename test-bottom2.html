@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bottom test 2</title>
+<style>body{margin:0;font:16px -apple-system,system-ui,sans-serif;background:#fff}main{padding:20px 20px 400px}p{margin:0 0 12px}
+.b{position:fixed;height:48px;border-radius:24px;background:#15473F;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#b1{left:16px;width:calc(50% - 24px);bottom:-20px}#b2{right:16px;width:calc(50% - 24px);bottom:-40px}</style></head><body><main>
+<p><b>Bottom test 2</b> (for Jarvis). Open in Safari, scroll a little so the bottom bar shows, screenshot. Then scroll down so the bar shrinks, screenshot again.</p><p id="o">...</p>
+<p>Left button: 20 below the page edge. Right button: 40 below the page edge.</p>
+<script>for(let i=0;i<60;i++)document.write('<p>line '+(i+1)+'</p>')</script></main>
+<div class="b" id="b1">left: -20</div><div class="b" id="b2">right: -40</div>
+<script>function s(){document.getElementById('o').textContent='innerHeight '+innerHeight+' | screen '+screen.height}s();addEventListener('resize',s)</script></body></html>
