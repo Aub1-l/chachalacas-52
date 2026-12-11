@@ -26,11 +26,11 @@ window.BCH_DATA = (function () {
       readyMs: 12000
     },
     /* building amenities, both versions. status: "tbc" = shown with "Por confirmar", "yes" = shown, "off" = not drawn.
-       title and line are i18n keys. pic: swap the file here. tour: a key of tour.stops (phone only). plan: opens in the phone viewer. */
+       title, line and note (a second small line) are i18n keys. pic: the phone's car park photo (the others are icon rows; the computer panel shows no photos). tour: a key of tour.stops (phone only). plan: opens in the phone viewer. */
     amenities: [
-      { id: "pk", title: "am.pk", line: "am.pk.l", pic: "media/gallery/carpark-from-rear-v3-720.jpg", status: "yes", tour: "pk", plan: "media/phone/plan-parking-1000.jpg" },
-      { id: "lift", title: "am.lift", line: "am.lift.l", pic: "media/gallery/hallway-lift-720.jpg", status: "yes" },   // passenger lift: listed (Aubin, 10 Dec 2026)
-      { id: "bike", title: "am.bike", line: "am.bike.l", pic: "media/phone/loc-ecobici-800.jpg", status: "yes" },
+      { id: "pk", title: "am.pk", line: "am.pk.l", note: "am.pk.lift", pic: "media/gallery/carpark-from-rear-v3-720.jpg", status: "yes", tour: "pk", plan: "media/phone/plan-parking-1000.jpg" },
+      { id: "lift", title: "am.lift", line: "am.lift.l", status: "yes" },   // passenger lift: listed (Aubin, 10 Dec 2026); an icon row, no photo (11 Dec)
+      { id: "sec", title: "am.sec", line: "am.sec.l", status: "yes" },   // replaces the Ecobici tile (Aubin, 11 Dec 2026); an icon row, no photo
       { id: "roof", title: "am.roof", status: "off" },    // Aubin, 10 Dec 2026: out
       { id: "store", title: "am.store", status: "off" }   // Aubin, 10 Dec 2026: out
     ],

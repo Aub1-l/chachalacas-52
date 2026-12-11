@@ -18,8 +18,9 @@
 .m-top.clear :is(.m-lang,.m-lang button,.m-idx-b){color:var(--cream);text-shadow:0 1px 2px rgb(0 0 0 / .6),0 0 16px rgb(0 0 0 / .5)}
 .m-top.clear .m-ic{box-shadow:0 1px 2px rgb(0 0 0 / .4)}
 .m-top.clear :focus-visible{outline-color:var(--cream)}
-.m-act{position:fixed;left:0;right:0;bottom:var(--dock);z-index:55;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgb(21 71 63 / .12)}
-.m-act .btn{width:100%;min-height:48px}
+/* the Book a visit button floats over the page, no band: 12 px above the bottom edge, or the home indicator's inset where that is larger */
+.m-act{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(var(--dock) + max(12px,env(safe-area-inset-bottom)));z-index:55}
+.m-act .btn{width:100%;min-height:48px;box-shadow:0 6px 20px rgb(0 0 0 / .28),0 1px 3px rgb(0 0 0 / .2)}
 .m-act.off,html:is(.m-modal,.lb-on) .m-act{opacity:0;pointer-events:none;visibility:hidden}
 html:is(.m-modal,.lb-on) .m-top{opacity:0;pointer-events:none;visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
@@ -44,7 +45,7 @@ html.m-lock{overflow:hidden}
 /* the other pages under 900 px: the bars replace the floating menu and the corner logo; the gallery's heading clears the top bar */
 @media (max-width:899.98px){
   html.m-bars:not(.m-page) :is(.tm,.lg){display:none}
-  html.m-bars:not(.m-page) body{padding-bottom:calc(var(--dock) + 64px + env(safe-area-inset-bottom))}
+  html.m-bars:not(.m-page) body{padding-bottom:calc(var(--dock) + 60px + max(12px,env(safe-area-inset-bottom)))}   /* the page's end clears the floating button by 12 px */
   html.m-bars:not(.m-page) .pg{padding-top:80px}
   html.m-bars:not(.m-page) .l5{padding-top:80px}
 }
@@ -140,7 +141,7 @@ html.m-frame body{padding:0;background:#d6d6d2}
 .js #m-gal:empty{min-height:1200px}
 .m-page #lb-img,.m-ph img{-webkit-user-drag:none;user-select:none}
 
-/* amenities (amenities.js, data-mode="phone"): the car park full width with its tour and plan, the others in halves */
+/* amenities (amenities.js, data-mode="phone"): the car park full width with its tour and plan, then the others as icon rows */
 .am-g{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;margin-top:20px}
 .m-page .am-g{padding-inline:16px;max-width:560px;margin-inline:auto;box-sizing:content-box}
 @media (min-width:600px){.m-page .am-g{padding-inline:max(16px,calc((100% - 560px) / 2))}}
@@ -150,6 +151,12 @@ html.m-frame body{padding:0;background:#d6d6d2}
 .am-t p{margin-top:4px;font-size:16px;line-height:1.45}
 .am-t .am-tbc{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--sage);color:var(--muted);font-size:13px;line-height:18px}
 .am-big{grid-column:1/-1}
+.am-row{grid-column:1/-1;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
+.am-row>:not(.pk-n){grid-column:2}
+.am-row .pk-n{display:grid;place-items:center;width:40px;height:40px;color:var(--green)}
+.am-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.am-t.am-row h3{margin-top:0}
+.am-t.am-row p{margin-top:2px}
 .am-big img{aspect-ratio:16/9}
 .am-big .m-tb{width:100%;min-height:52px;margin-top:16px}
 .am-big .m-pl{margin-top:4px}
@@ -190,7 +197,6 @@ html.m-frame body{padding:0;background:#d6d6d2}
 .m-gr .m-row{margin-top:16px}   /* the same 16 px under every heading, one line or two */
 
 /* About: the building picture, the lead, three principles with a small picture each */
-.m-about-p{width:100%;height:auto;aspect-ratio:3/2;max-width:720px;margin:0 auto 24px;object-fit:cover;object-position:56% 50%}
 .m-about{padding-top:56px}
 .m-about-l{margin-top:12px;font:600 20px/1.35 var(--display);letter-spacing:-.01em;color:var(--green)}
 .m-prin{margin:24px 0 0;padding:0;list-style:none}

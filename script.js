@@ -222,23 +222,17 @@
   var con = $("#contacto"), sheet = $(".c-sheet"), RISE = { raf: 0, cut: false };
   /* how much of the stage the sheet takes when it rests (--rise, wide layout): half, or as much as its content needs, at most 82% */
   function fit() {
-    var S = window.innerHeight - dockPx(), r, bb, g, am = $("#amenidades"), rest = $(".c-rest"), lg = $(".c-sheet .legal"), lo = $(".c-in .c-logo"), a, b;
-    /* the amenities band (amenities.js) follows the form, reached by scrolling on. The sheet rests (RISE.rest, set on .c-rest as --rest)
-       exactly where it rested without the band, measured with the band out; the chooser stays pinned under the band too (RISE.h). The gap
-       above the band (--am-gap, 40 px) shrinks on short windows so that at the page's end the booking heading stays below the menu pill
-       (its foot at 56 px; 8 px to spare), down to 16 px. RISE.b: what the band adds to the page, for the stacked arrival (enquire). */
-    bb = am && am.offsetHeight ? am.offsetHeight : 0;
+    var S = window.innerHeight - dockPx(), r, rest = $(".c-rest"), lg = $(".c-sheet .legal"), lo = $(".c-in .c-logo"), a, b;
+    /* the sheet rests (RISE.rest, set on .c-rest as --rest, and --rise) as high as its content, measured at no minimum height */
     if ($("#stg").getAttribute("data-lay") !== "wide") {
-      root.style.setProperty("--rise", ""); root.style.setProperty("--rest", ""); root.style.setProperty("--am-gap", "");
-      RISE.h = RISE.rest = 0; RISE.b = bb ? 40 + bb : 0;
+      root.style.setProperty("--rise", ""); root.style.setProperty("--rest", "");
+      RISE.h = RISE.rest = 0;
     } else {
       sheet.style.minHeight = rest.style.minHeight = "0px";
-      if (am) { am.style.display = "none"; } r = sheet.offsetHeight; if (am) { am.style.display = ""; }
+      r = sheet.offsetHeight;
       sheet.style.minHeight = rest.style.minHeight = "";
-      RISE.rest = Math.round(Math.max(0.5 * S, Math.min(r, 0.82 * S)));
-      g = bb ? Math.max(16, Math.min(40, S - 24 - RISE.rest - bb)) : 0;   /* end: sheet top S - RISE.h, heading 40 below it, at 64 or lower */
-      RISE.h = RISE.rest + (bb ? g + bb : 0); RISE.b = bb ? g + bb : 0;
-      root.style.setProperty("--rest", RISE.rest + "px"); root.style.setProperty("--am-gap", g + "px"); root.style.setProperty("--rise", RISE.h + "px");
+      RISE.rest = RISE.h = Math.round(Math.max(0.5 * S, Math.min(r, 0.82 * S)));
+      root.style.setProperty("--rest", RISE.rest + "px"); root.style.setProperty("--rise", RISE.h + "px");
     }
     /* the legal line (five lines since the furniture sentence) stands beside the logo only where it would otherwise touch it */
     if (lg && lo) {
@@ -250,10 +244,10 @@
     var S = window.innerHeight - dockPx(), top = window.scrollY + con.getBoundingClientRect().top, max = document.documentElement.scrollHeight - window.innerHeight;
     return { a: Math.min(top - S, max), b: Math.min(top - (S - (RISE.rest || 0.82 * S)), max) };
   }
-  /* stacked layout: where the sheet came to rest before the band, the page's end less what the band adds (RISE.b, fit) */
+  /* stacked layout: the sheet's top at the top of the window, or the page's end */
   function stackRest() {
     var y = window.scrollY + con.getBoundingClientRect().top - (parseFloat(getComputedStyle(con).scrollMarginTop) || 0);
-    window.scrollTo(0, Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight - (RISE.b || 0))));
+    window.scrollTo(0, Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight)));
   }
   function riseStop() { if (RISE.raf) { cancelAnimationFrame(RISE.raf); RISE.raf = 0; RISE.cut = true; } }
   ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (n) { window.addEventListener(n, riseStop, { passive: true }); });
@@ -277,7 +271,7 @@
   /* the chooser and the glass: whatever the sheet covers or cuts fades out and is out of reach (.cut in styles.css, and inert), each
      control on the same test; what stands whole above the sheet stays in use. The arrival sweep stops as soon as the sheet enters, and
      a lit floor goes dark when the sheet reaches it. Read from the layout, so scrolling back undoes it. */
-  var CUTS = ".pick,.finfo-w,.det,.back,.lite,.flr span,.zn,.fl,.spot,#stg-tour,#stg-ui>*";
+  var CUTS = ".pick,.amp,.finfo-w,.det,.back,.lite,.flr span,.zn,.fl,.spot,#stg-tour,#stg-ui>*";
   function underSheet() {
     var st = $("#stg"), S = window.innerHeight - dockPx(), top = sheet.getBoundingClientRect().top, wd = st.getAttribute("data-lay") === "wide", z;
     if (!(wd && top < S - 1) && !st.querySelector(".cut")) { return; }   // sheet down and nothing cut: no per-control layout reads (fly-in clips call this every frame)
@@ -755,6 +749,7 @@
     placeNow(); placeCard();
     c = compactNow();
     if (c !== C.compact) { C.compact = c; if (C.view === "top") { fillTop(); } }   /* refilled only when the short lines come or go, so focus stays */
+    ampFit();
   }
   window.addEventListener("resize", function () { lay(); if (film()) { oPanels(O.cur, oProg()); } kick(); });
 
@@ -808,6 +803,7 @@
 
   /* ----- what the panel says ----- */
   function ln(t, hi) { return '<p class="d-ln' + (hi ? " hi" : "") + '">' + t + "</p>"; }
+  function parkN() { return tr("m.pk.n", { n: Object.keys(FLATS).reduce(function (s, n) { return s + FLATS[n].park; }, 0) }); }   /* "6 cajones" */
   function parkLines() {
     var by = {};
     Object.keys(FLATS).forEach(function (n) { (by["p" + FLATS[n].park] = by["p" + FLATS[n].park] || []).push(n); });   /* "p" keeps insertion order: integer keys would sort 101 after 201 */
@@ -845,7 +841,7 @@
   function topHTML(k) {
     var f = FLATS[k], as = asOf(k), h;
     if (!f) {
-      return '<p class="d-fl">' + tr("halfbase") + '</p><h3 tabindex="-1">' + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") +
+      return '<p class="d-fl">' + parkN() + '</p><h3 tabindex="-1">' + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") + ln(tr("am.pk.lift")) +
         "</div>" + (TOUR.url ? '<button type="button" class="btn on-pic" data-act="enter">' + tr("l.pk") + "</button>" : '<p class="soon">' + tr("pk.soon") + "</p>");
     }
     h = '<p class="d-fl">' + fx(k).floor + '</p><h3 tabindex="-1">' + tr("apt", { k: k }) + "</h3>" + facts(k, C.compact) +
@@ -888,7 +884,7 @@
   /* what the chooser says about a floor before it is opened: from FLOORS and FLATS only, no price */
   function floorInfo(fk) {
     var F = FLOORS[fk], k = F.flats[0], f = k && fx(k), h;
-    if (!k) { return '<p class="d-fl">' + tr("halfbase") + "</p><h3>" + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") + "</div>" +
+    if (!k) { return '<p class="d-fl">' + parkN() + "</p><h3>" + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") + ln(tr("am.pk.lift")) + "</div>" +
       '<img class="fi-plan fi-pk" src="media/plan-parking-520.png" width="520" height="1329" alt="' + tr("alt.plan.pk") + '">'; }   /* the car park runs 6.1 m further back than the floors: a taller plan */
     h = F.flats.length > 1 ? "<h3>" + nm(fk) + '</h3><p class="d-ln hi">' + tr("apts2", { a: F.flats[0], b: F.flats[1] }) + '</p><p class="d-fl fi-e">' + tr("each") + "</p>" : '<p class="d-fl">' + nm(fk) + "</p><h3>" + tr("apt", { k: k }) + "</h3>";
     return h + '<div class="dt">' + ln(f.area, true) + (F.flats.length === 1 && outT(k) ? ln(outT(k)) : "") + ln(f.beds + " · " + f.baths) + ln(f.park) + "</div>" +
@@ -1673,6 +1669,17 @@
     })();
   }
   function cntStop() { if (CNT.raf) { cancelAnimationFrame(CNT.raf); CNT.raf = 0; } cntSet(PRICE); }
+  /* the amenities panel (amenities.js fills it): under the floor list, as wide, 16 px below it; on a stage too short for both, the
+     three titles only (.short), and if even they do not fit, not shown (.none). Stacked layout: in the flow under the list (CSS). */
+  function ampFit() {
+    var a = $("#amp"), p = $("#pick"), top, room;
+    if (!a) { return; }
+    a.classList.remove("short", "none"); a.style.top = a.style.width = "";
+    if (stg.getAttribute("data-lay") !== "wide") { return; }
+    top = p.offsetTop + p.offsetHeight + 16; room = stg.clientHeight - 24 - top;
+    a.style.top = top + "px"; a.style.width = p.offsetWidth + "px";
+    if (a.offsetHeight > room) { a.classList.add("short"); if (a.offsetHeight > room) { a.classList.add("none"); } }
+  }
   /* the sixth fact (the finishes) stands at the right between "Disponible" (fourth) and "Saltar": where it would touch either, it is left out */
   function fit6() {
     var c = oiL[5], a, b, s;
@@ -1731,9 +1738,9 @@
   });
   syncVar(); kick(); fit(); underSheet(); spy();
   /* the sheet's resting height follows the window, the language and late fonts */
-  ["resize", "load", "langchange"].forEach(function (n) { window.addEventListener(n, function () { fit(); underSheet(); spy(); fit6(); }); });
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fit(); underSheet(); fit6(); }); }
-  fit6();
+  ["resize", "load", "langchange"].forEach(function (n) { window.addEventListener(n, function () { fit(); ampFit(); underSheet(); spy(); fit6(); }); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fit(); ampFit(); underSheet(); fit6(); }); }
+  fit6(); ampFit();
   /* arriving with a fragment from another page. #contacto: the chooser, then the sheet rises (and once more to its end after load, in
      case the browser's own fragment scroll or late pictures moved the page). #departamentos: the chooser itself, not the middle of the
      film's return that lies over it. */
@@ -1741,7 +1748,8 @@
     enquire();
     window.addEventListener("load", function () {
       if (RISE.raf || RISE.cut) { return; }
-      if ($("#stg").getAttribute("data-lay") === "wide") { window.scrollTo(0, riseY().b); } else { stackRest(); }   /* stacked: the browser's own fragment scroll would go past the band */
+      if ($("#stg").getAttribute("data-lay") === "wide") { window.scrollTo(0, riseY().b); }
+      else { stackRest(); Promise.all(win.getAnimations().map(function (x) { return x.finished; })).then(function () { if (!RISE.raf && !RISE.cut) { stackRest(); } }, function () {}); }   /* stacked: the picture's height eases in on the first layout (400 ms) and pushes the sheet down; settle again after it */
     });
   } else if (location.hash === "#departamentos") {
     goChooser();

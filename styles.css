@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:8px;top:-60px;background:#fff;padding:12px 16px;z-index:70}
 .skip:focus{top:8px}
-.site{padding-inline:var(--gut)}
+.site{padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}   /* viewport-fit=cover: clear of a phone's notch on its side */
 section,[id],h1,h2,h3,.btn,.txt,input,select,textarea{scroll-margin-top:72px} /* clears the menu */
 #apertura,#departamentos{scroll-margin-top:0}                                  /* these fill the window */
 .sage{background:var(--sage)}
@@ -81,6 +81,12 @@ html:not(.js) .jsonly{display:none}
 .ab-h h1{margin:0}
 .ab-lg{flex:none;height:min(100px,calc(clamp(34px,3.4vw,52px) * 2.18));aspect-ratio:4 / 5;background:url(images/lmb-capital-logo.svg) 54% 25%/auto 95.7% no-repeat}
 @media (max-width:599.98px){.ab-h{gap:16px}.ab-lg{height:48px}}   /* phones: smaller, so the heading stays on one line beside it */
+/* privacidad.html: the full privacy notice, one readable column under the logo and heading */
+.pv{max-width:680px;margin-top:32px}
+.pv-d{color:var(--muted)}
+.pv h2{margin-top:32px;font:600 20px/1.3 var(--display);color:var(--green)}
+.pv h2+p{margin-top:8px}
+.pv a{color:inherit}
 /* index.html: gone below the chooser (script.js sets .off); hidden also means not clickable, not focusable, not read out */
 .lg.off{opacity:0;visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.lg{transition:opacity .2s ease-out,visibility 0s}.lg.off{transition:opacity .2s ease-out,visibility 0s .2s}}
@@ -431,6 +437,22 @@ html:not(.js) .flr{display:none}
 .fi-plan{display:block;width:auto;height:clamp(0px,calc(100svh - var(--dock) - 470px),400px);margin:14px auto 0;border-radius:8px;background:var(--cream)}
 .stg:not([data-view="building"]) .finfo,.exp.cout .finfo,.exp.wait .finfo{opacity:0;visibility:hidden;pointer-events:none}
 .exp.cout .pick,.exp.wait .pick{opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s .2s}
+/* the building's amenities: a second panel under the floor list, as wide (script.js ampFit() sets top and width; .short: titles only,
+   .none: no room), step 1 only. Rows like the list's, not buttons: the icon in a disc like the floor numbers */
+.amp{position:absolute;left:var(--in);top:0;z-index:4;padding:var(--pl) 0 calc(var(--pl) - 8px);transition:opacity .24s ease-out,transform .3s cubic-bezier(.2,.7,.2,1)}
+.amp h2{padding:0 var(--pl) 8px;font:600 20px/1.2 var(--display);font-weight:var(--p-hw)}
+.amp-l{list-style:none;margin:0;padding:0}
+.amp-l li{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center;padding:6px var(--pl)}
+.amp-l li>:not(.pk-n){grid-column:2}
+.amp-l .pk-n{display:grid;place-items:center;color:var(--p-hi)}
+.amp-l svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.amp-t{font:600 15px/20px var(--sans);font-weight:var(--p-hw);color:var(--p-hi)}
+.amp-l small{display:block;font:400 13px/16px var(--sans);color:var(--p-lo)}
+.amp.short small{display:none}
+.amp.short h2{padding-bottom:4px}
+.amp.short .amp-l li{padding-block:3px}
+.amp.none{display:none}
+.exp.cout .amp,.exp.wait .amp,.stg:not([data-view="building"]) .amp{opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s .2s}
 /* step 2 and the chosen flat: filled shapes, a veil outside the chosen flat, the point that leads inside, one panel at the bottom left */
 #stg-out,#stg-out path{pointer-events:none}
 .stg[data-view="floor"] #stg-out .fl{pointer-events:fill;cursor:pointer}
@@ -514,6 +536,10 @@ html:not(.js) .flr{display:none}
 .fi-plan.fi-pk{width:calc(clamp(0px,calc(100svh - var(--dock) - 470px),400px) * 520 / 1011);object-fit:contain;background:#fff}
 .stg[data-lay="stack"] .fi-plan.fi-pk{width:calc(220px * 520 / 1011)}
 .exp.cout .stg[data-lay="stack"] .pick{display:none}   /* off the building: the floor buttons leave no empty space under the picture */
+.stg[data-lay="stack"] .amp{position:static;width:auto;margin:0 var(--in) 16px;padding:var(--pl)}
+.stg[data-lay="stack"] .amp h2{padding:0 0 4px;font-size:18px}
+.stg[data-lay="stack"] .amp-l li{padding:6px 0}
+.exp.cout .stg[data-lay="stack"] .amp,.stg[data-lay="stack"]:not([data-view="building"]) .amp{display:none}
 .stg[data-lay="stack"] .lite{right:12px;bottom:12px}
 .stg[data-lay="stack"] .lite button{min-height:44px}
 .stg[data-lay="stack"] .pick h2{padding:0 0 2px;font-size:18px}
@@ -570,11 +596,11 @@ html.tour-full{overflow:hidden}
 .stg[data-lay="wide"] .finfo-w{transition:top .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease-out}
 .stg[data-lay="wide"] .back{transition:background-color .2s ease-out,color .2s ease-out,opacity .2s ease-out}
 .stg .cut{pointer-events:none!important}
-.stg :is(.pick,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{opacity:0!important}
-@media (prefers-reduced-motion:no-preference){.stg :is(.pick,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{transition:opacity .2s ease-out!important}}
+.stg :is(.pick,.amp,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{opacity:0!important}
+@media (prefers-reduced-motion:no-preference){.stg :is(.pick,.amp,.finfo-w,.det,.back,.lite,.flr span,.spot,.stg-ui>*).cut{transition:opacity .2s ease-out!important}}
 .stg[data-lay="wide"] .flr span{transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out,opacity .2s ease-out}
 @media (prefers-reduced-motion:reduce){.stg .cut,.stg[data-lay="wide"] .flr span{transition:none!important}}
-@media (prefers-reduced-motion:reduce){.stg[data-lay="wide"] :is(.pick,.finfo-w,.det,.back,.lite,.flr){transition:none!important}}
+@media (prefers-reduced-motion:reduce){.stg[data-lay="wide"] :is(.pick,.amp,.finfo-w,.det,.back,.lite,.flr){transition:none!important}}
 /* phone, phone, email: one per line, never broken inside. Labels in a narrow first column, so the three values share one left edge
    and the two numbers stand digit under digit. */
 .c-tel{display:grid;grid-template-columns:max-content 1fr;column-gap:10px;font-variant-numeric:tabular-nums}
@@ -588,17 +614,6 @@ html.tour-full{overflow:hidden}
 #h-book:focus{outline:0}   /* focused on arrival by script, as #g-cat h1 */
 /* building amenities (amenities.js draws data.js): a compact band at the end of the Book a visit sheet, under the form, reached by
    scrolling on; the sheet still rests as before (script.js fit, RISE.rest). No buttons here (PHONE-SPEC.md, section 5). */
-.c-sheet .am{position:relative;z-index:1;max-width:1120px;margin:var(--am-gap,40px) auto 0;padding-top:28px;border-top:1px solid var(--div)}   /* --am-gap: fit(), less on short windows */
-.c-sheet .am h2{font-size:22px;line-height:1.2}
-.c-sheet .am-cr{position:absolute;left:0;top:100%}   /* the Ecobici photo's credit: in the sheet's 24 px bottom padding, so the band's measured height (fit()) and the page's end do not move */
-.c-sheet .am-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
-.c-sheet .am-t{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-content:start}
-.c-sheet .am-t img{grid-row:1/span 3;width:120px;height:90px;object-fit:cover;border-radius:8px;background:var(--sage)}
-.c-sheet .am-t>:not(img){grid-column:2}
-.c-sheet .am-t h3{font-size:16px;line-height:1.25}
-.c-sheet .am-t p{margin-top:2px;font-size:14px;line-height:1.35}
-.c-sheet .am-t .am-tbc{justify-self:start;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--muted);font-size:12px;line-height:16px}
-@media (max-width:899.98px){.c-sheet .am{margin-top:28px}.c-sheet .am-g{grid-template-columns:1fr}}
 .c-in{position:relative;z-index:1;max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:4fr 8fr;gap:56px}
 .c-in p{margin-top:16px}
 .c-logo{display:block;height:115px;width:auto;margin:57px 0 4px 11px}   /* the logo, in the space under the text; decorative */
@@ -613,9 +628,12 @@ form .msg a{color:inherit}
 [aria-invalid="true"]{border-color:#A4262C}   /* form.js: the field to fix (the status line says why) */
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}   /* the honeypot: off screen, out of the tab order, aria-hidden */
 form .msg:empty{margin-top:0}
-/* the legal line: one quiet line at the very end of the last section of each page, 32 px above the page's end */
+.f-priv{margin-top:16px;max-width:none;font-size:14px;line-height:20px;color:var(--ink)}   /* the short privacy notice under the button (privacidad.html: the full one) */
+.f-priv a{color:inherit}
+/* the legal line under the booking form (index.html, movil.html), 32 px above the page's end */
 .legal{padding-bottom:32px;font-size:14px;line-height:20px;color:var(--muted)}
 .legal p{max-width:none}
+.legal a{color:inherit}
 .pg .legal{margin-top:64px;margin-bottom:-64px;padding-bottom:0}
 
 /* galeria.html and nosotros.html: white pages under the menu; the heading clears the logo */
@@ -692,8 +710,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 
 @media (min-width:900px){   /* two columns: the legal line stands at the foot of the left one, so the sheet at rest is no higher than the form */
   .c-sheet{padding-top:40px;padding-bottom:24px}
-  /* .c-rest: the sheet as it was before the amenities band (the form and the legal line, at least as tall as the resting sheet:
-     --rest from script.js fit(), else --rise), so the legal line keeps its place and the band follows below */
+  /* .c-rest: the form and the legal line, at least as tall as the resting sheet (--rest from script.js fit(), else --rise) */
   .c-rest{position:relative;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);min-height:calc(var(--rest,var(--rise)) - 64px)}
   .c-sheet .legal{position:absolute;bottom:0;left:max(var(--gut),calc(50% - 560px));width:calc((min(1120px,100% - 2 * var(--gut)) - 56px) / 3);margin:0}
   /* only where the longer legal line (furniture sentence, 10 Dec 2026) would run into the logo (fit() checks): beside the logo, not under it */
@@ -718,7 +735,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 /* ubicacion.html (ANIM-SPEC-4, 5b): one screen with the headline and a small still map, a sideways rail of seven advantage cards, then
    the four groups of places (side by side from 1000 px, tabs below). The map is a tinted picture (make-map.py); names, dots and pin are
    HTML on top of it, placed in % by ubicacion.js. */
-.l5{--S:calc(100svh - var(--dock));padding:88px var(--gut) 56px;max-width:calc(1440px + 2 * var(--gut));margin-inline:auto}
+.l5{--S:calc(100svh - var(--dock));padding:88px max(var(--gut),env(safe-area-inset-right)) 56px max(var(--gut),env(safe-area-inset-left));max-width:calc(1440px + 2 * var(--gut));margin-inline:auto}   /* the insets: viewport-fit=cover, a phone on its side */
 .l5-top{display:grid;grid-template-columns:minmax(0,600px) 1fr;column-gap:32px}
 .l5-m{display:flex;flex-direction:column}   /* the map is as high as the text beside it, and at least the clamp below */
 .l5-t{padding-top:28px}   /* clears the logo (100 px high from 12 px) */
@@ -782,6 +799,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .adv-go:focus-visible::after{outline:3px solid var(--green);outline-offset:-5px}
 .adv-t{margin-top:4px;max-width:none;font:400 13px/18px var(--sans)}
 .l5-cr{margin-top:6px;max-width:none;font:400 12px/16px var(--sans);color:var(--muted)}   /* the photo credits a licence requires: one line at the foot of the location section */
+.l5 .legal{margin-top:48px;padding-bottom:0}
 .l5-cr a{color:inherit}
 .l5-g{margin-top:56px}
 .l5-g>h2{font:600 24px/1.2 var(--display)}
@@ -799,7 +817,6 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .pl-u{margin-top:2px;font:400 11px/14px var(--sans)}
 .l5-note{margin-top:16px;max-width:none;font:400 12px/16px var(--sans);color:var(--muted)}
 .l5-cta{margin-top:48px}
-.l5 .legal{margin-top:48px;padding-bottom:0}
 @media (min-width:1200px) and (max-height:919.98px){   /* a short window: the two links move onto and under the map, as on the phone, so the cards end above the review bar */
   .l5-t{padding-top:24px}
   .l5-b{display:none}
@@ -815,7 +832,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
   .sm{flex:none;min-height:0;aspect-ratio:2.4/1}
 }
 @media (max-width:999.98px){
-  .l5{padding:96px 16px 40px}
+  .l5{padding:96px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
   .l5-top{grid-template-columns:1fr;row-gap:16px}
   .l5-t{padding-top:0}
   .l5 h1{font-size:28px;line-height:1.18}

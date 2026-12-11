@@ -8,7 +8,7 @@
 <meta name="description" content="Chachalacas 52: cinco departamentos en tres niveles y estacionamiento en medio sótano, en Verónica Anzures, Ciudad de México." data-i18n-attr="content:desc.index">
 <!-- the phone page (PHONE-SPEC.md). At 900 px and wider it sends the visitor to the computer pages (?tel=1 keeps it, in a 430 px frame). -->
 <script>(function(){var mq=matchMedia("(min-width:900px)"),w=mq.matches,tel=/[?&]tel=1(&|$)/.test(location.search),r=document.documentElement,
-m={"#edificio":"index.html#departamentos","#piso-1":"index.html#departamentos","#piso-2":"index.html#departamentos","#piso-3":"index.html#departamentos","#departamentos":"index.html#departamentos","#amenidades":"index.html#amenidades","#contacto":"index.html#contacto","#galeria":"galeria.html","#nosotros":"nosotros.html","#ubicacion":"ubicacion.html"};
+m={"#edificio":"index.html#departamentos","#piso-1":"index.html#departamentos","#piso-2":"index.html#departamentos","#piso-3":"index.html#departamentos","#departamentos":"index.html#departamentos","#amenidades":"index.html#departamentos","#contacto":"index.html#contacto","#galeria":"galeria.html","#nosotros":"nosotros.html","#ubicacion":"ubicacion.html"};
 function u(){var t=m[location.hash]||"index.html",i=t.indexOf("#");return i<0?t+location.search:t.slice(0,i)+location.search+t.slice(i);}   /* the computer page for the anchor, with the ?query */
 if(!tel){if(w){window.stop();location.replace(u());return;}mq.addEventListener("change",function(e){if(e.matches){location.replace(u());}});}   /* also after turning or resizing past 900 px */
 r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
@@ -39,13 +39,13 @@ r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
 <section class="m-sec" id="edificio" aria-labelledby="m-bh">
  <div class="m-col">
   <h2 id="m-bh" data-i18n="m.b.h">El edificio</h2>
-  <p class="m-lead" data-i18n="m.b.l">Tres niveles de departamentos sobre un estacionamiento en medio sótano.</p>
+  <p class="m-lead" data-i18n="m.b.l">Tres niveles de departamentos sobre un estacionamiento de 6 cajones.</p>
  </div>
  <ol class="m-cards" id="m-index">
   <li><a class="m-card" href="#piso-3" data-to="piso-3"><span class="m-th" data-th="3"></span><span class="m-ct"><b data-i18n="floor" data-i18n-args="n=3">Piso 3</b><span data-line="3"><span data-i18n="apts2" data-i18n-args="a=301,b=302">Departamentos 301 y 302</span></span></span></a></li>
   <li><a class="m-card" href="#piso-2" data-to="piso-2"><span class="m-th" data-th="2"></span><span class="m-ct"><b data-i18n="floor" data-i18n-args="n=2">Piso 2</b><span data-line="2"><span data-i18n="apts2" data-i18n-args="a=201,b=202">Departamentos 201 y 202</span></span></span></a></li>
   <li><a class="m-card" href="#piso-1" data-to="piso-1"><span class="m-th" data-th="1"></span><span class="m-ct"><b data-i18n="floor" data-i18n-args="n=1">Piso 1</b><span data-line="1"><span data-i18n="apt1" data-i18n-args="k=101">Departamento 101</span></span></span></a></li>
-  <li><a class="m-card" href="#am-pk" data-to="am-pk"><span class="m-th" data-th="pk"></span><span class="m-ct"><b data-i18n="parking">Estacionamiento</b><span data-line="pk"><span data-i18n="halfbase">Medio sótano</span></span></span></a></li>
+  <li><a class="m-card" href="#am-pk" data-to="am-pk"><span class="m-th" data-th="pk"></span><span class="m-ct"><b data-i18n="parking">Estacionamiento</b><span data-line="pk"><span data-i18n="m.pk.n" data-i18n-args="n=6">6 cajones</span></span></span></a></li>
  </ol>
 </section>
 
@@ -107,7 +107,6 @@ r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
 </section>
 
 <section class="m-sec m-about" id="nosotros" aria-labelledby="m-ah">
- <img class="m-about-p" src="media/phone/intro-building-800.jpg" width="800" height="536" alt="Fachada de Chachalacas 52 vista desde la calle." data-i18n-attr="alt:a.img" loading="lazy" decoding="async">
  <div class="m-col">
   <h2 id="m-ah" data-i18n="a.h1">Sobre LMB Capital</h2>
   <p class="m-about-l" data-i18n="a.lead">LMB Capital es una empresa inmobiliaria con sede en México, fundada por ingenieros diplomados en Suiza.</p>
@@ -131,9 +130,10 @@ r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
 <div class="fld full"><label for="f-msg" data-i18n="f.msg">Mensaje</label><textarea id="f-msg" autocomplete="off"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="f-hp" data-i18n="f.hp">No llenes este campo</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="full"><button type="button" class="btn pri" id="f-btn" data-i18n="nav.book">Agenda una visita</button>
-<p class="msg" id="f-status" role="status"></p></div>
+<p class="msg" id="f-status" role="status"></p>
+<p class="f-priv" data-i18n-html="f.priv">LMB Capital, S.A. de C.V. (Río Guadalquivir 47, Col. Cuauhtémoc, CDMX) usa tu nombre, correo, teléfono y mensaje solo para responder tu solicitud y agendar tu visita. Puedes pedir que dejemos de usarlos escribiendo a <a href="mailto:info@lmb-capital.com">info@lmb-capital.com</a>. <a href="privacidad.html">Aviso de privacidad completo</a></p></div>
 </form></div>
-<footer class="legal"><p data-i18n="legal">Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. El mobiliario es ilustrativo; los departamentos se entregan sin amueblar. · Aviso de privacidad: pendiente de revisión legal</p><img class="c-logo" src="images/lmb-capital-logo.svg" width="238" height="360" alt="" loading="lazy"></footer>
+<footer class="legal"><p data-i18n-html="legal">Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. El mobiliario es ilustrativo; los departamentos se entregan sin amueblar. · <a href="privacidad.html">Aviso de privacidad</a></p><img class="c-logo" src="images/lmb-capital-logo.svg" width="238" height="360" alt="" loading="lazy"></footer>
 </div>
 </section>
 </main>

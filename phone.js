@@ -43,7 +43,7 @@
       line(F.n, [F.flats.length > 1 ? tr("apts2", { a: F.flats[0], b: F.flats[1] }) : tr("apt1", { k: F.flats[0] }), lo !== hi ? tr("m.area.range", { a: lo, b: hi }) : tr("m.area", { n: lo })].concat(F.n === 1 ? [lower(tr("patio"))] : []));
       thumb(F.n, F.thumb);
     });
-    line("pk", [tr("halfbase"), tr("m.pk.n", { n: Object.keys(D.flats).reduce(function (s, k) { return s + D.flats[k].park; }, 0) })]);
+    line("pk", [tr("m.pk.n", { n: Object.keys(D.flats).reduce(function (s, k) { return s + D.flats[k].park; }, 0) })]);
     thumb("pk", D.phone.pkThumb);
   }
 
