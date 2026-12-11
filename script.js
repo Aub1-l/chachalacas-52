@@ -3,14 +3,8 @@
    (floor, then flat), tour hand-over, review panel, links. The menu and the review bar's hide and show are in menu.js. */
 (function () {
   "use strict";
-  /* a flat's facts as numbers; the words come from i18n.js through fx(k) */
-  var FLATS = {
-    "101": { n: 1, area: 140, beds: 3, baths: 3, wc: true, price: "MXN 9,000,000", park: 2 },
-    "201": { n: 2, area: 85, beds: 2, baths: 2, price: "MXN 6,200,000", park: 1 },
-    "202": { n: 2, area: 85, beds: 2, baths: 2, price: "MXN 6,200,000", park: 1 },
-    "301": { n: 3, area: 85, beds: 2, baths: 2, price: "MXN 6,200,000", park: 1 },
-    "302": { n: 3, area: 85, beds: 2, baths: 2, price: "MXN 6,200,000", park: 1 }
-  };
+  /* a flat's facts as numbers (data.js, shared with the phone page); the words come from i18n.js through fx(k) */
+  var DATA = window.BCH_DATA, FLATS = DATA.flats;
   function parkT(n) { return n === 1 ? tr("park.1") : tr("park.n", { n: n }); }
   function fx(k) {
     var f = FLATS[k];
@@ -24,7 +18,8 @@
       { l: "fact.apts", v: "fact.apts.v", id: 1 },
       { l: "fact.park", v: "fact.park.v", id: 1 },
       { l: "fact.end", v: "fact.end.v", id: 1 },
-      { l: "fact.price", price: 6200000, id: 1 }   /* "Desde MXN 6,200,000", counted up once (cnt*) */
+      { l: "fact.price", price: DATA.from, id: 1 },   /* "Desde MXN 6,375,000" (the lowest price in data.js), counted up once (cnt*) */
+      { l: "fact.fin", v: "fact.fin.v", id: 1 }       /* "Acabados premium: mármol, granito y madera" (Aubin, 10 Dec 2026); last, so the price keeps index 4 */
     ]
   };
   /* step 1 of the chooser: what each choice on the building leads to. to: the step in MEDIA.to that flies there (one clip per floor). */
@@ -58,14 +53,14 @@
         real:    { tag: "Realistic dusk (MAGI-2)", name: "Opening, front approach", src: "media/01-opening-magi2.mp4", dur: 10.0,
                    first: "media/01-opening-magi2-first.jpg", last: "media/01-opening-magi2-last.jpg",
                    ret: { n: 9, name: "Opening return to chooser", tag: "Realistic dusk (MAGI-2)", src: "media/09-opening-return-magi2.mp4", dur: 4.042 },
-                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.25, 5.6, 6.95, 8.3] } },
+                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.25, 5.6, 6.95, 8.3, 9.65] } },
         blender: { tag: "Blender preview", name: "Opening, front approach", src: SET.open.src, dur: SET.open.dur, first: SET.chooserClip, last: SET.open.last,
-                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.25, 5.6, 6.95, 8.3] } },
+                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.25, 5.6, 6.95, 8.3, 9.65] } },
         ai:      { tag: "AI clip", name: "Opening", note: "not connected at the balcony door, to be redone", src: "media/ai-opening.mp4", dur: 10.417,
                    first: "media/ai-opening-first.jpg", last: "media/ai-opening-last.jpg", bridge: true,
-                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.1, 5.3, 6.5, 7.7] } },
+                   ttl: "left", cues: { title: 2.3, f: [2.9, 4.1, 5.3, 6.5, 7.7, 8.9] } },
         old:     { tag: "Blender preview, old path", name: "Opening, street walk", src: "media/clip1-opening.mp4", dur: 10.0, first: "media/opening-first.jpg", last: "media/eye-201.jpg",
-                   ttl: "right", cues: { title: 2.5, f: [3.1, 4.45, 5.8, 7.15, 8.5] } } } },
+                   ttl: "right", cues: { title: 2.5, f: [3.1, 4.45, 5.8, 7.15, 8.5, 9.85] } } } },
     /* phones (under 900 px): the computer's opening picture, cut at the sides by styles.css, and over it the same film on the 960 px
        encodes, cut to the phone frame. film: false = the still only, as before. path: where the phone's window sits on the frame, as a
        share of its width, by clip time (the building's middle, then 201's balcony left of centre, then the room); measured on the clip's
@@ -74,7 +69,7 @@
                  path: [[0, 0.5], [3.5, 0.5], [5, 0.42], [9.5, 0.5]], zoom: 3 },
     /* the chooser still in two lights (the realistic pair, 2880 x 1620, same shot as the Blender frame). clip: the Blender frame every
        fly-in starts on and the opening's return ends on; a 300 ms crossfade joins it to the still that shows. */
-    chooser: { def: "dusk", pkClip: "clip" /* "clip" = the realistic car park clip (real.pk below), "fade" = a 500 ms crossfade to the realistic view from above (media/top-parking-v7.jpg), "blender" = the Blender clip 5 and its still */, pkDay: true /* with "clip": Day plays it too, toned like the floors; false = Day crossfades */, dayReal: true /* Day plays the realistic floor clips too (toned to daylight over their dusk frames); false = Day goes back to the Blender set */, clip: SET.chooserClip, v: { dusk: "media/chooser-dusk-v3.jpg", day: "media/chooser-day.jpg" } },
+    chooser: { def: "dusk", pkClip: "clip" /* "clip" = the realistic car park clip (real.pk below), "fade" = a 500 ms crossfade to the realistic view from above (media/top-parking-v9.jpg), "blender" = the Blender clip 5 and its still */, pkDay: true /* with "clip": Day plays it too, toned like the floors; false = Day crossfades */, dayReal: true /* Day plays the realistic floor clips too (toned to daylight over their dusk frames); false = Day goes back to the Blender set */, clip: SET.chooserClip, v: { dusk: "media/chooser-dusk-v4.jpg", day: "media/chooser-day-v4.jpg" } },   /* v4: the 4K dusk and the new day facade laid on chooser-dusk-v3.jpg (make-stills.py) */
     backRate: 2,                                                  // every reversed clip plays this many times faster
     to: {                                                         // chooser to a floor's view from above; top = the clip's last frame
       f1: fly(2, "Building to floor 1", "f1"),
@@ -91,7 +86,7 @@
        empty: the same view without furniture ("Unfurnished"), drawn over top. For now the Blender HD empty views, aligned onto top and
        baked into the file (MEDIA.md); realistic ones replace them as files of the same name. */
     real: {
-      f1: { src: "media/02-floor1-magi2.mp4", rev: "media/02-floor1-magi2-rev.mp4", dur: 5.0, first: "media/02-floor1-magi2-first.jpg", top: "media/02-floor1-magi2-last.jpg", nudge: [0, 6],
+      f1: { src: "media/02-floor1-magi2.mp4", rev: "media/02-floor1-magi2-rev.mp4", dur: 5.0, first: "media/02-floor1-magi2-first.jpg", top: "media/02-floor1-top.jpg", nudge: [0, 6],
             empty: "media/02-floor1-empty.jpg", focus: [452, 1310, 184, 952, 1],
             out: { "101": { d: "M452 372L1158 952L1310 810L1045 620L1163 530L1048 455L1139 392L800 184Z", x: 1114, y: 713 } } },
       f2: { src: "media/03-floor2-magi2.mp4", rev: "media/03-floor2-magi2-rev.mp4", dur: 5.0, first: "media/03-floor2-magi2-first.jpg", top: "media/03-floor2-magi2-top.jpg", empty: "media/03-floor2-empty.jpg" },
@@ -112,9 +107,9 @@
       "101": onlyFor("to", "f1", "02-building-to-101-v5", { on: "media/hd-top-101.jpg", off: "media/hd-top-101-empty.jpg" })
     },
     tour: {
-      url: "https://aub1-l.github.io/bch52-recorrido/",   // "" = link pending
+      url: DATA.tour.url,      // data.js ("" = link pending)
       embed: true,             // true = mode B (embed=1, the clip's camera in view= and a ready message). false = mode A (the tour's own start screen).
-      stops: { "101": "101.entrada", "201": "201.sala", "202": "202.sala", "301": "301.sala", "302": "302.sala", pk: "comun.cajones" },   // pk: by the lift core at the front of the car park, looking to the back
+      stops: DATA.tour.stops,   // data.js. pk: by the lift core at the front of the car park, looking to the back
       /* the camera of each clip's last frame: x,y,z,yaw,pitch,fov (TOUR-HANDOFF.md, section 3). The tour takes the clip's lens itself
          and fits it like object-fit:cover, so its frame has the clip's box and is not scaled. */
       view: { "101": "16.64,3.4,3.19,180,-5.049,53.702", "201": "18.95,2.35,6.19,180,-5.049,53.702", "202": "18.95,8.165,6.19,180,-5.049,53.702",
@@ -122,14 +117,14 @@
               pk: "15.7,2.7,0.31,158,-7,66" },   // the car park's arrival view (tested on the live tour, 9 Dec 2026): bay lines, rear bays, columns, the door to the lift hall
       clips: false,
       fade: "white",   /* how the picture hands over to the tour and back: "white" = through the site's off-white, "cross" = a plain cross-fade */            // false = a flat is entered by a plain fade from its view from above (Aubin, 9 Dec 2026: "for now"). true = the "into" clips 06, 07, 08, 10, 11 play first, as before; the clips and their code are kept.
-      readyMs: 12000   // 12 s until the tour's faster build is live (one wait was 9.5 s)
+      readyMs: DATA.tour.readyMs   // data.js: 12 s until the tour's faster build is live (one wait was 9.5 s)
     }
   };
-  /* the car park's realistic clip (Google AI Studio, approved "for now" 9 Dec 2026): from the dusk chooser picture (0 px) to the view
-     from above. Trimmed to its first 97 frames (4.04 s): the last 2 s of the source only creep. Its last frame lies within 1.6 px of
-     top-parking-v7.jpg, which is the still after it. No nudge. */
+  /* the car park's realistic clip, v9 (MAGI-2, Aubin 10 Dec 2026: "Use this film"): from the dusk chooser picture (0.5 px) to the new
+     view from above, 5 s, not trimmed (the camera eases in until its last frame). top-parking-v9.jpg, the still after it, is laid on
+     its last frame (0.2 px). No nudge. The AI Studio clip (05-parking-aistudio*, on top-parking-v7.jpg) stays in media/, unused. */
   if (MEDIA.chooser.pkClip === "clip") {
-    MEDIA.real.pk = { src: "media/05-parking-aistudio.mp4", rev: "media/05-parking-aistudio-rev.mp4", dur: 4.042, first: "media/05-parking-aistudio-first.jpg", top: "media/top-parking-v7.jpg" };
+    MEDIA.real.pk = { src: "media/05-parking-v9.mp4", rev: "media/05-parking-v9-rev.mp4", dur: 5.0, first: "media/05-parking-v9-first.jpg", top: "media/top-parking-v9.jpg" };
   }
   /* each flat's shape and the point that leads inside, in the 1920 x 1080 frame of its floor's view from above (from the set). The
      shape is the hit area in the floor view and the hole in the veil once the flat is chosen. */
@@ -138,14 +133,13 @@
     var o = SET.out[k];
     OUT[k] = { d: o.d, x: o.x, y: o.y, l: k === "101" ? "Entrance" : "Living room", w: k === "101" ? "101" : "sala" };   /* l: for the review panel; the visitor's words are w.* and l.* in i18n.js */
   });
-  /* the car park's point: above the tour's stop comun.cajones, tour (15.7, 2.7), beside the lift core's south wall and its door, about
-     5 m in from the street. Measured 10 Dec 2026 with the clip's camera (CAMERA-PATHS.md: from (24.85, -11.75, 22.75) to (7.85, 5.25,
-     -1.29), 35 mm), which fits five floor marks of top-parking-v7.jpg within 2 px rms. The still differs from the tour at the street end:
-     south of the core its surface stands about 1.45 m above the car park floor (z about 0.17, from the foot of the core's door), so
-     the tour's floor at the stop (z -1.29, pixel 1203, 877) is hidden under it. The point stands on the surface the still shows,
-     straight above the stop. It was (1140, 520), tour (9.8, 8.0): the foot of the ramp. (no shape, no clip)
+  /* the car park's point: the tour's stop comun.cajones, tour (15.7, 2.7), on the floor (z -1.29) in bay 10, beside the lift core's
+     south wall and its door to the lift hall, about 5 m in from the street. Calculated 11 Dec 2026 with the clip's camera (CAMERA-PATHS.md:
+     from (24.85, -11.75, 22.75) to (7.85, 5.25, -1.29), 35 mm): on top-parking-v9.jpg the floor is one level (v7 showed a raised
+     surface there, so the point stood at 1212, 820, straight above the stop); the two cistern lids land within 2.2 px and bay 07's
+     painted outline on its projection. (no shape, no clip)
      side "l": its label stands left of the point, which on phones sits too far right for the label to fit after it */
-  OUT.pk = { x: 1212, y: 820, l: "Enter the car park", w: "pk", side: "l" };
+  OUT.pk = { x: 1203, y: 877, l: "Enter the car park", w: "pk", side: "l" };
   /* the part of each picture that must stay in view, in picture units: left, right, top, bottom, and which end gives way (0 top, 1 bottom).
      building: the facade on the chooser picture (columns 668 to 1252, rooftop plant tips 184, pavement edge 896). to-*: from the set. */
   var FOCUS = { building: [668, 1252, 184, 896, 0.5], eye: [0, 1920, 0, 1080, 0.5] };
@@ -157,9 +151,8 @@
      mesh column, for flat halves if they are wanted again. */
   var ZONES = { x: [665, 1254], split: 965, rows: { n2: [253, 439], n1: [439, 622], pb: [622, 739], pk: [739, 885] } };
   var TAG = { ai: "AI clip", blender: "Blender preview", real: "Realistic dusk (MAGI-2)" };
-  if (MEDIA.chooser.pkClip !== "blender") { MEDIA.to.pk.top = "media/top-parking-v7.jpg"; }
+  if (MEDIA.chooser.pkClip !== "blender") { MEDIA.to.pk.top = "media/top-parking-v9.jpg"; }
   Object.keys(MEDIA.real).forEach(function (sk) { var r = MEDIA.real[sk]; r.soft = true; MEDIA.to[sk].v.real = r; MEDIA.to[sk].def = "real"; });
-  function pc() { return '<p class="d-pc">' + tr("dpc") + "</p>"; }
 
   /* read-only address options, for tests; the script never writes the address */
   var Q = new URLSearchParams(location.search), TOUR = MEDIA.tour, RDY = MEDIA.open.ready, RET = MEDIA.open.ret;
@@ -229,15 +222,38 @@
   var con = $("#contacto"), sheet = $(".c-sheet"), RISE = { raf: 0, cut: false };
   /* how much of the stage the sheet takes when it rests (--rise, wide layout): half, or as much as its content needs, at most 82% */
   function fit() {
-    var S = window.innerHeight - dockPx(), n;
-    if ($("#stg").getAttribute("data-lay") !== "wide") { root.style.setProperty("--rise", ""); RISE.h = 0; return; }
-    sheet.style.minHeight = "0px"; n = sheet.offsetHeight; sheet.style.minHeight = "";
-    RISE.h = Math.round(Math.max(0.5 * S, Math.min(n, 0.82 * S)));
-    root.style.setProperty("--rise", RISE.h + "px");
+    var S = window.innerHeight - dockPx(), r, bb, g, am = $("#amenidades"), rest = $(".c-rest"), lg = $(".c-sheet .legal"), lo = $(".c-in .c-logo"), a, b;
+    /* the amenities band (amenities.js) follows the form, reached by scrolling on. The sheet rests (RISE.rest, set on .c-rest as --rest)
+       exactly where it rested without the band, measured with the band out; the chooser stays pinned under the band too (RISE.h). The gap
+       above the band (--am-gap, 40 px) shrinks on short windows so that at the page's end the booking heading stays below the menu pill
+       (its foot at 56 px; 8 px to spare), down to 16 px. RISE.b: what the band adds to the page, for the stacked arrival (enquire). */
+    bb = am && am.offsetHeight ? am.offsetHeight : 0;
+    if ($("#stg").getAttribute("data-lay") !== "wide") {
+      root.style.setProperty("--rise", ""); root.style.setProperty("--rest", ""); root.style.setProperty("--am-gap", "");
+      RISE.h = RISE.rest = 0; RISE.b = bb ? 40 + bb : 0;
+    } else {
+      sheet.style.minHeight = rest.style.minHeight = "0px";
+      if (am) { am.style.display = "none"; } r = sheet.offsetHeight; if (am) { am.style.display = ""; }
+      sheet.style.minHeight = rest.style.minHeight = "";
+      RISE.rest = Math.round(Math.max(0.5 * S, Math.min(r, 0.82 * S)));
+      g = bb ? Math.max(16, Math.min(40, S - 24 - RISE.rest - bb)) : 0;   /* end: sheet top S - RISE.h, heading 40 below it, at 64 or lower */
+      RISE.h = RISE.rest + (bb ? g + bb : 0); RISE.b = bb ? g + bb : 0;
+      root.style.setProperty("--rest", RISE.rest + "px"); root.style.setProperty("--am-gap", g + "px"); root.style.setProperty("--rise", RISE.h + "px");
+    }
+    /* the legal line (five lines since the furniture sentence) stands beside the logo only where it would otherwise touch it */
+    if (lg && lo) {
+      lg.classList.remove("by-logo"); a = lg.getBoundingClientRect(); b = lo.getBoundingClientRect();
+      if (a.width && b.height && a.top < b.bottom + 12 && a.bottom > b.top && a.left < b.right) { lg.classList.add("by-logo"); }
+    }
   }
   function riseY() {   /* a: the sheet's top at the bottom edge; b: at rest (the page's end, unless the form is taller than 82% of the stage) */
     var S = window.innerHeight - dockPx(), top = window.scrollY + con.getBoundingClientRect().top, max = document.documentElement.scrollHeight - window.innerHeight;
-    return { a: Math.min(top - S, max), b: Math.min(top - (S - (RISE.h || 0.82 * S)), max) };
+    return { a: Math.min(top - S, max), b: Math.min(top - (S - (RISE.rest || 0.82 * S)), max) };
+  }
+  /* stacked layout: where the sheet came to rest before the band, the page's end less what the band adds (RISE.b, fit) */
+  function stackRest() {
+    var y = window.scrollY + con.getBoundingClientRect().top - (parseFloat(getComputedStyle(con).scrollMarginTop) || 0);
+    window.scrollTo(0, Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight - (RISE.b || 0))));
   }
   function riseStop() { if (RISE.raf) { cancelAnimationFrame(RISE.raf); RISE.raf = 0; RISE.cut = true; } }
   ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (n) { window.addEventListener(n, riseStop, { passive: true }); });
@@ -246,7 +262,7 @@
     riseStop(); RISE.cut = false;
     if (n) { sel.value = n; }
     if (film() && !O.gone) { toChooser(); }
-    if ($("#stg").getAttribute("data-lay") !== "wide") { jump(con); f.focus({ preventScroll: true }); return; }
+    if ($("#stg").getAttribute("data-lay") !== "wide") { stackRest(); f.focus({ preventScroll: true }); return; }
     y = riseY();
     if (rm()) { window.scrollTo(0, y.b); f.focus({ preventScroll: true }); return; }
     if (window.scrollY < y.a) { window.scrollTo(0, y.a); }
@@ -306,15 +322,7 @@
     });
     sheet.addEventListener("pointerleave", function () { sheet.classList.remove("lit"); });
   })();
-  var status = $("#f-status");
-  function say(e) {
-    if (e) { e.preventDefault(); }
-    status.textContent = "";
-    setTimeout(function () { status.textContent = tr("f.line"); }, 50);
-  }
-  $("#f-btn").addEventListener("click", say);
-  $("#f").addEventListener("submit", say);
-  $("#f").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { say(e); } });
+  /* the form itself: form.js (FormSubmit, shared with the phone page) */
 
   /* ---------- review dock (English, not part of the site) ---------- */
   var rvNow = $("#rv-now"), rvTime = $("#rv-time"), rvReplay = $("#rv-replay"), rvAll = $("#rv-all"), rvPanel = $("#rv-panel");
@@ -808,11 +816,13 @@
       return tr(ids.length > 1 ? "a.cada" : "a.one", { ids: list, p: parkT(+p.slice(1)) });
     });
   }
-  /* a flat's facts: four lines (surface and price are the important ones), or two short lines on a low stage */
+  /* a flat's balcony or patio, from data.js (out, outKind): "Incluye balcón de 5.4 m²" */
+  function outT(k) { var f = FLATS[k]; return f.out ? tr("out." + f.outKind, { n: f.out }) : ""; }
+  /* a flat's facts: five lines (surface and price are the important ones), or three short lines on a low stage */
   function facts(k, compact) {
-    var f = fx(k);
-    if (compact) { return '<div class="dt c">' + ln("<b>" + f.area + "</b> · " + f.beds + " · " + f.baths) + ln(f.park + " · <b>" + f.price + "</b>" + (k === "101" ? " · " + tr("patio") : "")) + "</div>"; }
-    return '<div class="dt">' + ln(f.area, true) + ln(f.beds + " · " + f.baths) + ln(f.park) + ln(f.price, true) + "</div>";
+    var f = fx(k), o = outT(k);
+    if (compact) { return '<div class="dt c">' + ln("<b>" + f.area + "</b> · " + f.beds + " · " + f.baths) + (o ? ln(o) : "") + ln(f.park + " · <b>" + f.price + "</b>") + "</div>"; }
+    return '<div class="dt">' + ln(f.area, true) + (o ? ln(o) : "") + ln(f.beds + " · " + f.baths) + ln(f.park) + ln(f.price, true) + "</div>";
   }
   /* step 2, the floor: two buttons, and under them the details of the flat pointed at (empty until then) */
   function floorHTML(fk) {
@@ -827,7 +837,7 @@
       '<button type="button" data-fur="0" aria-pressed="' + C.empty + '">' + tr("furn.off") + "</button></div>";
   }
   function infoHTML(k) {
-    return '<p class="d-nm">' + tr("apt", { k: k }) + "</p>" + facts(k, false) + pc() +
+    return '<p class="d-nm">' + tr("apt", { k: k }) + "</p>" + facts(k, false) +
       (slotOf(floorOf(k)).as && slotOf(floorOf(k)).as !== String(FLOORS[floorOf(k)].n) ? '<p class="d-pc">' + tr("view.floor.as", { k: slotOf(floorOf(k)).as }) + "</p>" : "") +
       (mqTouch.matches ? '<button type="button" class="btn on-pic" data-go="' + k + '">' + tr("see.k", { k: k }) + "</button>" : "");
   }
@@ -836,9 +846,9 @@
     var f = FLATS[k], as = asOf(k), h;
     if (!f) {
       return '<p class="d-fl">' + tr("halfbase") + '</p><h3 tabindex="-1">' + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") +
-        '</div><p class="d-pc">' + tr("tbc") + "</p>" + (TOUR.url ? '<button type="button" class="btn on-pic" data-act="enter">' + tr("l.pk") + "</button>" : '<p class="soon">' + tr("pk.soon") + "</p>");
+        "</div>" + (TOUR.url ? '<button type="button" class="btn on-pic" data-act="enter">' + tr("l.pk") + "</button>" : '<p class="soon">' + tr("pk.soon") + "</p>");
     }
-    h = '<p class="d-fl">' + fx(k).floor + '</p><h3 tabindex="-1">' + tr("apt", { k: k }) + "</h3>" + facts(k, C.compact) + (k === "101" && !C.compact ? ln(tr("patio")) : "") + pc() +
+    h = '<p class="d-fl">' + fx(k).floor + '</p><h3 tabindex="-1">' + tr("apt", { k: k }) + "</h3>" + facts(k, C.compact) +
       (as ? '<p class="d-pc">' + tr("view.apt.as", { k: as }) + "</p>" : "");
     h += furHTML(floorOf(k), k) +
       '<button type="button" class="btn on-pic" data-act="enter">' + tr("enter.by", { w: tr("w." + OUT[k].w) }) + "</button>";
@@ -878,10 +888,10 @@
   /* what the chooser says about a floor before it is opened: from FLOORS and FLATS only, no price */
   function floorInfo(fk) {
     var F = FLOORS[fk], k = F.flats[0], f = k && fx(k), h;
-    if (!k) { return '<p class="d-fl">' + tr("halfbase") + "</p><h3>" + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") + '</div><p class="d-pc">' + tr("tbc") + "</p>" +
+    if (!k) { return '<p class="d-fl">' + tr("halfbase") + "</p><h3>" + tr("parking") + '</h3><div class="dt">' + parkLines().map(function (x) { return ln(x); }).join("") + "</div>" +
       '<img class="fi-plan fi-pk" src="media/plan-parking-520.png" width="520" height="1329" alt="' + tr("alt.plan.pk") + '">'; }   /* the car park runs 6.1 m further back than the floors: a taller plan */
     h = F.flats.length > 1 ? "<h3>" + nm(fk) + '</h3><p class="d-ln hi">' + tr("apts2", { a: F.flats[0], b: F.flats[1] }) + '</p><p class="d-fl fi-e">' + tr("each") + "</p>" : '<p class="d-fl">' + nm(fk) + "</p><h3>" + tr("apt", { k: k }) + "</h3>";
-    return h + '<div class="dt">' + ln(f.area, true) + ln(f.beds + " · " + f.baths) + ln(f.park) + (k === "101" ? ln(tr("patio")) : "") + '</div><p class="d-pc">' + tr("tbc") + "</p>" +
+    return h + '<div class="dt">' + ln(f.area, true) + (F.flats.length === 1 && outT(k) ? ln(outT(k)) : "") + ln(f.beds + " · " + f.baths) + ln(f.park) + "</div>" +
       '<img class="fi-plan" src="media/plan-' + (fk === "pb" ? "ground" : "type") + '-520.png" width="520" height="1011" alt="' + tr("alt.plan", { n: F.n }) + '">';
   }
   /* the flats of a floor as shapes (and as holes in the veil); light(k): the picture dims around flat k, which gets its outline */
@@ -1645,9 +1655,9 @@
     var c = document.createElement("div"), l = document.createElement("p"), v = document.createElement("p"), li = document.createElement("li"), n;
     c.className = "fact"; l.className = "fact-l"; v.className = "fact-v";
     c.appendChild(l); c.appendChild(v); $("#oi-l").appendChild(c); $("#open-sr").appendChild(li); oiL.push(c);
-    if (f.price) { c.classList.add("fact-pr"); n = document.createElement("p"); n.className = "fact-n"; c.appendChild(n); }
+    if (f.price) { c.classList.add("fact-pr"); }
   });
-  /* the price: "Desde MXN {n}" with {n} a counter. es-MX and en-US both write 6,200,000 (es or es-ES would write 6.200.000). */
+  /* the price: "Desde MXN {n}" with {n} a counter. es-MX and en-US both write 6,375,000 (es or es-ES would write 6.375.000). */
   var PRICE = BUILDING.facts[4].price, CNT = { done: false, raf: 0 };
   function money(x) { return new Intl.NumberFormat(window.I18N.lang() === "en" ? "en-US" : "es-MX", { maximumFractionDigits: 0 }).format(x); }
   function cntSet(x) { var v = $(".cnt-v", oiL[4]); if (v) { v.textContent = money(x); } }
@@ -1663,6 +1673,14 @@
     })();
   }
   function cntStop() { if (CNT.raf) { cancelAnimationFrame(CNT.raf); CNT.raf = 0; } cntSet(PRICE); }
+  /* the sixth fact (the finishes) stands at the right between "Disponible" (fourth) and "Saltar": where it would touch either, it is left out */
+  function fit6() {
+    var c = oiL[5], a, b, s;
+    c.classList.remove("fact-x");
+    if (!wide()) { return; }
+    a = oiL[3].getBoundingClientRect(); b = c.getBoundingClientRect(); s = oSkip.getBoundingClientRect();
+    if (b.height && (b.top < a.bottom + 12 || (s.height && b.bottom > s.top - 12))) { c.classList.add("fact-x"); }
+  }
   oiL[4].addEventListener("animationstart", function () { if (!wide()) { cntRun(); oHint.classList.add("off"); } });   /* phones: the card's own arrival; "Desliza" under it leaves */
   function facts4() {
     BUILDING.facts.forEach(function (f, i) {
@@ -1675,8 +1693,7 @@
         c.children[0].textContent = c.children[1].textContent = money(f.price);
         w.appendChild(document.createTextNode(parts[0])); w.appendChild(c); w.appendChild(document.createTextNode(parts[1] || ""));
         oiL[i].children[1].textContent = ""; oiL[i].children[1].appendChild(w);
-        oiL[i].children[2].textContent = tr("fact.price.tbc");
-        $("#open-sr").children[i].textContent = l + ": " + v + ". " + tr("fact.price.tbc") + ".";
+        $("#open-sr").children[i].textContent = l + ": " + v;
       } else { oiL[i].children[1].textContent = v; $("#open-sr").children[i].textContent = l + ": " + v; }
     });
   }
@@ -1711,18 +1728,21 @@
     if (!spot.hidden && C.k && OUT[C.k]) { spotText(C.k); }
     if (C.frame) { C.frame.title = tr("tour.title", { k: C.k }); }
     if (n && msgF) { n.innerHTML = msgF(); }
-    if (status.textContent) { status.textContent = tr("f.line"); }
   });
   syncVar(); kick(); fit(); underSheet(); spy();
   /* the sheet's resting height follows the window, the language and late fonts */
-  ["resize", "load", "langchange"].forEach(function (n) { window.addEventListener(n, function () { fit(); underSheet(); spy(); }); });
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fit(); underSheet(); }); }
+  ["resize", "load", "langchange"].forEach(function (n) { window.addEventListener(n, function () { fit(); underSheet(); spy(); fit6(); }); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fit(); underSheet(); fit6(); }); }
+  fit6();
   /* arriving with a fragment from another page. #contacto: the chooser, then the sheet rises (and once more to its end after load, in
      case the browser's own fragment scroll or late pictures moved the page). #departamentos: the chooser itself, not the middle of the
      film's return that lies over it. */
   if (location.hash === "#contacto") {
     enquire();
-    window.addEventListener("load", function () { if (!RISE.raf && !RISE.cut && $("#stg").getAttribute("data-lay") === "wide") { window.scrollTo(0, riseY().b); } });
+    window.addEventListener("load", function () {
+      if (RISE.raf || RISE.cut) { return; }
+      if ($("#stg").getAttribute("data-lay") === "wide") { window.scrollTo(0, riseY().b); } else { stackRest(); }   /* stacked: the browser's own fragment scroll would go past the band */
+    });
   } else if (location.hash === "#departamentos") {
     goChooser();
     window.addEventListener("load", function () { if (film() && !O.gone) { goChooser(); } else if (document.activeElement === document.body && C.view === "building") { $("#h-dep").focus({ preventScroll: true }); } });   /* the browser's own fragment scroll drops the focus */

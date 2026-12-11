@@ -3,78 +3,15 @@
    The pictures: media/gallery/<f>-720.jpg (tiles) and <f>-1600.jpg (lightbox), made by make-gallery.py. */
 (function () {
   "use strict";
-  /* speed: pixels per second; neighbours differ so the rows don't move in step */
-  var GROUPS = [
-    { id: "g-exterior", speed: 34 },
-    { id: "g-101", speed: 28 },
-    { id: "g-tipo", speed: 38 },
-    { id: "g-comunes", speed: 36 },
-    { id: "g-arriba", speed: 28 }
-  ];
-  /* every view once, in its latest version; the order within a group is the order in the lightbox */
-  var PHOTOS = [
-    { g: "g-exterior", f: "v5-chooser-dusk-v3" },
-    { g: "g-exterior", f: "v5-chooser-day" },
-    { g: "g-exterior", f: "entrance-dusk" },
-    { g: "g-exterior", f: "e2-opening" },
-    { g: "g-exterior", f: "v5-join-dusk-v2" },
-    { g: "g-101", f: "101-living-v2" },
-    { g: "g-101", f: "101-living-dining" },
-    { g: "g-101", f: "101-living-toward-street" },
-    { g: "g-101", f: "101-tv-wall" },
-    { g: "g-101", f: "101-dining" },
-    { g: "g-101", f: "101-kitchen-galley-v2" },
-    { g: "g-101", f: "101-entrance" },
-    { g: "g-101", f: "101-patio-day-v2" },
-    { g: "g-101", f: "101-patio-from-living-v3" },
-    { g: "g-101", f: "101-patio-toward-living" },
-    { g: "g-101", f: "101-bedroom" },
-    { g: "g-101", f: "101-bedroom-1-patio-v2" },
-    { g: "g-101", f: "101-bedroom-2" },
-    { g: "g-101", f: "101-bedroom-3" },
-    { g: "g-101", f: "101-bathroom" },
-    { g: "g-tipo", f: "201-living-day" },
-    { g: "g-tipo", f: "201-living-dining-v2" },
-    { g: "g-tipo", f: "201-sofa" },
-    { g: "g-tipo", f: "201-tv-wall" },
-    { g: "g-tipo", f: "201-living-from-balcony-door" },
-    { g: "g-tipo", f: "201-dining-columns-v2" },
-    { g: "g-tipo", f: "201-from-island" },
-    { g: "g-tipo", f: "201-from-kitchen-to-balcony" },
-    { g: "g-tipo", f: "201-kitchen-v3" },
-    { g: "g-tipo", f: "201-counter" },
-    { g: "g-tipo", f: "201-entrance" },
-    { g: "g-tipo", f: "201-corridor" },
-    { g: "g-tipo", f: "201-bookshelf" },
-    { g: "g-tipo", f: "201-bedroom-1-v2" },
-    { g: "g-tipo", f: "201-bedroom-1-wardrobe" },
-    { g: "g-tipo", f: "201-bedroom-2-v2" },
-    { g: "g-tipo", f: "201-bedroom-2-closet" },
-    { g: "g-tipo", f: "201-bathroom-1-v2" },
-    { g: "g-tipo", f: "201-bathroom-2-v2" },
-    { g: "g-tipo", f: "201-balcony" },
-    { g: "g-tipo", f: "201-balcony-toward-living" },
-    { g: "g-tipo", f: "201-balcony-view" },
-    { g: "g-tipo", f: "202-living-toward-street" },
-    { g: "g-tipo", f: "202-living-from-balcony-door" },
-    { g: "g-tipo", f: "202-bedroom-1" },
-    { g: "g-comunes", f: "stairs" },
-    { g: "g-comunes", f: "hallway-level-1" },
-    { g: "g-comunes", f: "hallway-lift" },
-    { g: "g-comunes", f: "carpark-from-rear" },
-    { g: "g-comunes", f: "rear-yard" },
-    { g: "g-arriba", f: "top-floor3-v7" },
-    { g: "g-arriba", f: "top-floor2-v7" },
-    { g: "g-arriba", f: "top-floor1-nolift" },
-    { g: "g-arriba", f: "top-parking-v7" }
-  ];
+  /* the groups (speed: pixels per second; neighbours differ so the rows don't move in step) and every photo: data.js, shared with the phone page */
+  var GROUPS = window.BCH_DATA.groups, PHOTOS = window.BCH_DATA.photos;
   var DIR = "media/gallery/", GAP = 12, tr = window.t;   /* tr: i18n.js */
   function gname(id) { return tr("g.n." + id); }
   function alt(p) { return tr("p." + p.f); }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var mqRm = window.matchMedia("(prefers-reduced-motion:reduce)");
+  var mqRm = window.matchMedia("(prefers-reduced-motion:reduce)"), mqSmall = window.matchMedia("(max-width:899.98px)");   /* phones: no drift, the rows move only under the thumb */
   var rows = $("#g-rows"), railsBox = $("#g-rails"), cat = $("#g-cat"), catH = $("#g-cat-h"), catG = $("#g-cat-g");
   var lb = $("#lb"), lbImg = $("#lb-img"), lbC = $("#lb-c"), lbP = $("#lb-p"), lbN = $("#lb-n"), lbX = $("#lb-x"), lbT = document.createElement("span"), lbK = document.createElement("span");
   lbT.className = "lb-t"; lbC.appendChild(lbT); lbC.appendChild(lbK);   /* the caption, then "3 / 25" */
@@ -115,7 +52,7 @@
      continuous at any width: no hole where the last photo meets the first, and the wrap moves by exactly one set.
      A row with one photo stands still at the left. */
   function fit(r) {
-    var first = $(".g-t", r.el), tw = first.offsetWidth + GAP, loop = !mqRm.matches && r.list.length >= 2, was = r.loop, need, c;
+    var first = $(".g-t", r.el), tw = first.offsetWidth + GAP, loop = !mqRm.matches && !mqSmall.matches && r.list.length >= 2, was = r.loop, need, c;
     r.loop = loop;
     r.el.classList.toggle("still", !loop);
     r.period = loop ? r.list.length * tw : 0;
@@ -265,6 +202,7 @@
     if (L.on) { lbImg.alt = lbT.textContent = alt(L.list[L.i]); }
   });
   mqRm.addEventListener("change", fitAll);
+  mqSmall.addEventListener("change", fitAll);
   window.addEventListener("resize", fitAll);
   render();
   requestAnimationFrame(function (t) { last = t; tick(t); });

@@ -1,26 +1,26 @@
 /* Chachalacas 52 mock-up: ubicacion.html (ANIM-SPEC-4.md, 5b). The seven advantage cards in a sideways rail, the names, dots and pin on
    the still map (positions from ubicacion-map.js, which make-map.py writes from OpenStreetMap coordinates), and the four groups of
    places. Content: LOCATION-CONTENT.md (Researcher, 9 Dec 2026), sections 3 and 6; the food and cafés group is left out (not
-   verified). Every word is in i18n.js. Photos: Wikimedia Commons, resized only; credits from images/ubicacion/candidates/CREDITS.md. */
+   verified). Every word is in i18n.js. Photos chosen by Aubin (10 Dec 2026): Pexels, Wikimedia Commons and one AI picture (the park);
+   sources in images/ubicacion/candidates/ and candidates-2/CREDITS.md. No caption on the cards: the credits a licence requires are one
+   line at the foot of the location section (loc.credits in i18n.js, ubicacion.html and movil.html). */
 (function () {
   "use strict";
-  var CC = "https://creativecommons.org/licenses/", WC = "https://commons.wikimedia.org/wiki/File:";
   /* a: the title and line (loc.<a>, loc.<a>.l); f, u, m: the figure, its unit and the line under the unit (loc.m.<m>); dot: its number on
-     the map, if its place is in the picture; img: the photo with its focus, alt text, author, Commons page and licence. No img: the
-     figure stands on a sage area instead. */
+     the map, if its place is in the picture; img: the photo with its focus and alt text. No img: the figure stands on a sage area instead. */
   var ADV = [
     { k: "polanco", a: "a1", f: 5, u: "min", m: "car", dot: 1,
-      img: { src: "loc-polanco-2.jpg", pos: "50% 75%", alt: "loc.alt1" } },   /* no "by": sent by Aubin, source and licence not known yet (from-aubin/NOTES.md) */
+      img: { src: "loc-polanco-3.jpg", pos: "50% 50%", alt: "loc.alt1" } },   /* Pexels (Fernando Paleta): no credit needed */
     { k: "reforma", a: "a2", f: 4, u: "min", m: "car", dot: 2,
-      img: { src: "loc-reforma-2.jpg", pos: "50% 45%", alt: "loc.alt2" } },
+      img: { src: "loc-reforma-3.jpg", pos: "50% 40%", alt: "loc.alt2" } },   /* Pexels (Israyosoy S.): no credit needed */
     { k: "chapultepec", a: "a3", f: 5, u: "min", m: "car", dot: 3,
-      img: { src: "loc-chapultepec.jpg", pos: "50% 40%", alt: "loc.alt3", by: "Mike Peel", page: WC + "Museo_Nacional_de_Antropolog%C3%ADa_-_Wiki_takes_Antropolog%C3%ADa_095.jpg", lic: "CC BY-SA 4.0", deed: CC + "by-sa/4.0", crop: 1 } },
+      img: { src: "loc-chapultepec.jpg", pos: "50% 40%", alt: "loc.alt3" } },   /* Mike Peel, CC BY-SA 4.0: in loc.credits */
     { k: "diario", a: "a4", f: 1, u: "min", m: "park", img: { src: "loc-parque.jpg", pos: "50% 70%", alt: "loc.alt4" } },
     { k: "movilidad", a: "a5", f: 60, u: "m", m: "bike",
-      img: { src: "loc-ecobici.jpg", pos: "50% 55%", alt: "loc.alt5", by: "Tbhotch", page: WC + "EcoBici_CE-060.jpg", lic: "CC BY-SA 4.0", deed: CC + "by-sa/4.0", crop: 1 } },
-    { k: "salud", a: "a6", f: 5, u: "min", m: "car", dot: 6, img: { src: "loc-colegio.jpg", pos: "100% 50%", alt: "loc.alt6" } },
+      img: { src: "loc-ecobici.jpg", pos: "50% 55%", alt: "loc.alt5" } },   /* Tbhotch, CC BY-SA 4.0: in loc.credits */
+    { k: "salud", a: "a6", f: 5, u: "min", m: "car", dot: 6, img: { src: "loc-conservatorio.jpg", pos: "50% 30%", alt: "loc.alt6" } },   /* ProtoplasmaKid, CC BY-SA 4.0: in loc.credits; the cars' plates stay below the card's cut */
     { k: "aeropuerto", a: "a7", f: 17, u: "min", m: "car",
-      img: { src: "loc-aeropuerto-2.jpg", pos: "50% 50%", alt: "loc.alt7" } }
+      img: { src: "loc-aeropuerto-3.jpg", pos: "50% 75%", alt: "loc.alt7" } }   /* ProtoplasmaKid, CC BY 4.0: in loc.credits */
   ];
   /* w: minutes on foot; c: minutes by car without traffic, where the content gives one */
   var GROUPS = [
@@ -30,7 +30,7 @@
     { h: "loc.health", items: [{ p: "sabino", k: "sabino", w: 3 }, { p: "donde", k: "donde", w: 14 }, { p: "pasteur", k: "pasteur", w: 21, c: 4 }, { p: "angeles", k: "angeles", w: 32, c: 5 }] }
   ];
   var tr = window.t, $ = function (s) { return document.getElementById(s); };
-  var rm = window.matchMedia("(prefers-reduced-motion:reduce)"), narrow = window.matchMedia("(max-width:999.98px)");
+  var rm = window.matchMedia("(prefers-reduced-motion:reduce)"), narrow = window.matchMedia("(max-width:999.98px)"), small = window.matchMedia("(max-width:899.98px)");   /* small: phones load the 800 px copies (media/phone, make-phone-media.py) as they come near */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var rail = $("l5-rail"), act = 0, counted = {}, quiet = 0, tab = 0;
   if (!rail) { return; }
@@ -88,12 +88,10 @@
     rail.innerHTML = ADV.map(function (a, i) {
       var g = a.img;
       return '<li class="adv" data-k="' + a.k + '"><figure class="adv-p">' +
-        (g ? '<img src="images/ubicacion/' + g.src + '" alt="' + esc(tr(g.alt)) + '" width="1600" height="900" loading="' + (i < 5 ? "eager" : "lazy") + '" style="object-position:' + g.pos + '">' : figure(a, i)) +
+        (g ? '<img src="' + (small.matches ? "media/phone/" + g.src.replace(/\.jpg$/, "-800.jpg") : "images/ubicacion/" + g.src) + '" alt="' + esc(tr(g.alt)) + '" width="1600" height="900" loading="' + (i < 5 && !small.matches ? "eager" : "lazy") + '" style="object-position:' + g.pos + '">' : figure(a, i)) +
         '</figure><div class="adv-b">' + (g ? figure(a, i) : "") +
         '<h3><button type="button" class="adv-go" data-i="' + i + '">' + esc(tr("loc." + a.a)) + "</button></h3>" +
         '<p class="adv-t">' + esc(tr("loc." + a.a + ".l")) + "</p>" +
-        (g && !g.by ? '<p class="adv-c">' + esc(tr("loc.photo")) + ": " + esc(tr("loc.tbc")) + "</p>" : "") +
-        (g && g.by ? '<p class="adv-c">' + esc(tr("loc.photo")) + ': <a href="' + g.page + '" target="_blank" rel="noopener">' + esc((g.ttl ? g.ttl + ", " : "") + g.by) + '</a>, <a href="' + g.deed + '" target="_blank" rel="noopener">' + g.lic + "</a>" + (g.crop ? ", " + esc(tr("loc.crop")) : "") + "</p>" : "") +
         "</div></li>";
     }).join("");
     Array.prototype.forEach.call(rail.children, function (li) { io.observe(li); });

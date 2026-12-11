@@ -1,0 +1,244 @@
+/* Chachalacas 52, phones (PHONE-SPEC.md). Loaded after styles.css by movil.html, galeria.html, ubicacion.html and nosotros.html.
+   Part 1: the bars and the sections sheet (phone-bars.js), under 900 px on the three other pages, always on movil.html.
+   Part 2: the phone page itself (html.m-page). Nothing here applies to a computer page at 900 px and wider. */
+
+/* ---------- 1. bars ---------- */
+.m-top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:2px;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));background:#fff;box-shadow:0 1px 0 rgb(21 71 63 / .12)}
+.m-top.clear{background:transparent;box-shadow:none}
+.m-top.away{transform:translateY(-100%)}
+.m-logo{display:grid;place-items:center;width:44px;height:44px;margin-right:auto}
+.m-logo img{width:30px;height:auto}
+.m-top.clear .m-logo img{filter:drop-shadow(0 0 1px rgb(245 240 232 / .95)) drop-shadow(0 0 4px rgb(245 240 232 / .8)) drop-shadow(0 0 14px rgb(245 240 232 / .6))}
+.m-lang{display:flex;align-items:center;color:var(--green)}
+.m-lang>span{opacity:.4}
+.m-lang button{width:44px;height:44px;padding:0;border:0;background:none;color:var(--green);font:600 15px/1 var(--sans);opacity:.55;cursor:pointer}
+.m-lang button[aria-pressed="true"]{opacity:1}
+.m-idx-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:6px;padding:0 6px;border:0;background:none;color:var(--green);font:600 15px/1 var(--sans);cursor:pointer}
+.m-ic{width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.m-top.clear :is(.m-lang,.m-lang button,.m-idx-b){color:var(--cream);text-shadow:0 1px 2px rgb(0 0 0 / .6),0 0 16px rgb(0 0 0 / .5)}
+.m-top.clear .m-ic{box-shadow:0 1px 2px rgb(0 0 0 / .4)}
+.m-top.clear :focus-visible{outline-color:var(--cream)}
+.m-act{position:fixed;left:0;right:0;bottom:var(--dock);z-index:55;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgb(21 71 63 / .12)}
+.m-act .btn{width:100%;min-height:48px}
+.m-act.off,html:is(.m-modal,.lb-on) .m-act{opacity:0;pointer-events:none;visibility:hidden}
+html:is(.m-modal,.lb-on) .m-top{opacity:0;pointer-events:none;visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .m-top{transition:transform .2s ease-out,background-color .2s ease-out,box-shadow .2s ease-out}
+  .m-act{transition:opacity .15s ease-out,visibility 0s}
+  .m-act.off,html:is(.m-modal,.lb-on) .m-act{transition:opacity .15s ease-out,visibility 0s .15s}
+}
+html.m-lock{overflow:hidden}
+/* the sections sheet: from the bottom, the page dimmed behind it */
+.m-sh{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;background:rgb(10 12 10 / .4)}
+.m-sh[hidden]{display:none}
+.m-sh-in{width:100%;max-height:calc(100svh - 40px);overflow-y:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff}
+.m-sh-top{display:flex;align-items:center;gap:12px;min-height:52px}
+.m-sh-top p{font:600 14px/1 var(--sans);color:var(--muted)}
+.m-sh-x{min-height:44px;padding:0 4px;border:0;background:none;color:var(--green);font:600 16px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.m-sh ul{margin:0;padding:0;list-style:none}
+.m-sh li a{display:flex;align-items:center;min-height:52px;color:var(--green);font:600 18px/1.2 var(--sans);text-decoration:none;box-shadow:0 1px 0 rgb(21 71 63 / .12)}
+.m-sh li a:active{background:var(--sage)}
+.m-sh-b{width:100%;margin-top:16px}
+@media (prefers-reduced-motion:no-preference){.m-sh-in{transform:translateY(24px);opacity:0;transition:transform .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease-out}.m-sh.on .m-sh-in{transform:none;opacity:1}}
+@media (min-width:900px){html:not(.m-page) :is(.m-top,.m-act,.m-sh){display:none}}
+/* the other pages under 900 px: the bars replace the floating menu and the corner logo; the gallery's heading clears the top bar */
+@media (max-width:899.98px){
+  html.m-bars:not(.m-page) :is(.tm,.lg){display:none}
+  html.m-bars:not(.m-page) body{padding-bottom:calc(var(--dock) + 64px + env(safe-area-inset-bottom))}
+  html.m-bars:not(.m-page) .pg{padding-top:80px}
+  html.m-bars:not(.m-page) .l5{padding-top:80px}
+}
+
+/* ---------- 2. the phone page ---------- */
+html.m-page{--dock:0px;--gut:16px}
+.m-page body{font-size:16px;line-height:1.5}
+.m-page h2{font:600 28px/1.15 var(--display);letter-spacing:-.02em}
+.m-page h3{font:600 22px/1.2 var(--display)}
+.m-col{padding-inline:16px;max-width:560px;margin-inline:auto;box-sizing:content-box}
+@media (min-width:600px){.m-col{padding-inline:max(16px,calc((100% - 560px) / 2))}}
+.m-lead{margin-top:12px;font-size:18px;line-height:1.45}
+.m-sec{padding-top:56px}
+.m-cream{background:var(--cream);padding-bottom:56px;margin-top:56px}
+.m-page :is(section,[id],article){scroll-margin-top:72px}   /* clears the top bar when it comes back */
+.m-page :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+html.m-frame{background:#d6d6d2}
+html.m-frame body{padding:0;background:#d6d6d2}
+.m-fr{display:block;width:430px;height:100vh;margin:0 auto;border:0;background:#fff}
+
+/* opening: the picture stands on the bottom edge, never cut; above and beside it the same picture blurred; nothing moves */
+.m-open{position:relative;height:max(440px,calc(100svh - 76px - 96px));overflow:hidden;background:var(--green)}
+.m-hero-bg{position:absolute;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);max-width:none;object-fit:cover;object-position:50% 0;filter:blur(24px)}
+.m-hero{position:absolute;bottom:0;left:50%;width:auto;height:min(100% - 75px,153.2vw);max-width:none;transform:translateX(-50%);
+ -webkit-mask-image:linear-gradient(transparent,#000 72px);mask-image:linear-gradient(transparent,#000 72px)}   /* its top edge melts into the blur; 75 px keeps the roof clear of the title */
+.m-ttl{position:absolute;left:16px;right:16px;top:72px;isolation:isolate}
+.m-ttl::before{content:"";position:absolute;z-index:-1;inset:-72px -16px -40px;background:linear-gradient(to bottom,rgb(10 12 10 / .6),rgb(10 12 10 / .55) 60%,rgb(10 12 10 / 0));pointer-events:none}   /* .6/.55: the place line reaches 4.5:1 over the lit roof */
+.m-ttl h1{font:700 clamp(38px,11vw,48px)/1 var(--display);letter-spacing:-.03em;color:var(--cream);white-space:nowrap}
+.m-ttl p{margin-top:8px;font:400 16px/1.3 var(--sans)}
+@media (max-width:379.98px),(min-height:500px) and (max-height:700px){   /* small phones: a smaller title, a little higher, clear of the roof's plants */
+  .m-ttl{top:64px}
+  .m-ttl h1{font-size:34px}
+  .m-ttl p{margin-top:6px}
+}
+.m-facts{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 16px 24px;list-style:none;background:linear-gradient(to top,rgb(10 12 10 / .78),rgb(10 12 10 / .55) 55%,rgb(10 12 10 / 0));color:var(--cream);font:600 18px/1.3 var(--sans);text-shadow:0 1px 2px rgb(0 0 0 / .5)}
+.m-facts small{display:block;font:400 14px/1.4 var(--sans);color:rgb(245 240 232 / .9)}
+@media (max-height:499.98px){   /* a phone on its side: the opening fills the window; the picture, fitted to the height, stands at the right
+     (centred it left too little room for the title), the title and facts on the left over the blur, the facts clear of the bottom bar */
+  .m-open{height:100svh;min-height:0}
+  .m-hero{height:100%;width:auto;left:auto;right:16px;transform:none;-webkit-mask-image:none;mask-image:none}   /* from the window's top: no edge to melt */
+  .m-ttl{right:auto;max-width:calc(100% - 65.3svh - 64px);top:68px}
+  .m-ttl h1{white-space:normal}
+  .m-ttl::before{right:-100vw}   /* the veil runs the whole width, no edge in the blur */
+  .m-facts{right:auto;max-width:calc(100% - 65.3svh - 64px);background:none;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
+}
+
+/* the building index: four picture cards, top floor first, each a jump to its floor block (or the car park tile). No price here. */
+.m-cards{display:grid;gap:12px;max-width:592px;margin:24px auto 0;padding:0 16px;list-style:none;box-sizing:border-box}
+.m-card{display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 10px 8px 8px;border:1px solid var(--div);border-radius:10px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.m-card:active{background:var(--sage)}
+.m-card::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 0 2px;border-top:2px solid var(--green);border-right:2px solid var(--green);transform:rotate(45deg)}
+.m-th{flex:none;width:96px;height:72px;overflow:hidden;border-radius:6px;background:var(--sage)}
+.m-th img{display:block;width:100%;height:100%;object-fit:cover}
+.m-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.m-ct b{font:600 17px/1.25 var(--sans);color:var(--green)}
+.m-ct>span{font-size:15px;line-height:1.35}
+.m-fx .m-cards:not(.in){opacity:0}   /* the four cards arrive together, once, by opacity only */
+.m-fx .m-cards{transition:opacity .24s ease-out}
+
+/* one block per floor: heading, the view from above edge to edge with the flats' labels, facts, photos, one row per flat */
+.m-fb{margin-top:40px}
+.m-fb+.m-fb{margin-top:56px}
+.m-fb>.m-col:first-child p{margin-top:2px}
+.m-pic{position:relative;max-width:min(720px,calc(75svh * 4 / 3));margin:16px auto 0}
+.m-pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--sage)}
+.m-fl{position:absolute;display:grid;place-items:center;min-width:44px;height:28px;padding:0 10px;border-radius:999px;background:var(--cream);color:var(--green);font:600 14px/1 var(--sans);transform:translate(-50%,-50%);box-shadow:0 1px 4px rgb(0 0 0 / .25)}
+.m-plan-b{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--cream);color:var(--green);font:600 15px/1 var(--sans);box-shadow:0 1px 4px rgb(0 0 0 / .25);cursor:pointer}
+.m-dt{margin-top:16px}
+.m-l1{max-width:none;font:600 16px/1.5 var(--sans);color:var(--green);font-variant-numeric:tabular-nums}
+.m-l2{margin-top:4px;max-width:none;font-size:16px;line-height:1.45}
+.m-l3{max-width:none;font-size:14px;line-height:1.4;color:var(--muted)}
+.m-l3+:is(.m-l1,.m-l2){margin-top:8px}
+.m-fx .m-fade:not(.in){opacity:0}
+.m-fx .m-fade{transition:opacity .24s ease-out}
+/* photo rows: sideways under the thumb, snapping, the next tile peeking in */
+.m-row{display:flex;gap:8px;margin-top:20px;padding:0 16px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+.m-row::-webkit-scrollbar{display:none}
+.m-ph,.m-more{flex:none;width:240px;height:160px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--sage);scroll-snap-align:start;cursor:pointer}
+.m-ph img{width:100%;height:100%;object-fit:cover}
+.m-more{display:grid;place-items:center;padding:0 24px;color:var(--green);font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.m-ph:focus-visible,.m-more:focus-visible{outline-offset:-3px}
+.m-acts{margin-top:20px}
+.m-ar{display:flex;align-items:center;gap:8px}
+.m-fk{flex:none;min-width:36px;font:600 16px/1 var(--sans);color:var(--green);font-variant-numeric:tabular-nums}
+.m-ar+.m-ar{margin-top:8px}
+.m-ar .m-tb{flex:1 1 60%;min-height:52px;padding:0 16px}
+.m-ar .m-ask{flex:1 1 40%;min-height:52px;padding:0 12px}
+.m-nojs h3{margin-top:24px}
+/* before phone.js has drawn them, the built parts hold about their height, so the pictures below (map, About, booking) are not
+   counted as near the first screen by the browser's lazy loading */
+.js #m-floors:empty{min-height:2600px}
+.js #am-g:empty{min-height:640px}
+.js #m-gal:empty{min-height:1200px}
+.m-page #lb-img,.m-ph img{-webkit-user-drag:none;user-select:none}
+
+/* amenities (amenities.js, data-mode="phone"): the car park full width with its tour and plan, the others in halves */
+.am-g{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;margin-top:20px}
+.m-page .am-g{padding-inline:16px;max-width:560px;margin-inline:auto;box-sizing:content-box}
+@media (min-width:600px){.m-page .am-g{padding-inline:max(16px,calc((100% - 560px) / 2))}}
+.am-t{min-width:0}
+.am-t img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--sage)}
+.am-t h3{margin-top:12px;font:600 18px/1.25 var(--sans);letter-spacing:0}
+.am-t p{margin-top:4px;font-size:16px;line-height:1.45}
+.am-t .am-tbc{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--sage);color:var(--muted);font-size:13px;line-height:18px}
+.am-big{grid-column:1/-1}
+.am-big img{aspect-ratio:16/9}
+.am-big .m-tb{width:100%;min-height:52px;margin-top:16px}
+.am-big .m-pl{margin-top:4px}
+.m-fx .am-g .am-t{opacity:0}
+.m-fx .am-g.in .am-t{opacity:1;transition:opacity .3s ease-out}
+.m-fx .am-g.in .am-t:nth-child(2){transition-delay:.06s}
+.m-fx .am-g.in .am-t:nth-child(3){transition-delay:.12s}
+.m-fx .am-g.in .am-t:nth-child(4){transition-delay:.18s}
+
+/* location: the still map edge to edge, the button under it, the advantages rail, the places behind a closed row */
+.m-loc .l5-a{margin-top:12px}
+.m-loc .sm{width:100%;max-width:720px;margin:20px auto 0;max-height:none;border-radius:0}
+.m-loc .l5-ap{display:block;margin-top:8px}
+.m-maps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:16px;max-width:none}
+.m-loc .l5-r{margin-top:40px}
+.m-loc .l5-rh h3{font:600 22px/1.2 var(--display)}
+.m-loc .l5-rail{margin-inline:-16px;padding-inline:16px}
+@media (hover:none){.m-loc .l5-ar{display:none}}
+.m-near{margin-top:32px;box-shadow:0 -1px 0 rgb(21 71 63 / .12),0 1px 0 rgb(21 71 63 / .12)}
+.m-near summary{display:flex;align-items:center;gap:12px;min-height:52px;color:var(--green);font:600 18px/1.2 var(--sans);list-style:none;cursor:pointer}
+.m-near summary::-webkit-details-marker{display:none}
+.m-near summary::after{content:"";width:9px;height:9px;margin:0 6px 4px auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.m-near[open] summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.m-near-n{margin-left:auto;font:400 14px/1 var(--sans);color:var(--muted)}
+.m-near-n:empty{display:none}
+.m-near[open]{padding-bottom:16px}
+.m-near .l5-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.m-near .l5-tabs button{position:relative;min-height:36px;padding:0 14px;border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font:600 14px/1 var(--sans);cursor:pointer}
+.m-near .l5-tabs button::after{content:"";position:absolute;inset:-6px -2px}
+.m-near .l5-tabs button[aria-selected="true"]{background:var(--green);color:var(--cream)}
+.m-near .l5-ps{display:block;margin-top:16px}
+
+/* gallery: one row per group, no drift */
+.m-gr{margin-top:28px}
+.m-gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}   /* the link keeps 44 px for the finger without spacing the row: */
+.m-gh h3{font:600 18px/1.25 var(--sans);letter-spacing:0}
+.m-see{flex:none;min-height:44px;margin-block:-12px;padding:0;border:0;background:none;color:var(--green);font:400 14px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.m-gr .m-row{margin-top:16px}   /* the same 16 px under every heading, one line or two */
+
+/* About: the building picture, the lead, three principles with a small picture each */
+.m-about-p{width:100%;height:auto;aspect-ratio:3/2;max-width:720px;margin:0 auto 24px;object-fit:cover;object-position:56% 50%}
+.m-about{padding-top:56px}
+.m-about-l{margin-top:12px;font:600 20px/1.35 var(--display);letter-spacing:-.01em;color:var(--green)}
+.m-prin{margin:24px 0 0;padding:0;list-style:none}
+.m-prin li{display:flex;gap:16px;align-items:flex-start}
+.m-prin li+li{margin-top:20px}
+.m-prin img{flex:none;width:104px;height:70px;object-fit:cover;border-radius:8px}
+.m-prin h3{font:600 17px/1.3 var(--sans);letter-spacing:0}
+.m-prin p{margin-top:2px;font-size:16px;line-height:1.45}
+.m-about .txt{margin-top:12px}
+
+/* booking: a plain cream band, no glass and no rise, spaced like the amenities band (56 px before it, 56 px inside its top) */
+.m-book{margin-top:56px;background:var(--cream)}
+.m-page #contacto{margin-top:56px;z-index:auto}
+.m-page .c-sheet{min-height:0;max-width:592px;margin-inline:auto;padding:56px 16px calc(32px + env(safe-area-inset-bottom));border-radius:0;background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;animation:none}
+.m-page .c-sheet::after{display:none}
+.m-page .c-in{grid-template-columns:1fr;gap:24px}
+.m-page form{grid-template-columns:1fr;gap:14px}
+.m-page #f-btn{width:100%;min-height:52px}
+.m-page .c-tel{align-items:center}
+.m-page .c-tel a{display:flex;align-items:center;min-height:44px}   /* the numbers and the address are the taps that call and write: 44 px each */
+.m-page .c-logo{display:block;width:auto;height:48px;margin:28px auto 0}   /* after the legal line, centred */
+.m-page .c-sheet .legal{position:static;width:auto;margin:32px 0 0;padding:0}
+
+/* the photo and plan viewer: close top left (rule 6), arrows at the bottom; a plan scrolls inside at the phone's width */
+.m-page #lb-x{left:8px;right:auto;top:calc(8px + env(safe-area-inset-top))}
+.m-page #lb-f{padding:60px 0 112px;touch-action:pan-y pinch-zoom}
+.m-page .lb img{border-radius:0;max-height:calc(100svh - 172px)}
+.m-page #lb-p,.m-page #lb-n{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
+.m-page #lb-p{left:calc(50% - 110px)}
+.m-page #lb-n{right:calc(50% - 110px)}
+.m-page #lb-c{bottom:calc(64px + env(safe-area-inset-bottom))}
+.m-page .lb.plan{background:#fff}
+.m-page .lb.plan #lb-f{display:block;overflow-y:auto;padding:64px 0 48px}
+.m-page .lb.plan img{width:100%;max-width:720px;height:auto;max-height:none;margin:0 auto}
+.m-page .lb.plan button{color:var(--green)}
+.m-page .lb.plan button:focus-visible{outline-color:var(--green)}
+.m-page .lb.plan #lb-c{position:fixed;bottom:auto;top:calc(18px + env(safe-area-inset-top));left:56px;right:16px;text-align:left}
+.m-page .lb.plan #lb-c .lb-t{color:var(--green)}
+@media (prefers-reduced-motion:reduce){.m-page .lb{animation:none}}
+
+/* the 3D tour, full screen; the cream veil over the frame until the tour says "ready"; "Salir del recorrido" in the tour's free corner */
+.m-tour{position:fixed;inset:0;z-index:95;height:100vh;height:100dvh;background:var(--cream)}
+.m-tour[hidden]{display:none}
+.m-tour-in,.m-tour-in iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m-veil{position:absolute;inset:0;background:var(--cream);pointer-events:none}
+.m-tx{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));z-index:2;gap:10px}
+.m-tx .back-i{display:inline-block}
+.m-tmsg{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:none;color:var(--green);font:600 16px/1.4 var(--sans)}
+.m-tmsg:empty{display:none}
+.m-tmsg p{flex-basis:100%;max-width:none}
+.m-tmsg .btn.on-pic{background:var(--green);color:var(--cream);border-color:var(--green)}

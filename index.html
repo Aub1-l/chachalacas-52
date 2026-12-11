@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title data-i18n="title.index">Chachalacas 52, maqueta privada</title>
+<title data-i18n="title.index">Chachalacas 52 | LMB Capital</title>
 <meta name="description" content="Chachalacas 52: cinco departamentos en tres niveles y estacionamiento en medio sótano, en Verónica Anzures, Ciudad de México." data-i18n-attr="content:desc.index">
-<script>if(location.hash==="#ubicacion"){location.replace("ubicacion.html");}document.documentElement.className="js";addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<!-- phones (under 900 px, also after turning or resizing) get the phone page, movil.html, with the same ?query and #anchor; ?pc=1 keeps this
+     page on a phone (PHONE-SPEC.md, section 4). The three big pictures below carry their addresses in data-pc* until PCSRC() runs just after
+     them, so a phone that leaves at once never fetches them (the browser's preload scanner reads src and srcset before this script runs);
+     on a computer this script preloads them at once, as the scanner did. -->
+<script>(function(){var q=location.search,m=matchMedia("(max-width:899.98px)");
+window.PCSRC=function(){[].forEach.call(document.querySelectorAll("[data-pcsrcset],[data-pcsrc]"),function(e){var a=e.getAttribute("data-pcsrcset"),b=e.getAttribute("data-pcsrc");if(a){e.srcset=a;e.removeAttribute("data-pcsrcset");}if(b){e.src=b;e.removeAttribute("data-pcsrc");}});};
+if(!/[?&]pc=1(&|$)/.test(q)){if(m.matches){window.stop();location.replace("movil.html"+q+location.hash);return;}m.addEventListener("change",function(e){if(e.matches){location.replace("movil.html"+location.search+location.hash);}});}
+if(!m.matches){[["media/01-opening-rest-1920.jpg","media/01-opening-rest-1920.jpg 1920w, media/01-opening-rest-2560.jpg 2560w"],["media/chooser-dusk-v4.jpg"]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=x[0];if(x[1]){l.setAttribute("imagesrcset",x[1]);l.setAttribute("imagesizes","100vw");}document.head.appendChild(l);});}   /* the computer fetches them as early as before */
+if(location.hash==="#ubicacion"){location.replace("ubicacion.html");}})();document.documentElement.className="js";addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
 <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>   <!-- here too, not only in styles.css: the page-change slide must not wait for a stylesheet; the script keeps a slide the browser gives up out of the console -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +44,9 @@
 
 <section class="open" id="apertura" aria-labelledby="h-open">
  <div class="open-track"><div class="open-stage" data-ttl="left">
-  <picture><source media="(max-width: 899.98px)" srcset="media/01-opening-rest-1920.jpg"><img class="open-still" src="media/01-opening-rest-1920.jpg" srcset="media/01-opening-rest-1920.jpg 1920w, media/01-opening-rest-2560.jpg 2560w" sizes="100vw" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade"></picture>
+  <picture><source media="(max-width: 899.98px)" data-pcsrcset="media/01-opening-rest-1920.jpg"><img class="open-still" data-pcsrc="media/01-opening-rest-1920.jpg" data-pcsrcset="media/01-opening-rest-1920.jpg 1920w, media/01-opening-rest-2560.jpg 2560w" sizes="100vw" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade"></picture>
   <video class="open-v" data-part="1" muted playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
-  <div class="open-box" id="open-box" aria-hidden="true"><video class="open-v" data-part="9" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><img id="open-last" src="media/chooser-dusk-v3.jpg" width="1920" height="1080" alt=""></div>
+  <div class="open-box" id="open-box" aria-hidden="true"><video class="open-v" data-part="9" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><img id="open-last" data-pcsrc="media/chooser-dusk-v4.jpg" width="1920" height="1080" alt=""></div>
   <div class="open-ttl on-dark"><h1 id="h-open" tabindex="-1">Chachalacas 52</h1><p>Verónica Anzures, Ciudad de México</p></div>
   <div class="open-facts" id="oi-l" aria-hidden="true"></div>
   <div class="open-f" id="oi-b"><button type="button" class="btn on-pic" id="open-go" data-i18n="open.go">Recorre el departamento</button></div>
@@ -47,13 +55,14 @@
  </div></div>
  <ul class="vh" id="open-sr"></ul>
 </section>
+<script>PCSRC();</script>
 
 <section class="exp" id="departamentos" data-st="1" aria-labelledby="h-dep">
 <div class="stg" id="stg" data-view="building" data-lay="wide">
  <button type="button" class="back btn g" id="stg-back" hidden><span class="back-i" aria-hidden="true"></span><span class="back-t"></span></button>
  <div class="stg-win" id="stg-win">
   <div class="stg-pic" id="bld">
-   <img id="stg-still" src="media/chooser-dusk-v3.jpg" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade">
+   <img id="stg-still" data-pcsrc="media/chooser-dusk-v4.jpg" width="1920" height="1080" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade">
    <div id="stg-vid"></div>
    <img id="stg-hd" alt="" hidden>
    <svg id="stg-zones" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -83,11 +92,12 @@
  <div class="det gp" id="det"></div>
  <div class="stg-ui" id="stg-ui"></div>
 </div>
-<noscript><div class="nojs site"><p>Activa JavaScript para elegir un piso.</p><ul><li>Departamento 101, Piso 1: aprox. 140 m², 3 recámaras, 3 baños + WC, 2 estacionamientos, MXN 9,000,000. Por confirmar.</li><li>Departamento 201, Piso 2: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 202, Piso 2: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 301, Piso 3: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li><li>Departamento 302, Piso 3: aprox. 85 m², 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,200,000. Por confirmar.</li></ul></div></noscript>
+<noscript><div class="nojs site"><p>Activa JavaScript para elegir un piso.</p><ul><li>Departamento 101, Piso 1: aprox. 143.4 m² (incluye patio interior de 14 m²), 3 recámaras, 3 baños + WC, 2 estacionamientos, MXN 9,915,000.</li><li>Departamento 201, Piso 2: aprox. 83.4 m² (incluye balcón de 5.4 m²), 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,375,000.</li><li>Departamento 202, Piso 2: aprox. 83.3 m² (incluye balcón de 5.1 m²), 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,375,000.</li><li>Departamento 301, Piso 3: aprox. 83.4 m² (incluye balcón de 5.4 m²), 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,450,000.</li><li>Departamento 302, Piso 3: aprox. 83.3 m² (incluye balcón de 5.1 m²), 2 recámaras, 2 baños, 1 estacionamiento, MXN 6,450,000.</li></ul></div></noscript>
+<script>PCSRC();</script>
 </section>
 
 <section class="contact" id="contacto" aria-labelledby="h-book">
-<div class="c-sheet"><span class="c-glow" aria-hidden="true"></span><div class="c-in">
+<div class="c-sheet"><span class="c-glow" aria-hidden="true"></span><div class="c-rest"><div class="c-in">
 <div><h2 id="h-book" tabindex="-1" data-i18n="book.h">Agenda una visita</h2><p data-i18n="book.p">Cuéntanos qué departamento te interesa.</p><p class="c-tel" data-i18n-html="book.p2"><span>Tel.</span><a href="tel:+525548906499">(55) 4890 6499</a><a href="tel:+525564355741">(55) 6435 5741</a><span>Correo</span><a href="mailto:info@lmb-capital.com">info@lmb-capital.com</a></p><img class="c-logo" src="images/lmb-capital-logo.svg" width="238" height="360" alt="" loading="lazy"></div>
 <form id="f" autocomplete="off" novalidate>
 <div class="fld"><label for="f-nombre" data-i18n="f.name">Nombre</label><input id="f-nombre" type="text" autocomplete="off"></div>
@@ -95,11 +105,12 @@
 <div class="fld"><label for="f-tel" data-i18n="f.tel">Teléfono</label><input id="f-tel" type="text" inputmode="tel" autocomplete="off"></div>
 <div class="fld"><label for="f-depto" data-i18n="f.apt">Departamento de interés</label><select id="f-depto" autocomplete="off"><option value="" data-i18n="f.pick">Elige una opción</option><option value="101" data-i18n-args="k=101,n=1" data-i18n="f.opt">101, Piso 1</option><option value="201" data-i18n-args="k=201,n=2" data-i18n="f.opt">201, Piso 2</option><option value="202" data-i18n-args="k=202,n=2" data-i18n="f.opt">202, Piso 2</option><option value="301" data-i18n-args="k=301,n=3" data-i18n="f.opt">301, Piso 3</option><option value="302" data-i18n-args="k=302,n=3" data-i18n="f.opt">302, Piso 3</option></select></div>
 <div class="fld full"><label for="f-msg" data-i18n="f.msg">Mensaje</label><textarea id="f-msg" autocomplete="off"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="f-hp" data-i18n="f.hp">No llenes este campo</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="full"><button type="button" class="btn pri" id="f-btn" data-i18n="nav.book">Agenda una visita</button>
-<p class="msg" data-i18n="f.line">Maqueta: este formulario no envía nada</p>
 <p class="msg" id="f-status" role="status"></p></div>
 </form></div>
-<footer class="legal"><p data-i18n="legal">Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. · Aviso de privacidad: pendiente de revisión legal</p></footer>
+<footer class="legal"><p data-i18n="legal">Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. El mobiliario es ilustrativo; los departamentos se entregan sin amueblar. · Aviso de privacidad: pendiente de revisión legal</p></footer></div>
+<section class="am jsonly" id="amenidades" aria-labelledby="h-am"><h2 id="h-am" data-i18n="am.h">Amenidades del edificio</h2><div class="am-g" id="am-g" data-mode="pc"></div><p class="l5-cr am-cr" data-i18n-html="am.credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:EcoBici_CE-060.jpg" target="_blank" rel="noopener">Tbhotch</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), Wikimedia Commons; recortada.</p></section>
 </div>
 </section>
 </main>
@@ -117,6 +128,9 @@
 <script src="i18n.js"></script>
 <script src="menu.js"></script>
 <script src="media-set.js"></script>
+<script src="data.js"></script>
+<script src="amenities.js"></script>
+<script src="form.js"></script>
 <script src="script.js"></script>
 <script src="lens.js"></script>
 </body>

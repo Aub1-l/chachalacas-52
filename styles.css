@@ -6,7 +6,7 @@
 :root{
   --top:0px;--dock:48px;
   --dim:.45;                                /* the spotlight: how dark the rest of the picture goes around the lit floor or flat */
-  --green:#1C4532;--green-lt:#A7D8B8;--cream:#F5F0E8;--sage:#E6ECE4;--ink:#1A1A1A;--muted:#4A5550;--bd:#6F7B74;--div:rgb(28 69 50 / .18);
+  --green:#15473F;--green-lt:#A7D8B8;--cream:#F5F0E8;--sage:#E6ECE4;--ink:#1A1A1A;--muted:#4A5550;--bd:#6F7B74;--div:rgb(21 71 63 / .18);
   --gut:max(16px,4vw,calc((100vw - 1440px)/2));
   --in:24px;                                /* how far a panel floats from the window edge */
   --pl:24px;                                /* a panel's padding, the same on all four sides: a panel is as big as its text, no more */
@@ -17,7 +17,7 @@
   --p-bg:var(--green);--p-fg:var(--cream);--p-hi:var(--cream);--p-lo:var(--sage);--p-hw:600;--p-bw:inherit;
   --p-on-bg:var(--cream);--p-on-fg:var(--green);--p-line:rgb(245 240 232 / .25);
 }
-html[data-panel="2"]{--p-bg:var(--cream);--p-fg:var(--green);--p-hi:var(--green);--p-lo:var(--green);--p-on-bg:var(--green);--p-on-fg:var(--cream);--p-line:rgb(28 69 50 / .25)}
+html[data-panel="2"]{--p-bg:var(--cream);--p-fg:var(--green);--p-hi:var(--green);--p-lo:var(--green);--p-on-bg:var(--green);--p-on-fg:var(--cream);--p-line:rgb(21 71 63 / .25)}
 html[data-panel="3"]{--p-bg:var(--cream);--p-fg:var(--ink);--p-hi:var(--green);--p-lo:var(--ink);--p-hw:700;--p-bw:700;--p-on-bg:var(--green);--p-on-fg:var(--cream);--p-line:rgb(26 26 26 / .2)}
 html.rv-off,html:not(.js){--dock:0px}
 *{box-sizing:border-box}
@@ -52,8 +52,11 @@ html:not(.js) .jsonly{display:none}
 .btn.pri{background:var(--green);color:var(--cream)}
 .btn.on-pic{background:var(--p-on-bg);color:var(--p-on-fg);border-color:var(--p-on-bg)}   /* the main button on an information panel */
 .btn.g{min-height:44px;padding:0 18px;background:var(--green);color:var(--cream)}          /* a button straight on a picture */
-.btn.g:hover,.btn.g:focus-visible{background:var(--cream);color:var(--green);text-decoration:none}
-.btn:hover,.txt:hover{text-decoration:underline}
+.btn.g:focus-visible{background:var(--cream);color:var(--green);text-decoration:none}
+@media (hover:hover){   /* a mouse only: on a touch screen a tap would leave the hover look stuck */
+  .btn.g:hover{background:var(--cream);color:var(--green);text-decoration:none}
+  .btn:hover,.txt:hover{text-decoration:underline}
+}
 .txt{min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 
 /* bare text on a picture: the opening title and "Desliza" only, both on dark parts of the frame */
@@ -118,7 +121,7 @@ html:not(.js) .tm-ind{display:none}
   .tm-gl{display:none}
   .tm.dk .tm-b,.tm.dk .tm-h,.tm.dk .tm-in a:not(.tm-c),.tm.dk .tm-lang button{color:var(--green);text-shadow:none}
   .tm.dk .tm-u{background:var(--green)}.tm.dk .tm-in .tm-c .tm-u{background:var(--cream)}
-  .tm.dk .tm-dv{background:rgb(28 69 50 / .2)}
+  .tm.dk .tm-dv{background:rgb(21 71 63 / .2)}
 }
 .tm-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 18px 0 16px;border:0;border-radius:22px;background:none;color:inherit;font:600 15px/1 var(--sans);cursor:pointer}
 .tm-i{position:relative;width:16px;height:9px}
@@ -141,7 +144,7 @@ html:not(.js) .tm-in a:hover,html:not(.js) .tm-in a:focus-visible{background:rgb
 .tm-h{position:relative;display:inline-flex;align-items:center;height:42px;padding:0 16px;font:600 15px/1 var(--sans);color:inherit;text-decoration:none}
 .tm-h .tm-u{left:16px;right:16px;bottom:8px}
 @media (max-width:399.98px){.tm-h{padding:0 12px}.tm-h .tm-u{left:12px;right:12px}}   /* air between Inicio and the logo's tap area */
-.tm-dv{width:1px;height:20px;background:rgb(28 69 50 / .2)}
+.tm-dv{width:1px;height:20px;background:rgb(21 71 63 / .2)}
 .tm.dk .tm-dv{background:rgb(245 240 232 / .3)}
 .tm.dk{color:var(--cream)}
 .tm.dk .tm-b,.tm.dk .tm-h,.tm.dk .tm-in a:not(.tm-c){text-shadow:0 1px 6px rgb(0 0 0 / .5)}
@@ -200,6 +203,8 @@ html:not(.js) .tm-in{opacity:1;flex-wrap:wrap;justify-content:center;padding:3px
 .open{position:relative}
 .open-stage{position:relative;height:calc(100svh - var(--dock));overflow:hidden;background:var(--green)}
 html:not(.js) .open-stage{height:100svh}
+html:not(.js) .open-still{content:url(media/01-opening-rest-1920.jpg)}   /* index.html keeps these addresses in data-pc* until its script sets them; */
+html:not(.js) #stg-still{content:url(media/chooser-dusk-v4.jpg)}         /* without JavaScript the pictures come from here */
 .open-still,.open-v[data-part="1"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 /* the return (clip 9 and the chooser picture) sits in a 16:9 box that script.js places exactly as the chooser places its picture */
 .open-box{position:absolute;left:0;top:0;width:calc(1920px * var(--s,1));height:calc(1080px * var(--s,1));transform:translate(var(--tx,0px),var(--ty,0px));opacity:0;pointer-events:none}
@@ -229,7 +234,6 @@ html:not(.js) .open-hint{display:none}
 .fact::before{content:"";display:block;width:28px;height:2px;margin-bottom:10px;background:var(--green)}
 .fact-l{max-width:none;font:600 13px/16px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgb(250 247 242 / .8)}
 .fact-v{max-width:none;margin-top:4px;font:600 clamp(22px,2.2vw,32px)/1.2 var(--sans);color:rgb(250 247 242);font-variant-numeric:tabular-nums}
-.fact-n{max-width:none;margin-top:6px;font:600 13px/16px var(--sans);color:rgb(250 247 242 / .8)}
 /* the price counter: the final number holds the width (hidden), the running one sits in the same cell, so nothing beside it moves */
 .cnt{display:inline-grid;font-variant-numeric:tabular-nums}
 .cnt>*{grid-area:1/1}
@@ -260,6 +264,8 @@ html:not(.js) .open-facts{display:none}
   .open-facts .fact:nth-child(3){top:48%}
   .open-facts .fact:nth-child(4){top:59%}
   .open-facts .fact:nth-child(5){top:70%}
+  .open-facts .fact:nth-child(6){top:min(81%,calc(100% - 176px));max-width:none;white-space:nowrap}   /* the finishes, last of the six: one step lower, on one line (it wrapped at 360 px), always clear of "Saltar" (bottom 44 px, 44 px high) */
+  .open-facts .fact.fact-x{display:none}   /* script.js fit6(): no room between "Disponible" and "Saltar" */
   .open-facts .fact.on,.open-facts.all .fact{opacity:1;visibility:visible;transform:none}
   .js #open-skip{display:inline-flex;position:absolute;right:var(--gut);bottom:44px}
   .js #open-go,.js #open-skip{opacity:0;visibility:hidden}
@@ -271,6 +277,7 @@ html:not(.js) .open-facts{display:none}
   .js .open-rm .open-f{position:static;visibility:visible}
   .js .open-rm #open-go{opacity:1;visibility:visible}
 }
+@media (min-width:900px) and (max-height:619.98px){.open-facts .fact:nth-child(6){display:none}}   /* a window under about 620 px high: the five facts only */
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
   .js .open-track{height:calc(var(--len,6) * (100svh - var(--dock)))}
   .js .open-stage{position:sticky;top:0;pointer-events:auto}
@@ -302,6 +309,7 @@ html:not(.js) .open-facts{display:none}
   .open-facts .fact:nth-child(3){animation-delay:2.2s}
   .open-facts .fact:nth-child(4){animation-delay:2.9s}
   .open-facts .fact:nth-child(5){animation-delay:3.6s}
+  .open-facts .fact:nth-child(6){animation-delay:4.3s}
 }
 @media (max-width:899.98px){
   /* phones: no film. The same picture as the computer's opening, cut at the sides. A phone screen is narrower than the building's
@@ -385,7 +393,7 @@ html:not(.js) #stg-zones{display:none}
 /* "Atardecer" / "Día": a two-state pill, bottom right of the picture; only on the building, never while the film or a clip is on */
 .lite{position:absolute;right:var(--in);bottom:24px;z-index:3;display:flex;gap:2px;padding:4px;border-radius:var(--r-btn);background:var(--cream);transition:opacity .24s ease-out,visibility 0s}
 .lite button{min-height:36px;padding:0 16px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
-.lite button:hover{background:rgb(28 69 50 / .12)}
+.lite button:hover{background:rgb(21 71 63 / .12)}
 .lite button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
 .stg:not([data-view="building"]) .lite,.stg.zoff .lite,.exp.wait .lite,.exp.cout .lite{opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}
 .pick,.det{z-index:4}
@@ -558,7 +566,6 @@ html.tour-full{overflow:hidden}
 .c-glow::after{background:radial-gradient(280px circle at var(--mx,50%) 0,rgb(255 255 255 / .3),rgb(255 255 255 / .12) 50%,rgb(255 255 255 / 0) 100%)}
 .c-sheet.lit .c-glow{opacity:1;transition-duration:.3s}
 @media (hover:none),(prefers-reduced-motion:reduce){.c-glow{display:none}}
-.msg:has(+ #f-status:not(:empty)){display:none}   /* after a press the status line says it: once */
 /* the sheet and the chooser (script.js underSheet, the same test as inert): a control the sheet covers or cuts fades out; what is whole above it stays */
 .stg[data-lay="wide"] .finfo-w{transition:top .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease-out}
 .stg[data-lay="wide"] .back{transition:background-color .2s ease-out,color .2s ease-out,opacity .2s ease-out}
@@ -579,6 +586,19 @@ html.tour-full{overflow:hidden}
 @keyframes sheet-in{from{transform:translateY(96px)}}
 .c-sheet .legal{position:relative;z-index:1;max-width:1120px;margin:40px auto 0;padding:0;color:var(--ink)}
 #h-book:focus{outline:0}   /* focused on arrival by script, as #g-cat h1 */
+/* building amenities (amenities.js draws data.js): a compact band at the end of the Book a visit sheet, under the form, reached by
+   scrolling on; the sheet still rests as before (script.js fit, RISE.rest). No buttons here (PHONE-SPEC.md, section 5). */
+.c-sheet .am{position:relative;z-index:1;max-width:1120px;margin:var(--am-gap,40px) auto 0;padding-top:28px;border-top:1px solid var(--div)}   /* --am-gap: fit(), less on short windows */
+.c-sheet .am h2{font-size:22px;line-height:1.2}
+.c-sheet .am-cr{position:absolute;left:0;top:100%}   /* the Ecobici photo's credit: in the sheet's 24 px bottom padding, so the band's measured height (fit()) and the page's end do not move */
+.c-sheet .am-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
+.c-sheet .am-t{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-content:start}
+.c-sheet .am-t img{grid-row:1/span 3;width:120px;height:90px;object-fit:cover;border-radius:8px;background:var(--sage)}
+.c-sheet .am-t>:not(img){grid-column:2}
+.c-sheet .am-t h3{font-size:16px;line-height:1.25}
+.c-sheet .am-t p{margin-top:2px;font-size:14px;line-height:1.35}
+.c-sheet .am-t .am-tbc{justify-self:start;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--muted);font-size:12px;line-height:16px}
+@media (max-width:899.98px){.c-sheet .am{margin-top:28px}.c-sheet .am-g{grid-template-columns:1fr}}
 .c-in{position:relative;z-index:1;max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:4fr 8fr;gap:56px}
 .c-in p{margin-top:16px}
 .c-logo{display:block;height:115px;width:auto;margin:57px 0 4px 11px}   /* the logo, in the space under the text; decorative */
@@ -589,6 +609,9 @@ label{font-size:14px;font-weight:600}
 input,select,textarea{min-height:48px;padding:8px 14px;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--sans)}
 textarea{min-height:112px;resize:vertical}
 form .msg{margin-top:16px;font-size:16px;font-weight:600;max-width:none}
+form .msg a{color:inherit}
+[aria-invalid="true"]{border-color:#A4262C}   /* form.js: the field to fix (the status line says why) */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}   /* the honeypot: off screen, out of the tab order, aria-hidden */
 form .msg:empty{margin-top:0}
 /* the legal line: one quiet line at the very end of the last section of each page, 32 px above the page's end */
 .legal{padding-bottom:32px;font-size:14px;line-height:20px;color:var(--muted)}
@@ -666,11 +689,15 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .about-g h3{margin-bottom:8px}
 .about-g p{font-size:16px;line-height:1.5}
 .about-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:56px}
-.about-f p{font-size:14px;color:var(--muted)}
 
 @media (min-width:900px){   /* two columns: the legal line stands at the foot of the left one, so the sheet at rest is no higher than the form */
   .c-sheet{padding-top:40px;padding-bottom:24px}
-  .c-sheet .legal{position:absolute;bottom:24px;left:max(var(--gut),calc(50% - 560px));width:calc((min(1120px,100% - 2 * var(--gut)) - 56px) / 3);margin:0}
+  /* .c-rest: the sheet as it was before the amenities band (the form and the legal line, at least as tall as the resting sheet:
+     --rest from script.js fit(), else --rise), so the legal line keeps its place and the band follows below */
+  .c-rest{position:relative;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);min-height:calc(var(--rest,var(--rise)) - 64px)}
+  .c-sheet .legal{position:absolute;bottom:0;left:max(var(--gut),calc(50% - 560px));width:calc((min(1120px,100% - 2 * var(--gut)) - 56px) / 3);margin:0}
+  /* only where the longer legal line (furniture sentence, 10 Dec 2026) would run into the logo (fit() checks): beside the logo, not under it */
+  .c-sheet .legal.by-logo{left:calc(max(var(--gut),calc(50% - 560px)) + 107px);width:calc((min(1120px,100% - 2 * var(--gut)) - 56px) / 3 - 107px)}
 }
 @media (max-width:899.98px){
   body{font-size:16px}
@@ -730,7 +757,12 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .l5-rail.more-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 96px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 96px),transparent)}
 .l5-rail.more-l{-webkit-mask:linear-gradient(270deg,#000 calc(100% - 96px),transparent);mask:linear-gradient(270deg,#000 calc(100% - 96px),transparent)}
 .l5-rail.more-l.more-r{-webkit-mask:linear-gradient(90deg,transparent,#000 96px,#000 calc(100% - 96px),transparent);mask:linear-gradient(90deg,transparent,#000 96px,#000 calc(100% - 96px),transparent)}
-.adv{position:relative;flex:0 0 296px;display:flex;flex-direction:column;min-height:334px;border:2px solid rgb(28 69 50 / .12);border-radius:16px;overflow:hidden;background:#fff;scroll-snap-align:start}
+@media (max-width:899.98px){   /* phones: a 24 px fade at the rail's edges, not 96 */
+  .l5-rail.more-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .l5-rail.more-l{-webkit-mask:linear-gradient(270deg,#000 calc(100% - 24px),transparent);mask:linear-gradient(270deg,#000 calc(100% - 24px),transparent)}
+  .l5-rail.more-l.more-r{-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+}
+.adv{position:relative;flex:0 0 296px;display:flex;flex-direction:column;min-height:334px;border:2px solid rgb(21 71 63 / .12);border-radius:16px;overflow:hidden;background:#fff;scroll-snap-align:start}
 .adv.on{border-color:var(--green)}
 .adv-p{position:relative;margin:0;height:150px;background:var(--sage)}
 .adv-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -749,8 +781,8 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .adv-go:focus-visible{outline:none}
 .adv-go:focus-visible::after{outline:3px solid var(--green);outline-offset:-5px}
 .adv-t{margin-top:4px;max-width:none;font:400 13px/18px var(--sans)}
-.adv-c{position:relative;z-index:1;margin-top:auto;padding-top:8px;max-width:none;font:400 11px/14px var(--sans);color:var(--muted);overflow-wrap:anywhere}
-.adv-c a{color:inherit}
+.l5-cr{margin-top:6px;max-width:none;font:400 12px/16px var(--sans);color:var(--muted)}   /* the photo credits a licence requires: one line at the foot of the location section */
+.l5-cr a{color:inherit}
 .l5-g{margin-top:56px}
 .l5-g>h2{font:600 24px/1.2 var(--display)}
 .l5-tabs{display:none}
@@ -759,7 +791,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .pl h3{font:600 18px/1.25 var(--display)}
 .pl ul{margin:8px 0 0;padding:0;list-style:none}
 .pl li{display:flex;justify-content:space-between;gap:12px;padding:12px 0}
-.pl li+li{border-top:1px solid rgb(28 69 50 / .15)}
+.pl li+li{border-top:1px solid rgb(21 71 63 / .15)}
 .pl-n{max-width:none;font:600 15px/1.3 var(--sans)}
 .pl-k{max-width:none;font:400 13px/1.35 var(--sans)}
 .pl-t{flex:none;display:flex;flex-direction:column;align-items:flex-end;max-width:112px;text-align:right}
