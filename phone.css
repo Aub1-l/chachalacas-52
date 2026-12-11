@@ -19,7 +19,7 @@
 .m-top.clear .m-ic{box-shadow:0 1px 2px rgb(0 0 0 / .4)}
 .m-top.clear :focus-visible{outline-color:var(--cream)}
 /* the Book a visit button floats over the page, no band: 12 px above the bottom edge, or the home indicator's inset where that is larger */
-.m-act{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(var(--dock) + max(12px,env(safe-area-inset-bottom)));z-index:55}
+.m-act{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(var(--dock) + max(8px,env(safe-area-inset-bottom) - 20px));z-index:55}   /* low: overlaps the home-indicator zone a little (Aubin, 11 Dec 2026) */
 html.m-bars{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}   /* a focused field or link is not left under the floating button */
 .m-act .btn{width:100%;min-height:48px;box-shadow:0 6px 20px rgb(0 0 0 / .28),0 1px 3px rgb(0 0 0 / .2)}
 .m-act.off,html:is(.m-modal,.lb-on) .m-act{opacity:0;pointer-events:none;visibility:hidden}
@@ -46,7 +46,7 @@ html.m-lock{overflow:hidden}
 /* the other pages under 900 px: the bars replace the floating menu and the corner logo; the gallery's heading clears the top bar */
 @media (max-width:899.98px){
   html.m-bars:not(.m-page) :is(.tm,.lg){display:none}
-  html.m-bars:not(.m-page) body{padding-bottom:calc(var(--dock) + 60px + max(12px,env(safe-area-inset-bottom)))}   /* the page's end clears the floating button by 12 px */
+  html.m-bars:not(.m-page) body{padding-bottom:calc(var(--dock) + 60px + max(12px,env(safe-area-inset-bottom) - 16px))}   /* the page's end clears the floating button by 12 px */
   html.m-bars:not(.m-page) .pg{padding-top:80px}
   html.m-bars:not(.m-page) .l5{padding-top:80px}
 }
