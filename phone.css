@@ -83,14 +83,30 @@ html.m-frame body{padding:0;background:#d6d6d2}
 }
 .m-facts{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 16px 24px;list-style:none;background:linear-gradient(to top,rgb(10 12 10 / .78),rgb(10 12 10 / .55) 55%,rgb(10 12 10 / 0));color:var(--cream);font:600 18px/1.3 var(--sans);text-shadow:0 1px 2px rgb(0 0 0 / .5)}
 .m-facts small{display:block;font:400 14px/1.4 var(--sans);color:rgb(245 240 232 / .9)}
+@media (min-height:500px){   /* phone upright (Aubin, 11 Dec 2026): the opening fills the whole first screen, the picture covers it edge to edge (no blurred sides), the facts sit above the floating booking button */
+  .m-open{height:100svh}
+  .m-hero-bg{display:none}
+  .m-hero{inset:0;left:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:50% 100%;-webkit-mask-image:none;mask-image:none}
+  .m-facts{padding-bottom:calc(84px + max(0px,env(safe-area-inset-bottom) - 20px))}
+}
+/* immersive first screen: html.m-calm is set in movil.html's head and removed at the first swipe */
+.m-facts{transition:opacity .6s ease-out,transform .6s ease-out}
+@media (min-height:500px){   /* upright only: turning the phone sideways shows everything at once */
+  html.m-calm .m-facts{opacity:0;transform:translateY(16px)}
+  html.m-calm .m-act{opacity:0;visibility:hidden;pointer-events:none}
+  html.m-calm .m-cue{opacity:1;animation:m-cue 2s ease-in-out infinite}
+}
+.m-cue{position:absolute;left:50%;bottom:calc(28px + max(0px,env(safe-area-inset-bottom) - 20px));width:18px;height:18px;margin-left:-9px;border-right:2px solid rgb(245 240 232 / .9);border-bottom:2px solid rgb(245 240 232 / .9);transform:rotate(45deg);filter:drop-shadow(0 1px 2px rgb(0 0 0 / .6));opacity:0;transition:opacity .4s ease-out;pointer-events:none}
+@keyframes m-cue{0%,100%{translate:0 0}50%{translate:0 6px}}
+@media (prefers-reduced-motion:reduce){.m-facts{transition:none}html.m-calm .m-cue{animation:none}}
 @media (max-height:499.98px){   /* a phone on its side: the opening fills the window; the picture, fitted to the height, stands at the right
      (centred it left too little room for the title), the title and facts on the left over the blur, the facts clear of the bottom bar */
   .m-open{height:100svh;min-height:0}
   .m-hero{height:100%;width:auto;left:auto;right:16px;transform:none;-webkit-mask-image:none;mask-image:none}   /* from the window's top: no edge to melt */
-  .m-ttl{right:auto;max-width:calc(100% - 65.3svh - 64px);top:68px}
+  .m-ttl{right:auto;max-width:calc(100% - 56.3svh - 64px);top:68px}
   .m-ttl h1{white-space:normal}
   .m-ttl::before{right:-100vw}   /* the veil runs the whole width, no edge in the blur */
-  .m-facts{right:auto;max-width:calc(100% - 65.3svh - 64px);background:none;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
+  .m-facts{right:auto;max-width:calc(100% - 56.3svh - 64px);background:none;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
 }
 
 /* the building index: four picture cards, top floor first, each a jump to its floor block (or the car park tile). No price here. */

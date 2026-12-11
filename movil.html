@@ -12,21 +12,23 @@ m={"#edificio":"index.html#departamentos","#piso-1":"index.html#departamentos","
 function u(){var t=m[location.hash]||"index.html",i=t.indexOf("#");return i<0?t+location.search:t.slice(0,i)+location.search+t.slice(i);}   /* the computer page for the anchor, with the ?query */
 if(!tel){if(w){window.stop();location.replace(u());return;}mq.addEventListener("change",function(e){if(e.matches){location.replace(u());}});}   /* also after turning or resizing past 900 px */
 r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
-<link rel="preload" as="image" href="media/phone/hero-940.jpg" imagesrcset="media/phone/hero-750.jpg 750w, media/phone/hero-940.jpg 940w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/phone/hero-sky-940.jpg" imagesrcset="media/phone/hero-sky-750.jpg 750w, media/phone/hero-sky-940.jpg 940w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="phone.css?v=20261211b">
+<link rel="stylesheet" href="phone.css?v=20261211f">
+<script>/* immersive opening (Aubin, 11 Dec 2026): on an upright phone the first screen shows only the building and its name; the facts and the booking button come in at the first swipe */
+(function(){var r=document.documentElement;if(location.hash.length>1||!matchMedia("(min-height:500px) and (max-width:899.98px)").matches){return;}r.classList.add("m-calm");function go(){if(window.scrollY>8){r.classList.remove("m-calm");removeEventListener("scroll",go);}}addEventListener("scroll",go,{passive:true});})();</script>
 </head>
 <body id="m-home">
 <a class="skip" href="#contenido" data-i18n="skip">Ir al contenido</a>
 <main id="contenido" tabindex="-1">
 
 <section class="m-open" id="inicio" aria-labelledby="m-h1">
- <img class="m-hero-bg" src="media/phone/hero-940.jpg" srcset="media/phone/hero-750.jpg 750w, media/phone/hero-940.jpg 940w" sizes="100vw" width="940" height="1440" alt="" aria-hidden="true">
- <img class="m-hero" src="media/phone/hero-940.jpg" srcset="media/phone/hero-750.jpg 750w, media/phone/hero-940.jpg 940w" sizes="100vw" width="940" height="1440" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade" fetchpriority="high">
+ <img class="m-hero-bg" src="media/phone/hero-sky-940.jpg" srcset="media/phone/hero-sky-750.jpg 750w, media/phone/hero-sky-940.jpg 940w" sizes="100vw" width="940" height="1671" alt="" aria-hidden="true">
+ <img class="m-hero" src="media/phone/hero-sky-940.jpg" srcset="media/phone/hero-sky-750.jpg 750w, media/phone/hero-sky-940.jpg 940w" sizes="100vw" width="940" height="1671" alt="Fachada de Chachalacas 52" data-i18n-attr="alt:facade" fetchpriority="high">
  <div class="m-ttl on-dark"><h1 id="m-h1">Chachalacas 52</h1><p>Verónica Anzures, Ciudad de México</p></div>
  <ul class="m-facts">
   <li data-i18n="m.f.apts">5 departamentos en 3 niveles</li>
@@ -34,6 +36,7 @@ r.className="js m-page"+(w&&window===top?" m-frame":"");})();</script>
   <li class="jsonly"><span id="m-from"></span></li>
   <li data-i18n="m.f.fin">Acabados premium: mármol,&nbsp;granito&nbsp;y&nbsp;madera</li>
  </ul>
+ <span class="m-cue" aria-hidden="true"></span>
 </section>
 
 <section class="m-sec" id="edificio" aria-labelledby="m-bh">
