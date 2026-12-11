@@ -1669,16 +1669,17 @@
     })();
   }
   function cntStop() { if (CNT.raf) { cancelAnimationFrame(CNT.raf); CNT.raf = 0; } cntSet(PRICE); }
-  /* the amenities panel (amenities.js fills it): under the floor list, as wide, 16 px below it; on a stage too short for both, the
-     three titles only (.short), and if even they do not fit, not shown (.none). Stacked layout: in the flow under the list (CSS). */
+  /* the amenities panel (amenities.js fills it): under the floor list, as wide, 16 px below it. On a stage too short for both: the
+     three titles only (.short); shorter still, a slim bar of icons and titles on two lines (.bar); if even that does not fit, kept for
+     screen readers only (.none). The lines are visually hidden, not removed, in every shorter mode. Stacked layout: in the flow (CSS). */
   function ampFit() {
     var a = $("#amp"), p = $("#pick"), top, room;
     if (!a) { return; }
-    a.classList.remove("short", "none"); a.style.top = a.style.width = "";
+    a.classList.remove("short", "bar", "none"); a.style.top = a.style.width = "";
     if (stg.getAttribute("data-lay") !== "wide") { return; }
     top = p.offsetTop + p.offsetHeight + 16; room = stg.clientHeight - 24 - top;
     a.style.top = top + "px"; a.style.width = p.offsetWidth + "px";
-    if (a.offsetHeight > room) { a.classList.add("short"); if (a.offsetHeight > room) { a.classList.add("none"); } }
+    ["short", "bar", "none"].some(function (k) { if (a.offsetHeight <= room) { return true; } a.classList.remove("short", "bar"); a.classList.add(k); return false; });
   }
   /* the sixth fact (the finishes) stands at the right between "Disponible" (fourth) and "Saltar": where it would touch either, it is left out */
   function fit6() {

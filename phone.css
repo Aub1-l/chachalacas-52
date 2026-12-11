@@ -20,6 +20,7 @@
 .m-top.clear :focus-visible{outline-color:var(--cream)}
 /* the Book a visit button floats over the page, no band: 12 px above the bottom edge, or the home indicator's inset where that is larger */
 .m-act{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(var(--dock) + max(12px,env(safe-area-inset-bottom)));z-index:55}
+html.m-bars{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}   /* a focused field or link is not left under the floating button */
 .m-act .btn{width:100%;min-height:48px;box-shadow:0 6px 20px rgb(0 0 0 / .28),0 1px 3px rgb(0 0 0 / .2)}
 .m-act.off,html:is(.m-modal,.lb-on) .m-act{opacity:0;pointer-events:none;visibility:hidden}
 html:is(.m-modal,.lb-on) .m-top{opacity:0;pointer-events:none;visibility:hidden}

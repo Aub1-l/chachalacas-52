@@ -448,10 +448,16 @@ html:not(.js) .flr{display:none}
 .amp-l svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .amp-t{font:600 15px/20px var(--sans);font-weight:var(--p-hw);color:var(--p-hi)}
 .amp-l small{display:block;font:400 13px/16px var(--sans);color:var(--p-lo)}
-.amp.short small{display:none}
+.amp:is(.short,.bar) small,.amp.bar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* hidden, still read */
 .amp.short h2{padding-bottom:4px}
 .amp.short .amp-l li{padding-block:3px}
-.amp.none{display:none}
+.amp.bar{padding:10px 14px}
+.amp.bar .amp-l{display:flex;flex-wrap:wrap;gap:4px 12px}
+.amp.bar .amp-l li{display:flex;align-items:center;gap:5px;padding:0}
+.amp.bar .amp-l .pk-n{width:14px;height:14px;border:0;border-radius:0}
+.amp.bar .amp-l svg{width:14px;height:14px}
+.amp.bar .amp-t{font-size:13px;line-height:18px;white-space:nowrap}
+.amp.none{width:1px!important;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* no room: for screen readers only */
 .exp.cout .amp,.exp.wait .amp,.stg:not([data-view="building"]) .amp{opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s .2s}
 /* step 2 and the chosen flat: filled shapes, a veil outside the chosen flat, the point that leads inside, one panel at the bottom left */
 #stg-out,#stg-out path{pointer-events:none}
@@ -633,7 +639,7 @@ form .msg:empty{margin-top:0}
 /* the legal line under the booking form (index.html, movil.html), 32 px above the page's end */
 .legal{padding-bottom:32px;font-size:14px;line-height:20px;color:var(--muted)}
 .legal p{max-width:none}
-.legal a{color:inherit}
+.legal a{color:inherit;white-space:nowrap}
 .pg .legal{margin-top:64px;margin-bottom:-64px;padding-bottom:0}
 
 /* galeria.html and nosotros.html: white pages under the menu; the heading clears the logo */

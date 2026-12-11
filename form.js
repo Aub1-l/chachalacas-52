@@ -36,7 +36,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        name: n, email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? m : "", phone: p, apartment: k, message: msg.value.trim(), language: window.I18N.lang(),
+        name: n, email: okMail(m) ? m : "", phone: p, apartment: k, message: msg.value.trim(), language: window.I18N.lang(),
         _subject: "Solicitud de visita · Chachalacas 52 · " + (k || "sin elegir"), _template: "table", _captcha: "false", _honey: hp ? hp.value : ""
       }),
       signal: ctl ? ctl.signal : undefined

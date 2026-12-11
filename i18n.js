@@ -13,7 +13,7 @@
       "lang.group": "Idioma",
       "legal": "Las imágenes y videos son renders ilustrativos; el proyecto final puede variar. El mobiliario es ilustrativo; los departamentos se entregan sin amueblar. · <a href=\"privacidad.html\">Aviso de privacidad</a>",
       "title.index": "Chachalacas 52 | LMB Capital", "title.gal": "Galería · Chachalacas 52", "title.about": "Nosotros · Chachalacas 52",
-      "desc.index": "Chachalacas 52: cinco departamentos en tres niveles y estacionamiento en medio sótano, en Verónica Anzures, Ciudad de México.",
+      "desc.index": "Chachalacas 52: cinco departamentos en tres niveles y estacionamiento de 6 cajones, en Verónica Anzures, Ciudad de México.",
       "desc.gal": "Galería de renders de Chachalacas 52: exteriores, departamentos y áreas comunes.",
       "desc.about": "LMB Capital es una empresa inmobiliaria con sede en México, fundada por ingenieros diplomados en Suiza.",
       /* index: opening and chooser */
@@ -120,7 +120,7 @@
       "lang.group": "Language",
       "legal": "Images and videos are illustrative renders; the finished project may vary. Furniture is shown for illustration; apartments are delivered unfurnished. · <a href=\"privacidad.html\">Privacy notice</a>",
       "title.index": "Chachalacas 52 | LMB Capital", "title.gal": "Gallery · Chachalacas 52", "title.about": "About us · Chachalacas 52",
-      "desc.index": "Chachalacas 52: five apartments across three floors and half-basement parking, in Verónica Anzures, Ciudad de México.",
+      "desc.index": "Chachalacas 52: five apartments across three floors and parking for 6 cars, in Verónica Anzures, Ciudad de México.",
       "desc.gal": "Gallery of Chachalacas 52 renders: exteriors, apartments and common areas.",
       "desc.about": "LMB Capital is a real-estate company based in Mexico, founded by engineers who graduated in Switzerland.",
       "facade": "Facade of Chachalacas 52", "open.go": "Tour the apartment", "open.hint": "Scroll", "open.skip": "Skip",
